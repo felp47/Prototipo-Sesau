@@ -78,7 +78,7 @@ export function Modal({ open, onClose, title, description, icon, size = "md", ch
         tabIndex={-1}
         className={`dropdown-enter relative w-full ${SIZES[size]} max-h-[92dvh] flex flex-col bg-surface-card rounded-t-2xl sm:rounded-2xl shadow-[0_24px_48px_rgba(74,21,77,0.25)] focus:outline-none`}
       >
-        <div className="flex items-start gap-3 p-space-lg pb-space-md border-b border-border-subtle">
+        <div className="flex items-start gap-3 p-space-md sm:p-space-lg sm:pb-space-md border-b border-border-subtle">
           {icon && (
             <div className="w-10 h-10 shrink-0 rounded-xl bg-brand-purple-soft text-brand-purple-base flex items-center justify-center">
               <span className="material-symbols-outlined text-[22px]">{icon}</span>
@@ -90,11 +90,11 @@ export function Modal({ open, onClose, title, description, icon, size = "md", ch
             </h2>
             {description && <p className="font-label-sm text-label-sm text-text-muted mt-0.5">{description}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Fechar" className="w-9 h-9 shrink-0 rounded-lg text-text-muted hover:bg-brand-purple-soft hover:text-brand-purple-deep flex items-center justify-center transition-colors">
+          <button type="button" onClick={onClose} aria-label="Fechar" className="w-11 h-11 lg:w-9 lg:h-9 shrink-0 rounded-lg text-text-muted hover:bg-brand-purple-soft hover:text-brand-purple-deep flex items-center justify-center transition-colors">
             <span className="material-symbols-outlined text-[22px]">close</span>
           </button>
         </div>
-        <div className="p-space-lg overflow-y-auto">{children}</div>
+        <div className="p-space-md sm:p-space-lg overflow-y-auto overscroll-contain">{children}</div>
         {footer && <div className="p-space-md px-space-lg border-t border-border-subtle flex flex-wrap justify-end gap-2">{footer}</div>}
       </div>
     </div>,
@@ -157,7 +157,7 @@ export function Button({ variant = "primary", icon, loading, children, className
       {...props}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`h-11 px-space-md rounded-lg font-label-md text-label-md inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
+      className={`min-h-11 py-1.5 px-space-md rounded-lg font-label-md text-label-md inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
     >
       {loading ? (
         <span className="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>

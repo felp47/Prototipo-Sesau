@@ -46,7 +46,7 @@ export function UnitsFinder() {
       <section className="w-full px-6 lg:px-12 pb-8">
         <div className={`max-w-7xl mx-auto p-5 md:p-6 ${CARD}`}>
           <form className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end" id="search-form" onSubmit={submit}>
-            <div className="md:col-span-5 xl:col-span-6 flex flex-col space-y-1.5">
+            <div className="md:col-span-12 lg:col-span-5 xl:col-span-6 flex flex-col space-y-1.5">
               <label className="text-label-sm font-semibold text-brand-purple-deep" htmlFor="input-bairro">
                 Buscar por bairro ou localidade
               </label>
@@ -62,7 +62,7 @@ export function UnitsFinder() {
                 />
               </div>
             </div>
-            <div className="md:col-span-3 xl:col-span-4 flex flex-col space-y-1.5">
+            <div className="md:col-span-7 lg:col-span-3 xl:col-span-4 flex flex-col space-y-1.5">
               <label className="text-label-sm font-semibold text-brand-purple-deep" htmlFor="select-regiao">
                 Região
               </label>
@@ -75,7 +75,7 @@ export function UnitsFinder() {
                 <Icon name="expand_more" className="absolute right-3 text-text-muted pointer-events-none text-lg" />
               </div>
             </div>
-            <div className="md:col-span-4 xl:col-span-2 flex items-center gap-2">
+            <div className="md:col-span-5 lg:col-span-4 xl:col-span-2 flex items-center gap-2">
               <button
                 className="h-12 w-full px-4 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple font-semibold text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                 type="submit"
@@ -99,15 +99,15 @@ export function UnitsFinder() {
       <section className="w-full px-6 lg:px-12 pb-16">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center justify-between pb-2">
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between max-lg:gap-2 pb-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="text-headline-md font-headline-md text-on-surface">Unidades da Atenção Primária</h2>
                 <span className="px-2.5 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-dark text-label-sm font-label-sm font-semibold" role="status">
                   {results.length === 1 ? "1 encontrada" : `${results.length} encontradas`}
                 </span>
               </div>
               <span className="text-label-sm font-label-sm text-secondary font-semibold flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-secondary" /> Rede Ativa SUS
+                <span className="w-2 h-2 shrink-0 rounded-full bg-secondary" /> Rede Ativa SUS
               </span>
             </div>
             <div className="space-y-5">
@@ -129,13 +129,13 @@ export function UnitsFinder() {
                 </p>
                 <p>
                   Em caso de dúvida, ligue para a Central SESAU:{" "}
-                  <a className="font-semibold text-brand-purple-base hover:underline whitespace-nowrap" href="tel:7136216824">
+                  <a className="font-semibold text-brand-purple-base hover:underline whitespace-nowrap max-lg:inline-flex max-lg:items-center max-lg:min-h-11" href="tel:7136216824">
                     (71) 3621-6824
                   </a>
                 </p>
                 <MapSearchLink
                   place="Postos de Saúde"
-                  className="px-3.5 py-2 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                  className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold inline-flex items-center gap-1 transition-colors"
                   iconClassName="text-base"
                 />
               </div>
@@ -210,12 +210,12 @@ function UnitCard({ unit }: { unit: Unidade }) {
         <div className="flex items-center gap-2">
           <MapSearchLink
             place={unit.nome}
-            className="px-3.5 py-2 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold flex items-center gap-1 transition-colors"
+            className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold flex items-center gap-1 transition-colors"
             iconClassName="text-base"
           />
           <UnitButton
             unit={unit.nome}
-            className="px-3.5 py-2 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple text-xs font-semibold transition-colors"
+            className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple text-xs font-semibold transition-colors"
           >
             Detalhes
           </UnitButton>

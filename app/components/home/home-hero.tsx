@@ -19,7 +19,7 @@ export function HomeHero() {
               <Icon name="volunteer_activism" className="text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }} />
               <span>Sistema Único de Saúde · SESAU Camaçari</span>
             </div>
-            <h1 className="font-display-lg text-display-lg text-white tracking-tight leading-tight">Portal da Saúde — SESAU Camaçari</h1>
+            <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-white tracking-tight leading-tight">Portal da Saúde — SESAU Camaçari</h1>
             <p className="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl">
               Atendimento público humanizado, acesso a serviços e assistência do SUS para todos os munícipes de Camaçari.
             </p>
@@ -62,7 +62,7 @@ function ManagementCard() {
         </div>
       </div>
       <Link
-        className="w-full h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all"
+        className="w-full min-h-11 py-1.5 px-2 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all"
         href={OUVIDORIA_HREF}
       >
         <Icon name="contact_support" className="text-[18px]" />

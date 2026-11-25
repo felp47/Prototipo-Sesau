@@ -64,7 +64,7 @@ export function InsumosSection() {
             </div>
             <div className="pt-6">
               <a
-                className={`w-full h-12 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all ${program.cta.className}`}
+                className={`w-full min-h-12 py-2 px-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all ${program.cta.className}`}
                 href="#fluxo-triagem"
               >
                 <span>{program.cta.label}</span>

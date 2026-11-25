@@ -48,7 +48,7 @@ function ContactCard() {
     <div className="lg:col-span-4 bg-surface-card p-space-md rounded-xl shadow-md flex flex-col gap-3">
       <span className="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Gabinete da Secretaria</span>
       <div className="flex flex-col gap-2 font-label-md text-label-md text-on-surface">
-        <a href="tel:7136216824" className="flex items-center gap-2 hover:text-brand-purple-base transition-colors">
+        <a href="tel:7136216824" className="flex items-center gap-2 max-lg:min-h-11 hover:text-brand-purple-base transition-colors">
           <span className="material-symbols-outlined text-brand-purple-vivid text-[20px]">call</span>
           (71) 3621-6824
         </a>
@@ -63,7 +63,7 @@ function ContactCard() {
       </div>
       <Link
         href="/institucional/transparencia-ouvidoria"
-        className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1"
+        className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1 max-lg:min-h-11"
       >
         <span className="material-symbols-outlined text-[16px]">contact_support</span>
         <span>Canais de Atendimento e Ouvidoria</span>
@@ -89,24 +89,32 @@ function CategoryShell({ category, children }: { category: NavCategory; children
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
         <aside className="lg:col-span-4 flex flex-col gap-space-md lg:sticky lg:top-[190px]">
           <SideMenu eyebrow="Arquitetura de Serviços" title={`Guia de ${category.title}`} items={menuItems} />
-          <div className="bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary-fixed-dim text-[24px]">account_tree</span>
-              <span className="font-headline-sm text-headline-sm font-bold">Outros eixos</span>
-            </div>
-            <nav aria-label="Outros eixos" className="flex flex-col gap-1">
-              {others.map((other) => (
-                <Link key={other.href} href={other.href} className="flex items-center justify-between bg-white/10 hover:bg-white/20 p-3 rounded-lg font-label-md text-label-md transition-colors">
-                  <span>{other.title}</span>
-                  <span className="material-symbols-outlined text-[18px]">chevron_right</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
+          <OtherAxes categories={others} className="max-lg:hidden" />
         </aside>
         <div className="lg:col-span-8 flex flex-col gap-space-2xl min-w-0">{children}</div>
+        <OtherAxes categories={others} className="lg:hidden" />
       </div>
     </section>
+  );
+}
+
+/** Links para as outras áreas: na coluna lateral no computador; depois do conteúdo nas telas menores */
+function OtherAxes({ categories: others, className }: { categories: NavCategory[]; className: string }) {
+  return (
+    <div className={`bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3 ${className}`}>
+      <div className="flex items-center gap-2">
+        <span className="material-symbols-outlined text-primary-fixed-dim text-[24px]">account_tree</span>
+        <span className="font-headline-sm text-headline-sm font-bold">Outros eixos</span>
+      </div>
+      <nav aria-label="Outros eixos" className="flex flex-col gap-1">
+        {others.map((other) => (
+          <Link key={other.href} href={other.href} className="flex items-center justify-between bg-white/10 hover:bg-white/20 p-3 rounded-lg font-label-md text-label-md transition-colors">
+            <span>{other.title}</span>
+            <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }
 

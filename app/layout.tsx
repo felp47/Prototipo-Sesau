@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PortalProvider>
           <DialogsProvider>
           <SiteHeader />
-          <div className="pt-[169px]">
+          <div className="lg:pt-[169px]">
             <div className="site-content">
               <Breadcrumbs />
               <main id="conteudo-principal" tabIndex={-1} className="w-full bg-surface-canvas min-h-[50vh] focus:outline-none">

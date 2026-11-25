@@ -77,7 +77,7 @@ export function ReferenciaSection() {
             <div className="pt-2">
               <MapSearchLink
                 place={unit.name}
-                className="inline-flex items-center gap-1 font-label-md text-label-md text-brand-purple-base font-bold hover:underline"
+                className="inline-flex items-center gap-1 max-lg:min-h-11 font-label-md text-label-md text-brand-purple-base font-bold hover:underline"
                 iconClassName="text-[18px]"
               />
             </div>

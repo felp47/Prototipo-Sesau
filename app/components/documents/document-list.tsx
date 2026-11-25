@@ -111,12 +111,12 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
     setSort("recentes");
     setPage(1);
   };
-  const select = "h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
+  const select = "max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
 
   return (
     <div className="flex flex-col gap-space-md">
-      <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2">
-        <label className="relative sm:col-span-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-2">
+        <label className="relative sm:col-span-2 xl:col-span-4">
           <span className="sr-only">Buscar documentos</span>
           <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
           <input
@@ -180,10 +180,10 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
                 </p>
               </div>
               <div className="flex gap-1.5 shrink-0">
-                <Button variant="secondary" className="h-9" icon="visibility" onClick={() => setViewing(doc)}>
+                <Button variant="secondary" icon="visibility" onClick={() => setViewing(doc)}>
                   Ver
                 </Button>
-                <Button variant="secondary" className="h-9" icon="download" onClick={() => downloadDocument(doc)} aria-label={`Baixar ${doc.titulo}`}>
+                <Button variant="secondary" icon="download" onClick={() => downloadDocument(doc)} aria-label={`Baixar ${doc.titulo}`}>
                   {doc.tamanho}
                 </Button>
               </div>

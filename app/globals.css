@@ -131,8 +131,15 @@
     cursor: default;
   }
 
+  /* Abaixo de 1024px só a barra de navegação (48px) fica fixa; acima, o cabeçalho inteiro */
   [id] {
-    scroll-margin-top: 196px;
+    scroll-margin-top: 72px;
+  }
+
+  @media (width >= 64rem) {
+    [id] {
+      scroll-margin-top: 196px;
+    }
   }
 }
 
@@ -182,6 +189,88 @@
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Tabelas em telas pequenas: cada linha vira um bloco e cada célula mostra o nome
+ * da coluna (data-label). Nenhuma informação é removida.
+ * .table-stack-md: abaixo de 768px · .table-stack-lg: abaixo de 1024px
+ */
+@media (width < 48rem) {
+  .table-stack-md,
+  .table-stack-md :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-stack-md thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table-stack-md tr {
+    padding: 0.75rem 1rem;
+  }
+
+  .table-stack-md td {
+    padding: 0.25rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table-stack-md td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+}
+
+@media (width < 64rem) {
+  .table-stack-lg,
+  .table-stack-lg :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-stack-lg thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table-stack-lg tr {
+    padding: 0.75rem 0;
+  }
+
+  .table-stack-lg td {
+    padding: 0.25rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table-stack-lg td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  /* Campos com 16px evitam que o celular amplie a página ao tocar neles */
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
 }
 
 /* Acessibilidade: aumento de fonte e alto contraste controlados pelo header */

@@ -56,13 +56,13 @@ export function PrevencaoView({ blocks = ALL_BLOCKS }: { blocks?: PrevencaoBlock
         </div>
       </section>
       <div className="w-full bg-surface-card shadow-xs">
-        <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xs flex items-center gap-space-sm overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xs flex max-lg:flex-wrap items-center gap-space-sm overflow-x-auto scrollbar-none">
           {TABS.map((tab, index) => (
             <BlockLink
               key={tab.id}
               id={tab.id}
               visible={visible}
-              className={`px-space-md py-2 rounded-full font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5 ${
+              className={`px-space-md py-2 max-lg:min-h-11 rounded-full font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 index === 0
                   ? "bg-brand-purple-soft text-brand-purple-deep font-semibold hover:bg-brand-purple-base hover:text-text-on-purple"
                   : "bg-surface-canvas text-on-surface-variant font-medium hover:bg-brand-purple-soft hover:text-brand-purple-deep"

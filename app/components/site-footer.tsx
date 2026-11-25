@@ -4,13 +4,13 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { CARTA_DE_SERVICOS_URL, categories } from "../lib/site-map";
 
-const FOOTER_LINK = "hover:text-white transition-colors";
+const FOOTER_LINK = "max-lg:inline-flex max-lg:items-center max-lg:min-h-8 hover:text-white transition-colors";
 
 /** Rodapé global — reprodução do rodapé da Home exportada do Stitch */
 export function SiteFooter() {
   return (
     <footer className="w-full bg-[#230b26] text-[#e4d1e6] font-body-md">
-      <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop pt-10 lg:pt-16 pb-12">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-space-lg mb-12 border-b border-white/10 pb-12">
           {categories.map((category) => (
             <div key={category.href}>
@@ -20,7 +20,7 @@ export function SiteFooter() {
                   {category.title}
                 </Link>
               </h4>
-              <ul className="space-y-2 text-label-sm font-label-sm">
+              <ul className="space-y-1 lg:space-y-2 text-label-sm font-label-sm">
                 {category.sections.map((section, index) => (
                   <Fragment key={section.href}>
                     <li className={`font-semibold text-primary-fixed-dim ${index === 0 ? "pt-1" : "pt-2"}`}>

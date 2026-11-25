@@ -30,7 +30,7 @@ export function InfectologiaSection() {
         </span>
       </PrevencaoHeading>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-        <div className="lg:col-span-7 bg-surface-card rounded-2xl p-space-lg md:p-space-xl shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-surface-card rounded-2xl p-space-md sm:p-space-lg md:p-space-xl shadow-xs flex flex-col justify-between">
           <div className="flex flex-col gap-space-md">
             <div className="flex flex-wrap items-center gap-2">
               <span className="bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold px-3 py-1 rounded-lg">CTA / SAE Municipal Camaçari</span>
@@ -58,7 +58,7 @@ export function InfectologiaSection() {
             </div>
             <DocumentButton
               document="guia-cta"
-              className="px-4 py-2 rounded-lg bg-primary hover:bg-brand-purple-dark text-text-on-purple font-label-sm text-label-sm font-bold transition-all shrink-0"
+              className="px-4 py-2 max-lg:min-h-11 rounded-lg bg-primary hover:bg-brand-purple-dark text-text-on-purple font-label-sm text-label-sm font-bold transition-all shrink-0"
             >
               Ver Guia do CTA
             </DocumentButton>
@@ -142,7 +142,7 @@ function UnitLocation() {
         <span className="font-label-sm text-label-sm text-text-muted">Acessível via linhas municipais de ônibus</span>
         <MapSearchLink
           place="Centro de Infectologia"
-          className="font-label-sm text-label-sm text-primary font-bold hover:underline flex items-center gap-1"
+          className="max-lg:min-h-11 font-label-sm text-label-sm text-primary font-bold hover:underline flex items-center gap-1"
           iconClassName="text-[16px]"
         />
       </div>

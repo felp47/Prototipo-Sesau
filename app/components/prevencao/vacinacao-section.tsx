@@ -35,7 +35,7 @@ function VaccineNews() {
         <div className="bg-surface-card rounded-2xl p-space-lg shadow-xs flex flex-col h-full justify-between">
           <div>
             <div className="flex items-center gap-space-sm mb-space-sm">
-              <div className="w-10 h-10 rounded-xl bg-status-success-bg text-status-success flex items-center justify-center font-bold">
+              <div className="w-10 h-10 shrink-0 rounded-xl bg-status-success-bg text-status-success flex items-center justify-center font-bold">
                 <Icon name="pin_drop" className="text-[24px]" />
               </div>
               <div>
@@ -85,12 +85,12 @@ function CampaignCard() {
             Público prioritário ampliado: idosos a partir de 60 anos, gestantes, puérperas, crianças de 6 meses a menores de 6 anos e trabalhadores da saúde e educação. Doses disponíveis nas Unidades Básicas de Saúde.
           </p>
         </div>
-        <div className="pt-4 mt-2 flex items-center justify-between">
+        <div className="pt-4 mt-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-label-sm text-label-sm font-semibold text-secondary flex items-center gap-1">
             <Icon name="verified" className="text-[18px]" /> Dose Única Anual
           </span>
           <Link
-            className="px-space-md py-2 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all"
+            className="inline-flex items-center px-space-md py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all"
             href={POSTOS_HREF}
           >
             Ver Postos Abertos
@@ -150,9 +150,9 @@ function VaccineCard({ image, alt, tag, tagClassName, audience, title, text, not
         <h4 className="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-2">{title}</h4>
         <p className="font-body-md text-body-md text-on-surface-variant">{text}</p>
       </div>
-      <div className="mt-4 pt-3 flex items-center justify-between">
+      <div className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-x-2">
         <span className="text-label-sm font-label-sm text-text-muted">{note}</span>
-        <Link className="text-primary font-bold font-label-sm text-label-sm hover:underline" href={link.href}>
+        <Link className="inline-flex items-center max-lg:min-h-11 text-primary font-bold font-label-sm text-label-sm hover:underline" href={link.href}>
           {link.label}
         </Link>
       </div>

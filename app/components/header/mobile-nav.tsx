@@ -8,11 +8,16 @@ import { SearchBox } from "../search/search-box";
 
 type MobileNavProps = {
   open: boolean;
+  /** Fecha o menu ao navegar */
   onClose: () => void;
+  /** Fecha o menu e devolve o foco ao botão (Esc) */
+  onDismiss: () => void;
+  /** Distância do topo da tela até o menu, em pixels */
+  top: number;
   id: string;
 };
 
-export function MobileNav({ open, onClose, id }: MobileNavProps) {
+export function MobileNav({ open, onClose, onDismiss, top, id }: MobileNavProps) {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -23,18 +28,19 @@ export function MobileNav({ open, onClose, id }: MobileNavProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setExpanded(current?.href ?? null);
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") onDismiss();
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, pathname, onClose]);
+  }, [open, pathname, onDismiss]);
 
   if (!open) return null;
 
   return (
     <div
       id={id}
-      className="dropdown-enter absolute left-0 right-0 top-full z-50 bg-surface-card border-t border-border-subtle shadow-[0_12px_24px_rgba(74,21,77,0.12)] max-h-[calc(100dvh-169px)] overflow-y-auto"
+      style={{ maxHeight: `calc(100dvh - ${top}px)` }}
+      className="lg:hidden dropdown-enter absolute left-0 right-0 top-full z-50 bg-surface-card border-t border-border-subtle shadow-[0_12px_24px_rgba(74,21,77,0.12)] overflow-y-auto overscroll-contain"
     >
       <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet py-space-md flex flex-col gap-space-sm">
         <SearchBox className="relative w-full lg:hidden" onNavigate={onClose} />
@@ -42,7 +48,7 @@ export function MobileNav({ open, onClose, id }: MobileNavProps) {
           href="/"
           onClick={onClose}
           aria-current={pathname === "/" ? "page" : undefined}
-          className={`flex items-center gap-2 px-space-md py-2 rounded-lg font-label-md text-label-md transition-all ${
+          className={`flex items-center gap-2 px-space-md py-3 rounded-lg font-label-md text-label-md transition-all ${
             pathname === "/" ? "bg-brand-purple-soft text-brand-purple-deep" : "text-on-surface-variant hover:bg-brand-purple-soft hover:text-brand-purple-deep"
           }`}
         >
@@ -84,7 +90,7 @@ export function MobileNav({ open, onClose, id }: MobileNavProps) {
                         <Link
                           href={section.href}
                           onClick={onClose}
-                          className={`block px-space-sm py-1.5 font-label-sm text-label-sm font-bold text-brand-purple-deep border-b border-border-subtle/50 ${index === 0 ? "mb-1" : "my-1 pt-1"}`}
+                          className={`block px-space-sm py-2.5 font-label-sm text-label-sm font-bold text-brand-purple-deep border-b border-border-subtle/50 ${index === 0 ? "mb-1" : "my-1 pt-1"}`}
                         >
                           {section.label}
                         </Link>
@@ -96,7 +102,7 @@ export function MobileNav({ open, onClose, id }: MobileNavProps) {
                               href={item.href}
                               onClick={onClose}
                               aria-current={itemActive ? "page" : undefined}
-                              className={`block px-space-sm py-2 rounded-lg text-label-sm transition-colors ${
+                              className={`block px-space-sm py-3 rounded-lg text-label-sm transition-colors ${
                                 itemActive ? "bg-brand-purple-soft text-brand-purple-deep font-semibold" : "text-on-surface-variant hover:bg-brand-purple-soft hover:text-brand-purple-deep"
                               }`}
                             >
@@ -112,14 +118,7 @@ export function MobileNav({ open, onClose, id }: MobileNavProps) {
             );
           })}
         </nav>
-        <Link
-          href="/upa-24h"
-          onClick={onClose}
-          className="self-start px-space-sm py-1.5 rounded-full bg-status-emergency-bg border border-error/20 text-status-emergency font-label-sm text-label-sm font-bold flex items-center gap-1 hover:bg-status-emergency hover:text-on-error transition-all md:hidden"
-        >
-          <span className="material-symbols-outlined text-[16px]">emergency</span>
-          Plantão UPA 24h
-        </Link>
+        <p className="sm:hidden px-space-sm font-label-sm text-label-sm text-text-muted">Camaçari · Bahia · SUS - Sistema Único de Saúde</p>
       </div>
     </div>
   );

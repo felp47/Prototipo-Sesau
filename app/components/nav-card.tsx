@@ -85,7 +85,7 @@ export function HighlightCard({ highlight, href }: { highlight: Highlight; href?
       {highlight.cta && (
         <div className="mt-6">
           <Link
-            className="w-full h-11 rounded-lg bg-surface-canvas hover:bg-brand-purple-base hover:text-white text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-sm"
+            className="w-full min-h-11 py-1.5 px-2 rounded-lg bg-surface-canvas hover:bg-brand-purple-base hover:text-white text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-sm"
             href={highlight.cta.href}
           >
             <span className="material-symbols-outlined text-[18px]">{highlight.cta.icon}</span>

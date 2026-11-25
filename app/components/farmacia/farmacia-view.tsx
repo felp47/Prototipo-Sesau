@@ -1,4 +1,5 @@
 import { BlockLink } from "../block-link";
+import { GuideCard } from "../guide-card";
 import { Icon } from "../ui/material-icon";
 import { InsumosSection } from "./insumos-section";
 import { MedicamentosSection } from "./medicamentos-section";
@@ -39,13 +40,13 @@ export function FarmaciaView({ blocks = ["medicamentos", "insumos"] }: { blocks?
     <>
       <FarmaciaHero visible={visible} />
       <section className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl w-full">
-        <div className="flex items-center gap-3 overflow-x-auto pb-4 mb-8">
+        <div className="flex max-lg:flex-wrap items-center gap-3 overflow-x-auto pb-4 mb-8 max-lg:mb-4">
           {TABS.map((tab, index) => (
             <BlockLink
               key={tab.id}
               id={tab.id}
               visible={visible}
-              className={`px-5 py-3 rounded-lg font-label-lg text-label-lg shadow-xs flex items-center gap-2 whitespace-nowrap ${
+              className={`px-5 py-3 rounded-lg font-label-lg text-label-lg shadow-xs flex items-center gap-2 lg:whitespace-nowrap ${
                 index === 0 ? "bg-brand-purple-base text-text-on-purple" : "bg-surface-card hover:bg-brand-purple-soft text-brand-purple-deep transition-colors"
               }`}
             >
@@ -77,7 +78,7 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
               <Icon name="medication" className="text-[16px] text-brand-purple-vivid" />
               <span>Assistência Farmacêutica Municipal</span>
             </div>
-            <h1 className="font-display-lg text-display-lg text-brand-purple-deep tracking-tight">Farmácia Municipal e Insumos Especiais</h1>
+            <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-brand-purple-deep tracking-tight">Farmácia Municipal e Insumos Especiais</h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
               Consulte a lista padronizada de medicamentos fornecidos pelo SUS em Camaçari (REMUME), orientações de retirada nas farmácias dos postos e acesso a fórmulas alimentares e materiais
               especiais.
@@ -87,7 +88,7 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
         <div className="grid grid-cols-2 gap-2 text-center pt-2">
           {STATS.map((stat) => (
             <div key={stat.label} className="p-3 bg-surface-canvas rounded-lg">
-              <span className="block font-headline-lg text-headline-lg text-brand-purple-deep font-bold">{stat.value}</span>
+              <span className="block font-headline-md text-headline-md sm:font-headline-lg sm:text-headline-lg text-brand-purple-deep font-bold">{stat.value}</span>
               <span className="font-label-sm text-label-sm text-text-muted">{stat.label}</span>
             </div>
           ))}
@@ -95,7 +96,7 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
         <BlockLink
           id="farmacia-central"
           visible={visible}
-          className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1"
+          className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1 max-lg:min-h-11"
         >
           <span>Ver horários da Farmácia Central</span>
           <Icon name="arrow_downward" className="text-[16px]" />
@@ -108,11 +109,7 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
 function FarmaciaAside({ visible }: { visible: string[] }) {
   return (
     <aside className="lg:col-span-4 flex flex-col gap-space-md">
-      <div className="bg-surface-card p-space-md rounded-xl shadow-md">
-        <div className="pb-3 mb-3">
-          <span className="font-label-sm text-label-sm uppercase font-bold text-brand-purple-base tracking-wider">Arquitetura de Serviços</span>
-          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-1">Guia de Farmácia</h3>
-        </div>
+      <GuideCard eyebrow="Arquitetura de Serviços" title="Guia de Farmácia">
         <nav className="flex flex-col gap-1.5" aria-label="Guia de Farmácia">
           {GUIDE.map((item, index) => (
             <BlockLink
@@ -131,7 +128,7 @@ function FarmaciaAside({ visible }: { visible: string[] }) {
             </BlockLink>
           ))}
         </nav>
-      </div>
+      </GuideCard>
       <div className="bg-status-warning-bg p-space-md rounded-xl shadow-xs text-status-warning flex flex-col gap-2">
         <div className="flex items-center gap-2 font-label-md text-label-md font-bold">
           <Icon name="info" className="text-[22px]" />

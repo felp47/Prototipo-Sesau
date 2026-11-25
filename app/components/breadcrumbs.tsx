@@ -14,10 +14,10 @@ export function Breadcrumbs() {
   const trail = getTrail(pathname);
 
   return (
-    <div className="w-full bg-surface-container-low py-space-sm">
+    <div className="w-full bg-surface-container-low py-space-sm max-lg:py-space-xs">
       <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
         <nav aria-label="Trilha de navegação">
-          <ol className="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-text-muted">
+          <ol className="flex flex-wrap items-center gap-space-xs max-lg:gap-y-0 font-label-sm text-label-sm text-text-muted">
             {trail.map((crumb, index) => {
               const isFirst = index === 0;
               const isLast = index === trail.length - 1;
@@ -35,7 +35,7 @@ export function Breadcrumbs() {
                   ) : (
                     <Link
                       href={crumb.href}
-                      className={`hover:text-brand-purple-deep transition-colors flex items-center gap-1 ${isFirst ? "" : "text-brand-purple-base font-semibold"}`}
+                      className={`max-lg:min-h-8 hover:text-brand-purple-deep transition-colors flex items-center gap-1 ${isFirst ? "" : "text-brand-purple-base font-semibold"}`}
                     >
                       {isFirst && (
                         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

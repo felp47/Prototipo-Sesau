@@ -50,7 +50,7 @@ export function BoletinsSection() {
       >
         <RepositoryButton
           year="2025"
-          className="px-space-md py-2 rounded-lg bg-surface-card hover:bg-surface-variant text-brand-purple-deep font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-xs transition-all"
+          className="px-space-md py-2 max-lg:min-h-11 rounded-lg bg-surface-card hover:bg-surface-variant text-brand-purple-deep font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-xs transition-all"
         >
           <Icon name="filter_alt" className="text-[18px]" /> Filtrar por Ano (2025)
         </RepositoryButton>
@@ -74,7 +74,7 @@ function IndicatorCard({ bar, label, tag, tagClassName, value, valueClassName = 
   return (
     <div className="bg-surface-card rounded-xl p-space-md shadow-xs hover:shadow-md transition-shadow relative overflow-hidden">
       <div className={`absolute top-0 left-0 right-0 h-1 ${bar}`} />
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between max-lg:gap-2">
         <span className="font-label-sm text-label-sm font-bold text-text-muted uppercase">{label}</span>
         <span className={`font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold ${tagClassName}`}>{tag}</span>
       </div>
@@ -172,10 +172,10 @@ function Indicators() {
 
 function BoletinsTable() {
   return (
-    <div className="bg-surface-card rounded-2xl p-space-lg shadow-xs">
+    <div className="bg-surface-card rounded-2xl p-space-md sm:p-space-lg shadow-xs">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm mb-space-md">
         <div className="flex items-center gap-space-sm">
-          <div className="w-10 h-10 rounded-xl bg-brand-purple-soft text-brand-purple-deep flex items-center justify-center font-bold">
+          <div className="w-10 h-10 shrink-0 rounded-xl bg-brand-purple-soft text-brand-purple-deep flex items-center justify-center font-bold">
             <Icon name="picture_as_pdf" className="text-[24px]" />
           </div>
           <div>
@@ -188,39 +188,39 @@ function BoletinsTable() {
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left font-body-md text-body-md">
-          <thead>
-            <tr className="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
-              <th className="py-3 px-4 rounded-l-lg">Edição & Título do Informe</th>
-              <th className="py-3 px-4">Período de Referência</th>
-              <th className="py-3 px-4">Tema Central</th>
-              <th className="py-3 px-4">Status</th>
-              <th className="py-3 px-4 rounded-r-lg text-right">Arquivo</th>
+        <table role="table" className="table-stack-lg w-full text-left font-body-md text-body-md">
+          <thead role="rowgroup">
+            <tr role="row" className="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+              <th role="columnheader" className="py-3 px-4 rounded-l-lg">Edição & Título do Informe</th>
+              <th role="columnheader" className="py-3 px-4">Período de Referência</th>
+              <th role="columnheader" className="py-3 px-4">Tema Central</th>
+              <th role="columnheader" className="py-3 px-4">Status</th>
+              <th role="columnheader" className="py-3 px-4 rounded-r-lg text-right">Arquivo</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-surface-container">
+          <tbody role="rowgroup" className="divide-y divide-surface-container">
             {BOLETINS_RECENTES.map((boletim) => (
-              <tr key={boletim.title} className="hover:bg-surface-canvas/80 transition-colors">
-                <td className="py-4 px-4 font-semibold text-brand-purple-deep flex items-center gap-3">
-                  <Icon name="description" className="text-primary text-[22px]" />
+              <tr key={boletim.title} role="row" className="hover:bg-surface-canvas/80 transition-colors">
+                <td role="cell" className="py-4 px-4 font-semibold text-brand-purple-deep lg:flex lg:items-center lg:gap-3">
+                  <Icon name="description" className="max-lg:hidden text-primary text-[22px]" />
                   <div>
                     <span className="font-label-lg text-label-lg text-on-surface block">{boletim.title}</span>
                     <span className="text-label-sm font-label-sm text-text-muted">{boletim.published}</span>
                   </div>
                 </td>
-                <td className="py-4 px-4 text-on-surface-variant font-label-sm text-label-sm">{boletim.period}</td>
-                <td className="py-4 px-4">
-                  <span className={`px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${boletim.themeClassName}`}>{boletim.theme}</span>
+                <td role="cell" data-label="Período de Referência" className="py-4 px-4 text-on-surface-variant font-label-sm text-label-sm">{boletim.period}</td>
+                <td role="cell" data-label="Tema Central" className="py-4 px-4">
+                  <span className={`max-lg:inline-block max-lg:mt-1 px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${boletim.themeClassName}`}>{boletim.theme}</span>
                 </td>
-                <td className="py-4 px-4">
+                <td role="cell" data-label="Status" className="py-4 px-4">
                   <span className="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-bold">
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> Consolidado
                   </span>
                 </td>
-                <td className="py-4 px-4 text-right">
+                <td role="cell" data-label="Arquivo" className="py-4 px-4 text-right">
                   <DocumentButton
                     document={boletim.title}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 max-lg:mt-1 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all shadow-xs"
                   >
                     <Icon name="download" className="text-[16px]" /> {boletim.file}
                   </DocumentButton>
@@ -230,9 +230,9 @@ function BoletinsTable() {
           </tbody>
         </table>
       </div>
-      <div className="mt-4 pt-3 flex items-center justify-between text-label-sm font-label-sm text-text-muted">
+      <div className="mt-4 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-label-sm font-label-sm text-text-muted">
         <span>Mostrando 3 de 48 boletins arquivados</span>
-        <RepositoryButton className="text-primary font-bold hover:underline flex items-center gap-1 text-left">
+        <RepositoryButton className="max-lg:min-h-11 text-primary font-bold hover:underline flex items-center gap-1 text-left">
           Acessar Repositório Histórico Completo de Boletins (2020 - 2025) <Icon name="arrow_forward" className="text-[16px]" />
         </RepositoryButton>
       </div>

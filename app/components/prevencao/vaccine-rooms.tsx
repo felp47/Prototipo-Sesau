@@ -26,7 +26,7 @@ export function VaccineRooms() {
             key={option.id}
             type="button"
             aria-pressed={region === option.id}
-            className={`flex-1 py-1 text-center font-label-sm text-label-sm ${
+            className={`flex-1 py-1 max-lg:min-h-11 text-center font-label-sm text-label-sm ${
               region === option.id ? "font-bold bg-surface-card rounded-md shadow-xs text-brand-purple-deep" : "font-medium text-text-muted hover:text-brand-purple-deep"
             }`}
             onClick={() => setRegion(option.id)}

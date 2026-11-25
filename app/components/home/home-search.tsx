@@ -87,7 +87,7 @@ export function HomeSearch() {
             <button
               key={shortcut.label}
               type="button"
-              className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm transition-colors"
+              className="px-3 py-1 max-lg:py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm transition-colors"
               onClick={() => choose(shortcut)}
             >
               {shortcut.label}
@@ -109,7 +109,7 @@ export function HomeSearch() {
                   </span>
                 </span>
               )}
-              <button className="hover:text-white" type="button" aria-label="Fechar mensagem da busca" onClick={() => setFeedback(null)}>
+              <button className="max-lg:min-w-11 max-lg:min-h-11 shrink-0 hover:text-white" type="button" aria-label="Fechar mensagem da busca" onClick={() => setFeedback(null)}>
                 ✕
               </button>
             </div>

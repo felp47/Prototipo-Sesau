@@ -13,7 +13,7 @@ import { Button } from "../ui/modal";
 import { Pager } from "../ui/pager";
 import { ServiceCard } from "./service-card";
 
-const SELECT = "h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
+const SELECT = "max-sm:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
 const SEARCH = "w-full h-11 pl-10 pr-3 rounded-lg bg-surface-canvas border border-border-strong font-body-md text-label-md placeholder:text-text-muted focus:outline-none focus:border-brand-purple-base focus:bg-surface-card";
 
 function SearchInput({ value, onChange, placeholder, label }: { value: string; onChange: (value: string) => void; placeholder: string; label: string }) {
@@ -193,25 +193,25 @@ export function CronogramaCirurgias() {
         <EmptyResult message="Nenhuma cirurgia encontrada para os filtros." onReset={reset} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border-subtle">
-          <table className="w-full min-w-[620px] text-left">
-            <thead className="bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm uppercase">
-              <tr>
-                <th className="p-3">Data</th>
-                <th className="p-3">Procedimento</th>
-                <th className="p-3">Unidade</th>
-                <th className="p-3 text-right">Vagas</th>
+          <table role="table" className="table-stack-md w-full min-w-[560px] text-left">
+            <thead role="rowgroup" className="bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm uppercase">
+              <tr role="row">
+                <th role="columnheader" className="p-3">Data</th>
+                <th role="columnheader" className="p-3">Procedimento</th>
+                <th role="columnheader" className="p-3">Unidade</th>
+                <th role="columnheader" className="p-3 text-right">Vagas</th>
               </tr>
             </thead>
-            <tbody className="font-label-md text-label-md font-medium">
+            <tbody role="rowgroup" className="font-label-md text-label-md font-medium">
               {filtered.slice((current - 1) * pageSize, current * pageSize).map((c) => (
-                <tr key={c.id} className="border-t border-border-subtle">
-                  <td className="p-3 whitespace-nowrap">{formatDate(c.data)} · {c.turno}</td>
-                  <td className="p-3">
+                <tr key={c.id} role="row" className="border-t border-border-subtle">
+                  <td role="cell" data-label="Data" className="p-3 whitespace-nowrap">{formatDate(c.data)} · {c.turno}</td>
+                  <td role="cell" data-label="Procedimento" className="p-3">
                     {c.procedimento}
                     <span className="block font-label-sm text-label-sm text-text-muted">{c.especialidade}</span>
                   </td>
-                  <td className="p-3">{c.unidade}</td>
-                  <td className="p-3 text-right font-bold text-brand-purple-deep">{c.vagas}</td>
+                  <td role="cell" data-label="Unidade" className="p-3">{c.unidade}</td>
+                  <td role="cell" data-label="Vagas" className="p-3 text-right font-bold text-brand-purple-deep">{c.vagas}</td>
                 </tr>
               ))}
             </tbody>
@@ -281,7 +281,7 @@ export function RedesApoio() {
               <p className="font-label-lg text-label-lg">{r.nome}</p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">{r.descricao}</p>
               {r.href ? (
-                <a href={r.href} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark">{r.contato}</a>
+                <a href={r.href} className="inline-flex items-center max-lg:min-h-11 font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark">{r.contato}</a>
               ) : (
                 <span className="font-label-sm text-label-sm font-bold text-brand-purple-deep">{r.contato}</span>
               )}

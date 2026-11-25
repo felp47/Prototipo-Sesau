@@ -88,7 +88,7 @@ function ServiceCard({ icon, tag, tagStyle, title, text, cta, emergency }: Servi
     <div className="bg-surface-canvas rounded-2xl p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
       {emergency && <div className="w-full h-1.5 bg-status-emergency absolute top-0 left-0" />}
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between gap-2 mb-4">
           <div
             className={`w-12 h-12 rounded-xl flex items-center justify-center ${
               emergency ? "bg-status-emergency-bg text-status-emergency" : "bg-brand-purple-soft text-brand-purple-base"
@@ -103,7 +103,7 @@ function ServiceCard({ icon, tag, tagStyle, title, text, cta, emergency }: Servi
       </div>
       <div className="mt-6">
         <Link
-          className={`w-full h-11 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-xs ${CTA[cta.style ?? "default"]}`}
+          className={`w-full min-h-11 py-1.5 px-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-xs ${CTA[cta.style ?? "default"]}`}
           href={cta.href}
         >
           <Icon name={cta.icon} className="text-[18px]" />

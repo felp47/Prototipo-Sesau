@@ -261,8 +261,8 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         </div>
 
         {visible.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-2 items-end">
-            <label className="relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto] gap-2 items-end">
+            <label className="relative sm:col-span-2 xl:col-span-1">
               <span className="sr-only">Buscar em {props.title}</span>
               <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
               <input
@@ -286,7 +286,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                 setStatusFilter(event.target.value);
                 setPage(1);
               }}
-              className="h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
+              className="max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
             >
               <option value="">Todas as situações</option>
               {props.statusOptions.map((status) => (
@@ -302,7 +302,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
               id={`${props.id}-ordem`}
               value={sort}
               onChange={(event) => setSort(event.target.value as typeof sort)}
-              className="h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
+              className="max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
             >
               <option value="recentes">Mais recentes</option>
               <option value="antigos">Mais antigos</option>
@@ -368,15 +368,15 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-1.5 shrink-0">
-                      <Button variant="secondary" icon="visibility" className="h-9" onClick={() => setViewing(record)}>
+                      <Button variant="secondary" icon="visibility" onClick={() => setViewing(record)}>
                         Detalhes
                       </Button>
                       {canEdit(record) && (
-                        <Button variant="secondary" icon="edit" className="h-9" onClick={() => openEdit(record)}>
+                        <Button variant="secondary" icon="edit" onClick={() => openEdit(record)}>
                           Editar
                         </Button>
                       )}
-                      <Button variant="ghost" icon="delete" className="h-9 text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(record)}>
+                      <Button variant="ghost" icon="delete" className="text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(record)}>
                         {props.deleteLabel ?? "Excluir"}
                       </Button>
                     </div>

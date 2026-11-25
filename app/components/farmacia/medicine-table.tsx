@@ -166,19 +166,19 @@ export function MedicineTable() {
             <button
               key={filter.query}
               type="button"
-              className="px-3 py-1 rounded-full bg-surface-canvas hover:bg-brand-purple-soft hover:text-brand-purple-deep text-text-muted font-label-sm text-label-sm transition-all"
+              className="px-3 py-1 max-lg:py-2.5 rounded-full bg-surface-canvas hover:bg-brand-purple-soft hover:text-brand-purple-deep text-text-muted font-label-sm text-label-sm transition-all"
               onClick={() => setQuery(filter.query)}
             >
               {filter.label}
             </button>
           ))}
-          <button className="text-status-emergency font-label-sm text-label-sm ml-auto font-semibold hover:underline" type="button" onClick={clear}>
+          <button className="max-lg:min-h-11 max-lg:px-2 text-status-emergency font-label-sm text-label-sm ml-auto font-semibold hover:underline" type="button" onClick={clear}>
             Limpar
           </button>
         </div>
       </div>
       <div className="bg-surface-card rounded-xl shadow-md overflow-hidden">
-        <div className="p-space-md bg-surface-container-high/30 flex items-center justify-between">
+        <div className="p-space-md bg-surface-container-high/30 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Icon name="format_list_bulleted" className="text-brand-purple-vivid text-[22px]" />
             <span className="font-headline-sm text-headline-sm text-brand-purple-deep">Itens Padronizados em Rede</span>
@@ -188,16 +188,16 @@ export function MedicineTable() {
           </span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left" id="medicines-table">
-            <thead>
-              <tr className="bg-surface-canvas text-brand-purple-deep font-label-sm text-label-sm">
-                <th className="p-4 font-bold">Medicamento & Dosagem</th>
-                <th className="p-4 font-bold">Categoria / Programa</th>
-                <th className="p-4 font-bold">Polos de Retirada</th>
-                <th className="p-4 font-bold">Status e Regra</th>
+          <table role="table" className="table-stack-md w-full text-left" id="medicines-table">
+            <thead role="rowgroup">
+              <tr role="row" className="bg-surface-canvas text-brand-purple-deep font-label-sm text-label-sm">
+                <th role="columnheader" className="p-4 font-bold">Medicamento & Dosagem</th>
+                <th role="columnheader" className="p-4 font-bold">Categoria / Programa</th>
+                <th role="columnheader" className="p-4 font-bold">Polos de Retirada</th>
+                <th role="columnheader" className="p-4 font-bold">Status e Regra</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border-subtle font-body-md text-body-md">
+            <tbody role="rowgroup" className="divide-y divide-border-subtle font-body-md text-body-md">
               {results.map((medicine) => (
                 <MedicineRow key={medicine.name} medicine={medicine} />
               ))}
@@ -221,25 +221,25 @@ export function MedicineTable() {
 
 function MedicineRow({ medicine }: { medicine: Medicine }) {
   return (
-    <tr className="hover:bg-brand-purple-soft/30 transition-colors">
-      <td className="p-4">
+    <tr role="row" className="hover:bg-brand-purple-soft/30 transition-colors">
+      <td role="cell" className="p-4">
         <strong className="font-headline-sm text-headline-sm block text-on-surface">{medicine.name}</strong>
         <span className="text-label-sm font-label-sm text-text-muted">{medicine.form}</span>
       </td>
-      <td className="p-4">
+      <td role="cell" data-label="Categoria / Programa" className="p-4">
         <span
           className={`inline-block px-2.5 py-1 rounded-sm text-brand-purple-deep font-label-sm text-label-sm font-semibold ${medicine.categoryClassName ?? "bg-surface-container"}`}
         >
           {medicine.category}
         </span>
       </td>
-      <td className="p-4">
+      <td role="cell" data-label="Polos de Retirada" className="p-4">
         <div className="flex flex-col gap-0.5">
           <span className="font-label-md text-label-md font-bold text-brand-purple-deep">{medicine.place}</span>
           <span className="text-label-sm font-label-sm text-text-muted">{medicine.placeNote}</span>
         </div>
       </td>
-      <td className="p-4">
+      <td role="cell" data-label="Status e Regra" className="p-4">
         <div className="flex flex-col gap-1 items-start">
           <span
             className={`px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-bold ${

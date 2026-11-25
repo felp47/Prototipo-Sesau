@@ -16,7 +16,7 @@ export function CartaServicos() {
   return (
     <section id="carta-servicos" className="@container bg-brand-purple-soft/60 w-full">
       <div className="max-w-7xl mx-auto py-12 @min-[1024px]:py-16 px-margin @min-[768px]:px-margin-tablet @min-[1024px]:px-margin-desktop">
-        <div className="bg-surface-card rounded-3xl p-8 @min-[1024px]:p-12 shadow-xs flex flex-col @min-[1024px]:flex-row items-center justify-between gap-8">
+        <div className="bg-surface-card rounded-3xl p-5 @min-[400px]:p-8 @min-[1024px]:p-12 shadow-xs flex flex-col @min-[1024px]:flex-row items-center justify-between gap-8">
           <div className="flex-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold mb-3">
               <Icon name="menu_book" className="text-[18px]" />
@@ -37,7 +37,7 @@ export function CartaServicos() {
           </div>
           <div className="flex flex-col @min-[640px]:flex-row @min-[1024px]:flex-col gap-3 w-full @min-[1024px]:w-auto shrink-0">
             <a
-              className="h-12 px-6 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="min-h-12 py-2 px-6 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-colors shadow-xs"
               href={CARTA_DE_SERVICOS_URL}
               rel="noopener noreferrer"
               target="_blank"
@@ -46,7 +46,7 @@ export function CartaServicos() {
               <span>Baixar Carta de Serviços (PDF)</span>
             </a>
             <Link
-              className="h-12 px-6 rounded-lg bg-surface-canvas hover:bg-brand-purple-soft text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-colors"
+              className="min-h-12 py-2 px-6 rounded-lg bg-surface-canvas hover:bg-brand-purple-soft text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-colors"
               href={OUVIDORIA_HREF}
             >
               <Icon name="record_voice_over" className="text-[20px]" />

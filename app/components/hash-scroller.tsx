@@ -3,9 +3,13 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+/** Altura da parte do cabeçalho que permanece visível durante a rolagem */
 function headerOffset(): number {
   const header = document.querySelector(".site-header");
-  return (header?.getBoundingClientRect().height ?? 169) + 16;
+  if (!header) return 185;
+  const { position, top } = getComputedStyle(header);
+  const hidden = position === "sticky" ? Math.min(0, parseFloat(top) || 0) : 0;
+  return header.getBoundingClientRect().height + hidden + 16;
 }
 
 function scrollToHash(id: string) {
