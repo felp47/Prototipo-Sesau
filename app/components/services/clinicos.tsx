@@ -8,6 +8,7 @@ import { formatDate, isValidCns, maskCns, onlyDigits } from "../../lib/validator
 import { useToday } from "../../lib/store";
 import { StatusBadge } from "../records/status-badge";
 import { FormAlert } from "../ui/form-fields";
+import { PendingValue } from "../ui/pending-value";
 import { Button } from "../ui/modal";
 import { Pager } from "../ui/pager";
 import { ServiceCard } from "./service-card";
@@ -248,14 +249,17 @@ export function CentrosCaps() {
               <span className="self-start px-2 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold">{c.tipo}</span>
               <p className="font-label-lg text-label-lg">{c.nome}</p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">{c.publico}</p>
-              <p className="font-label-sm text-label-sm text-text-muted">{c.endereco} — {c.bairro} · {c.horario}</p>
+              <p className="font-label-sm text-label-sm text-text-muted"><PendingValue value={c.endereco} label="Endereço" /> — {c.bairro} · {c.horario}</p>
               <div className="flex flex-wrap gap-3 mt-1">
-                <a href={`tel:${onlyDigits(c.telefone)}`} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
-                </a>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.endereco}, ${c.bairro}, Camaçari BA`)}`} target="_blank" rel="noopener noreferrer" className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px]">map</span>Ver no mapa
-                </a>
+                {c.telefone ? (
+                  <a href={`tel:${onlyDigits(c.telefone)}`} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
+                  </a>
+                ) : (
+                  <span className="font-label-sm text-label-sm">
+                    <PendingValue value={null} label="Telefone" />
+                  </span>
+                )}
               </div>
             </li>
           ))}

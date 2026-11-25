@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -9,9 +10,6 @@ import { usePortal } from "../portal-provider";
 import { SearchBox } from "../search/search-box";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
-
-const LOGO_SRC =
-  "https://lh3.googleusercontent.com/aida/ALJJyrBo2BkycENfplzL2wAGGANWG3uxtpS-_GwEvtR38vuGycuIEakZ8diYZ9Pzbwx_Asz7x2wqV29gZNqEYr0MlGnU8aAFNkjbakd-o1edoBlMD1hmNChvyZUMBqOymhC8l-RCoUq2KCGQv3ArKsjQ1yZjvHFcC4P1Bu8H33gtX4DJ9rq6D_8RSnzZwYCS-Issjov4UncgOptITB6GeAWiE0IWrLWRwNQpoKNlSg_rXvHRHGXJrOG-nO_uxUvC";
 
 const CONTAINER = "max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop";
 const A11Y_BUTTON = "px-space-xs hover:text-primary-fixed transition-colors";
@@ -98,8 +96,15 @@ export function SiteHeader() {
         <div className={`${CONTAINER} h-20 flex items-center justify-between gap-space-md`}>
           <Link href="/" className="flex items-center gap-space-md min-w-0" aria-label="Secretaria Municipal da Saúde — página inicial">
             <div className="flex items-center gap-space-sm shrink-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="Logo Prefeitura de Camaçari" className="h-12 w-auto max-w-32 object-contain overflow-hidden text-[10px] leading-3 text-text-muted" src={LOGO_SRC} />
+              <Image
+                src="/images/logo-sesau-camacari.png"
+                alt="Prefeitura de Camaçari — Secretaria de Saúde"
+                width={960}
+                height={337}
+                loading="eager"
+                sizes="160px"
+                className="h-auto w-32 sm:h-14 sm:w-auto"
+              />
               <div className="h-10 w-[2px] bg-border-subtle hidden sm:block" />
             </div>
             <div className="flex flex-col justify-center min-w-0">
@@ -117,10 +122,6 @@ export function SiteHeader() {
               <span className="material-symbols-outlined text-[20px]">account_circle</span>
               <span className="hidden sm:inline">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Minha Conta"}</span>
             </Link>
-            <div className="shrink-0 ml-1 hidden sm:block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img alt="Profile" className="w-8 h-8 rounded-full object-cover ring-2 ring-border-subtle" src={LOGO_SRC} />
-            </div>
           </div>
         </div>
       </div>

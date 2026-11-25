@@ -18,7 +18,7 @@ export default function UpaPage() {
           eyebrow="2.1 Acesso e Funcionamento"
           title="Encontre seu Posto de Saúde"
           description="Localize a UBS ou USF mais próxima do seu bairro, horários de atendimento médico e equipe de referência."
-          cta="Abrir Mapa de Postos"
+          cta="Ver Postos de Saúde"
         />
         <div className="bg-status-emergency-bg border border-error/20 rounded-2xl p-6 flex flex-col gap-3">
           <span className="material-symbols-outlined text-status-emergency text-[32px]">call</span>

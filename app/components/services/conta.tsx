@@ -11,7 +11,8 @@ import {
   useTfd,
   useVoluntarios,
 } from "../../lib/data-hooks";
-import { BAIRROS, DEMO_USER, UNIDADES, type Perfil } from "../../lib/mock-data";
+import { BAIRROS, DEMO_USER, type Perfil } from "../../lib/mock-data";
+import { UNIDADES } from "../../lib/unidades";
 import { claimUnownedRecords, resetAllData } from "../../lib/store";
 import { formatDate, formatDateTime, isValidCns, isValidCpf, isValidEmail, isValidPhone, maskCns, maskCpf, maskPhone, onlyDigits, todayIso } from "../../lib/validators";
 import { usePortal } from "../portal-provider";
@@ -96,7 +97,7 @@ export function PerfilForm({ mode, onDone }: { mode: "login" | "update"; onDone?
           name="unidadeReferencia"
           value={values.unidadeReferencia}
           onChange={set("unidadeReferencia")}
-          options={UNIDADES.filter((u) => u.tipo !== "Farmácia de referência").map((u) => ({ value: u.nome, label: `${u.nome} (${u.bairro})` }))}
+          options={UNIDADES.map((u) => ({ value: u.nome, label: `${u.nome} (${u.bairro})` }))}
         />
       </div>
       <div className="flex flex-wrap justify-end gap-2">

@@ -90,7 +90,8 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-4 text-center text-[12px] text-text-muted">
-          Versão de demonstração (MVP): dados fictícios, armazenados somente neste navegador. Nenhuma informação é enviada à SESAU.
+          Versão de demonstração (MVP): os dados são fictícios, exceto a lista de postos de saúde, reunida de fontes públicas e sem validação formal da SESAU. Os registros ficam somente neste navegador e
+          nenhuma informação é enviada à SESAU.
         </p>
       </div>
     </footer>

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { STATUS_EDITAVEIS, useManifestacoes } from "../../lib/data-hooks";
-import { PORTARIAS, UNIDADES, type Manifestacao } from "../../lib/mock-data";
+import { FARMACIA_CENTRAL, PORTARIAS, type Manifestacao } from "../../lib/mock-data";
+import { UNIDADES } from "../../lib/unidades";
 import { formatDateTime } from "../../lib/validators";
 import { DocumentList } from "../documents/document-list";
 import { RecordManager } from "../records/record-manager";
@@ -33,7 +34,7 @@ export function ManifestacoesManager() {
           label: "Unidade relacionada",
           kind: "select",
           full: true,
-          options: [...UNIDADES.map((u) => ({ value: u.nome, label: u.nome })), { value: "Não se aplica", label: "Não se aplica / outra" }],
+          options: [...[...UNIDADES.map((u) => u.nome), FARMACIA_CENTRAL].map((nome) => ({ value: nome, label: nome })), { value: "Não se aplica", label: "Não se aplica / outra" }],
         },
         { name: "descricao", label: "Descreva sua manifestação", kind: "textarea", required: true, maxLength: 1000, placeholder: "Conte o que aconteceu, quando e onde.", validate: (v) => (v.length < 20 ? "Descreva com ao menos 20 caracteres." : undefined) },
         { name: "nome", label: "Nome completo", kind: "text", required: (v) => v.tipo !== "Denúncia", help: "Denúncias podem ser anônimas.", prefill: (p) => p.nome },

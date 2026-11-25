@@ -1,9 +1,8 @@
 /**
  * Fonte única da arquitetura de navegação do portal SESAU Camaçari.
  *
- * Header (3 níveis), rodapé, breadcrumbs, menus laterais, busca, mapa do site
- * e o roteamento dos links internos das telas do Stitch (bridge.js) leem
- * daqui. Todos os textos foram extraídos das telas exportadas em /telas.
+ * Header (3 níveis), rodapé, breadcrumbs, menus laterais, busca e mapa do site
+ * leem daqui. Todos os textos foram extraídos das telas exportadas em /telas.
  */
 
 export type NavItem = {
@@ -59,49 +58,49 @@ export const CARTA_DE_SERVICOS_URL =
 
 export const PREFEITURA_URL = "https://www.camacari.ba.gov.br";
 
-const highlightRegulacao: Highlight = {
+export const highlightRegulacao: Highlight = {
   icon: "calendar_month",
   tag: "Central de Regulação",
   title: "Marcar Consulta & Exames",
   text: "Acompanhe a fila regulada do SUS, autorizações de exames especializados e pré-agendamentos para clínicos.",
 };
 
-const highlightPostos: Highlight = {
+export const highlightPostos: Highlight = {
   icon: "pin_drop",
   tag: "Sede e Costa",
   title: "Encontre seu Posto de Saúde",
   text: "Localize a UBS ou USF mais próxima do seu bairro, horários de atendimento médico e equipe de referência.",
-  cta: { label: "Abrir Mapa de Postos", icon: "map", href: POSTOS_HREF },
+  cta: { label: "Ver Postos de Saúde", icon: "map", href: POSTOS_HREF },
 };
 
-const highlightZoonoses: Highlight = {
+export const highlightZoonoses: Highlight = {
   icon: "pest_control",
   tag: "Vigilância Ativa",
   title: "Controle da Dengue e Zoonoses",
   text: "Solicitação de visita dos agentes de endemias, denúncia de focos de mosquito e agenda do Castramóvel.",
 };
 
-const highlightNoticiaDengue: Highlight = {
+export const highlightNoticiaDengue: Highlight = {
   icon: "calendar_today",
   tag: "Ação Preventiva",
   title: "Mutirão de combate ao mosquito Aedes aegypti percorre bairros da sede e orla de Camaçari",
   text: "Equipes de controle de endemias reforçam visitas domiciliares, aplicação de larvicidas e conscientização direta dos moradores para eliminar água parada.",
   image: {
-    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuB_N9CCOUHj391UA_bQuzy4vq9iCSsqKbJJpVXIX5NarP7z4PRU2POSPN6qe0HsrfNo_9aYQeDxwezk_9oB88s-EWgEipkqhK9Fb-DiIpIj-A7gc_d6Bqje_9DCmyqQseRWN7lejcMFhzEjrDNTHM1vXuUjjBnj_zDxbSYQJ6ODgmK2v3Z26LU4hUHmF0-rPqLUTLcaHMbkTGs7UIz8Mt_YsjxkpnA_xjJlUTl41m-q",
-    alt: "Agente de endemias de Camaçari inspecionando reservatório de água em quintal residencial",
+    src: "/images/noticia-combate-dengue.jpg",
+    alt: "Agente de endemias inspecionando reservatório de água em quintal residencial",
     date: "16 de Fevereiro, 2025",
     category: "Vigilância",
   },
 };
 
-const highlightNoticiaOdonto: Highlight = {
+export const highlightNoticiaOdonto: Highlight = {
   icon: "calendar_today",
   tag: "Saúde Itinerante",
   title: "Odontomóvel divulga cronograma de atendimentos clínicos gratuitos na costa do município",
   text: "Carreta equipada levará profilaxia, restaurações e triagens odontológicas aos distritos de Barra do Pojuca, Monte Gordo e Vila de Abrantes nas próximas duas semanas.",
   image: {
-    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDqpqlavdpU3xAG52QL4wYQjtKU98Wv4zsm3ecjKNJYMruNTjRIBa98Nu8sbVRiQ897VsbWok6URRxwn9Ih-lzy3tvD1EMlTCLpEjVlYIGYfiX3iku3WFqr_q842HjxKOE0lnSOLWbef2Uvd3kyJC8J7FsyqDPCzL3IzrYYB5hGH0RnMg4IzgmdJxzlWBDvolpvCucmSIwCjP45x0iVxFC3oeABWw_s2uPwaWFTZDEV",
-    alt: "Unidade móvel odontológica Odontomóvel estacionada em praça de Camaçari",
+    src: "/images/noticia-odontomovel.jpg",
+    alt: "Unidade móvel odontológica estacionada em uma praça",
     date: "14 de Fevereiro, 2025",
     category: "Odontologia",
   },
@@ -156,7 +155,7 @@ export const categories: NavCategory[] = [
     title: "Institucional",
     href: "/institucional",
     icon: "corporate_fare",
-    description: "Mapa de postos e funcionamento, ouvidoria SUS e transparência, TFD e logística.",
+    description: "Postos de saúde e funcionamento, ouvidoria SUS e transparência, TFD e logística.",
     keywords: ["institucional", "sesau", "secretaria", "gestão municipal"],
     sections: [
       {
@@ -167,7 +166,7 @@ export const categories: NavCategory[] = [
         keywords: ["posto", "postos de saúde", "ubs", "usf", "unidade", "mapa", "horário", "bairro", "cartão sus"],
         highlights: [highlightPostos],
         items: [
-          { label: "Mapa de Postos", footerLabel: "Mapa de Postos de Saúde", href: POSTOS_HREF },
+          { label: "Postos de Saúde", href: POSTOS_HREF },
           { label: "Atualização Cadastral", footerLabel: "Atualização Cadastral SUS", href: "/institucional/acesso-funcionamento/atualizacao-cadastral", keywords: ["cadastro", "cartão sus"] },
         ],
       },
@@ -408,89 +407,11 @@ export function isActivePath(pathname: string, href: string): boolean {
 }
 
 /* ------------------------------------------------------------------ */
-/* Links internos das telas do Stitch (todas exportadas com href="#")  */
+/* Blocos de conteúdo exibidos em mais de uma página                   */
 /* ------------------------------------------------------------------ */
 
-/** Texto do link (normalizado) → rota. Inclui rótulos do header, rodapé e CTAs das telas. */
-const stitchLinkAliases: Record<string, string> = (() => {
-  const map: Record<string, string> = {};
-  const add = (label: string, href: string) => {
-    map[normalize(label)] = href;
-  };
-  for (const category of categories) {
-    add(category.title, category.href);
-    for (const section of category.sections) {
-      add(section.label, section.href);
-      for (const item of section.items) {
-        add(item.label, item.href);
-        if (item.footerLabel) add(item.footerLabel, item.href);
-      }
-    }
-  }
-  // CTAs da Home (portal_da_sa_de_sesau_cama_ari_home)
-  add("Canais de Atendimento e Ouvidoria", OUVIDORIA_HREF);
-  add("Ver catálogo completo de postos e rotinas", POSTOS_HREF);
-  add("Consultar Estoque de Medicamentos", ESTOQUE_HREF);
-  add("Abrir Mapa de Postos", POSTOS_HREF);
-  add("Ver UPAs e Pronto Atendimento", "/upa-24h");
-  add("Acompanhar Regulação", "/servicos-clinicos/regulacao-agendamentos");
-  add("Ver Campanhas de Vacina", "/prevencao/noticias-imunizacao");
-  add("Agendar Castramóvel & Focos", "/vigilancia-sanitaria/servicos-veterinarios");
-  add("Acessar Boletim Epidemiológico e Notícias", "/prevencao/boletins-monitoramento");
-  add("Registrar Elogio ou Denúncia", OUVIDORIA_HREF);
-  add("Baixar Carta de Serviços (PDF)", CARTA_DE_SERVICOS_URL);
-  add("Carta de Serviços", CARTA_DE_SERVICOS_URL);
-  add("Ver Carta de Serviços", CARTA_DE_SERVICOS_URL);
-  add("Plantão UPA 24h", "/upa-24h");
-  add("Início", "/");
-  // Prevenção
-  add("Ver Postos Abertos", POSTOS_HREF);
-  add("Ver Mapa Completo das 38 Unidades", POSTOS_HREF);
-  // Postos / Remédios (rodapé do tema roxo)
-  add("Unidades e Telefones", POSTOS_HREF);
-  add("Horários de Atendimento", POSTOS_HREF);
-  add("Fazer Manifestação", OUVIDORIA_HREF);
-  add("Elogios e Reclamações", OUVIDORIA_HREF);
-  // Documentos e ações sem página própria
-  add("Ver Guia do CTA", "doc:guia-cta");
-  add("Regulamento Farmacêutico", "doc:regulamento-farmaceutico");
-  add("Saiba mais", "/prevencao/noticias-imunizacao/campanhas-de-vacina");
-  add("Ver escala", POSTOS_HREF);
-  add("WhatsApp Saúde", OUVIDORIA_HREF);
-  add("Termos de Uso", "/termos-de-uso");
-  add("Privacidade e LGPD", "/privacidade");
-  add("Ver todos os avisos", "/prevencao/noticias-imunizacao/ultimas-noticias");
-  add("Todas as notícias", "/prevencao/noticias-imunizacao/ultimas-noticias");
-  add("Ler notícia completa", "/prevencao/noticias-imunizacao/ultimas-noticias");
-  add("Saúde para Profissionais Protocolos e notas técnicas", PORTARIAS_HREF);
-  add("Conselho de Saúde Participação social e reuniões", PORTARIAS_HREF);
-  add("Documentos e Editais Relatórios e transparência", PORTARIAS_HREF);
-  add("Relatórios de Gestão", PORTARIAS_HREF);
-  add("Conselho de Saúde", PORTARIAS_HREF);
-  add("Prestação de Contas", PORTARIAS_HREF);
-  add("Acessibilidade", "/mapa-do-site");
-  add("Serviços", "/mapa-do-site");
-  add("SAMU 192 (Urgência)", "/upa-24h");
-  add("Portal da Prefeitura", PREFEITURA_URL);
-  // Cards de notícias da Home (marcados com data-bridge-link no build das telas)
-  add("noticia-vacinacao", "/prevencao/noticias-imunizacao/ultimas-noticias");
-  add("noticia-dengue", "/vigilancia-sanitaria/servicos-veterinarios");
-  add("noticia-odontomovel", "/servicos-clinicos/servicos-odontologicos");
-  return map;
-})();
-
-const stitchDataPaths: Record<string, string> = {
-  home: "/",
-  prevencao: "/prevencao",
-  institucional: "/institucional",
-  farmacia: "/farmacia",
-  "servicos-clinicos": "/servicos-clinicos",
-  "vigilancia-sanitaria": "/vigilancia-sanitaria",
-  "upa-urgencia": "/upa-24h",
-};
-
-/** Âncoras das telas → rota que exibe aquele bloco */
-const stitchAnchors: Record<string, string> = {
+/** id do bloco → página que o exibe */
+const blockPages: Record<string, string> = {
   "bloco-1-1": "/prevencao/boletins-monitoramento",
   "bloco-1-2": "/prevencao/noticias-imunizacao",
   "requisitos-vacina": "/prevencao/noticias-imunizacao/campanhas-de-vacina",
@@ -502,20 +423,8 @@ const stitchAnchors: Record<string, string> = {
   "farmacia-central": "/farmacia#farmacia-central",
 };
 
-/**
- * Resolve um link clicado dentro de uma tela do Stitch.
- * Prioridade: texto exato (mais específico) → data-path da categoria.
- * Retorna null quando o destino ainda não existe (ex.: PDF não publicado).
- */
-export function resolveStitchLink(dataPath: string, text: string): string | null {
-  const byText = stitchLinkAliases[normalize(text)];
-  if (byText) return byText;
-  if (dataPath && stitchDataPaths[dataPath]) return stitchDataPaths[dataPath];
-  return null;
-}
-
-export function resolveStitchAnchor(id: string): string | null {
-  return stitchAnchors[id] ?? null;
+export function blockHref(id: string): string {
+  return blockPages[id] ?? `#${id}`;
 }
 
 /* ------------------------------------------------------------------ */

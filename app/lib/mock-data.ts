@@ -1,6 +1,6 @@
 /**
  * Dados fictícios do MVP (demonstração). Centralizados aqui para que todas as
- * telas usem a mesma base. Nomes de unidades e bairros seguem as telas do Stitch.
+ * telas usem a mesma base. Os postos de saúde ficam em lib/unidades.ts.
  * Nenhum dado aqui representa informação oficial da SESAU Camaçari.
  */
 import type { BaseRecord } from "./store";
@@ -39,33 +39,8 @@ export const BAIRROS = [
   "Natal", "Arembepe", "Barra do Jacuípe", "Guarajuba", "Monte Gordo", "Itacimirim", "Vila de Abrantes", "Jauá", "Catu de Abrantes",
 ];
 
-/* ------------------------------------------------------------------ */
-/* Unidades de saúde                                                   */
-/* ------------------------------------------------------------------ */
-
-export type Unidade = {
-  nome: string;
-  tipo: string;
-  endereco: string;
-  bairro: string;
-  regiao: "Sede" | "Orla" | "Distrito";
-  telefone: string;
-  horario: string;
-  servicos: string[];
-};
-
-export const UNIDADES: Unidade[] = [
-  { nome: "USF Nova Vitória", tipo: "Unidade de Saúde da Família", endereco: "Rua Bahia, s/n", bairro: "Nova Vitória", regiao: "Sede", telefone: "(71) 3622-6410", horario: "Seg a Sex · 07h às 17h", servicos: ["Clínico geral", "Pediatria", "Vacinação", "Farmácia básica", "Pré-natal"] },
-  { nome: "UBS Arembepe", tipo: "Unidade Básica de Saúde", endereco: "Estrada do Coco, km 26", bairro: "Arembepe", regiao: "Orla", telefone: "(71) 3624-1180", horario: "Seg a Sex · 07h às 17h", servicos: ["Clínico geral", "Odontologia", "Vacinação", "Curativos", "Farmácia básica"] },
-  { nome: "USF Ponto Certo", tipo: "Unidade de Saúde da Família", endereco: "Av. Leste, 220", bairro: "Ponto Certo", regiao: "Sede", telefone: "(71) 3622-6455", horario: "Seg a Sex · 07h às 17h", servicos: ["Clínico geral", "Saúde da mulher", "Hiperdia", "Vacinação"] },
-  { nome: "USF Gravatá — Dr. José Ramos da Silva", tipo: "Unidade de Saúde da Família", endereco: "Rua da Amizade, s/n", bairro: "Gravatá", regiao: "Sede", telefone: "(71) 3622-7714", horario: "Farmácia: 08h às 16h30", servicos: ["Clínico geral", "Farmácia", "Vacinação", "Testagem rápida"] },
-  { nome: "USF Gleba B — Irmã Dulce", tipo: "Unidade de Saúde da Família", endereco: "Av. Eixo Urbano Central", bairro: "Gleba B", regiao: "Sede", telefone: "(71) 3622-6800", horario: "Farmácia: 08h às 17h", servicos: ["Clínico geral", "Farmácia", "Odontologia", "Pediatria"] },
-  { nome: "USF Parque Verde II", tipo: "Unidade de Saúde da Família", endereco: "Av. Rio Camaçari", bairro: "Parque Verde", regiao: "Sede", telefone: "(71) 3622-6490", horario: "Seg a Sex · 08h às 16h30", servicos: ["Clínico geral", "Vacinação", "Pré-natal"] },
-  { nome: "USF Gleba E", tipo: "Unidade de Saúde da Família", endereco: "Rua das Flores", bairro: "Gleba E", regiao: "Sede", telefone: "(71) 3622-6532", horario: "Seg a Sex · 08h às 16h30", servicos: ["Clínico geral", "Vacinação", "Saúde do idoso"] },
-  { nome: "USF Arembepe (Costa)", tipo: "Unidade de Saúde da Família", endereco: "Estrada do Coco, km 26", bairro: "Arembepe", regiao: "Orla", telefone: "(71) 3624-1185", horario: "Seg a Sex · 08h às 16h30", servicos: ["Vacinação", "Clínico geral", "Curativos"] },
-  { nome: "USF Monte Gordo", tipo: "Unidade de Saúde da Família", endereco: "Rua Principal, 40", bairro: "Monte Gordo", regiao: "Orla", telefone: "(71) 3624-2210", horario: "Seg a Sex · 07h às 17h", servicos: ["Clínico geral", "Farmácia básica", "Odontologia"] },
-  { nome: "Farmácia Central Municipal (Policlínica)", tipo: "Farmácia de referência", endereco: "Av. Jorge Amado, s/n", bairro: "Centro", regiao: "Sede", telefone: "(71) 3621-6824", horario: "Seg a Sex · 07h às 18h", servicos: ["Medicamentos especiais", "Psicotrópicos", "Insulinas", "Insumos especiais"] },
-];
+/** Nome usado em formulários. Os postos de saúde ficam em lib/unidades.ts */
+export const FARMACIA_CENTRAL = "Farmácia Central Municipal (Policlínica)";
 
 /* ------------------------------------------------------------------ */
 /* Documentos (boletins, portarias, guias)                             */
@@ -202,18 +177,20 @@ export type Caps = {
   nome: string;
   tipo: string;
   publico: string;
-  endereco: string;
+  /** null = endereço fictício, oculto até a validação da SESAU */
+  endereco: string | null;
   bairro: string;
-  telefone: string;
+  /** null = telefone fictício, oculto até a validação da SESAU */
+  telefone: string | null;
   horario: string;
 };
 
 export const CAPS_UNIDADES: Caps[] = [
-  { nome: "CAPS II Nise da Silveira", tipo: "CAPS II", publico: "Adultos com transtornos mentais graves e persistentes", endereco: "Rua do Contorno, 88", bairro: "Centro", telefone: "(71) 3621-5530", horario: "Seg a Sex · 08h às 18h" },
-  { nome: "CAPS AD Camaçari", tipo: "CAPS AD", publico: "Pessoas com necessidades decorrentes do uso de álcool e outras drogas", endereco: "Av. Radial B, 310", bairro: "Gleba A", telefone: "(71) 3621-5541", horario: "Seg a Sex · 08h às 18h" },
-  { nome: "CAPSi Crescer", tipo: "CAPSi", publico: "Crianças e adolescentes", endereco: "Rua Jequitibá, 52", bairro: "Gravatá", telefone: "(71) 3621-5560", horario: "Seg a Sex · 08h às 17h" },
-  { nome: "CAPS II Orla", tipo: "CAPS II", publico: "Adultos — atendimento aos distritos da orla", endereco: "Av. Beira-Mar, 1200", bairro: "Arembepe", telefone: "(71) 3624-3302", horario: "Seg a Sex · 08h às 17h" },
-  { nome: "Unidade de Acolhimento Adulto", tipo: "UA", publico: "Acolhimento transitório vinculado ao CAPS AD", endereco: "Rua das Palmeiras, 15", bairro: "Gleba C", telefone: "(71) 3621-5577", horario: "24 horas" },
+  { nome: "CAPS II Nise da Silveira", tipo: "CAPS II", publico: "Adultos com transtornos mentais graves e persistentes", endereco: null, bairro: "Centro", telefone: null, horario: "Seg a Sex · 08h às 18h" },
+  { nome: "CAPS AD Camaçari", tipo: "CAPS AD", publico: "Pessoas com necessidades decorrentes do uso de álcool e outras drogas", endereco: null, bairro: "Gleba A", telefone: null, horario: "Seg a Sex · 08h às 18h" },
+  { nome: "CAPSi Crescer", tipo: "CAPSi", publico: "Crianças e adolescentes", endereco: null, bairro: "Gravatá", telefone: null, horario: "Seg a Sex · 08h às 17h" },
+  { nome: "CAPS II Orla", tipo: "CAPS II", publico: "Adultos — atendimento aos distritos da orla", endereco: null, bairro: "Arembepe", telefone: null, horario: "Seg a Sex · 08h às 17h" },
+  { nome: "Unidade de Acolhimento Adulto", tipo: "UA", publico: "Acolhimento transitório vinculado ao CAPS AD", endereco: null, bairro: "Gleba C", telefone: null, horario: "24 horas" },
 ];
 
 export type RedeApoio = { nome: string; descricao: string; contato: string; href?: string; icon: string };
@@ -221,7 +198,7 @@ export type RedeApoio = { nome: string; descricao: string; contato: string; href
 export const REDES_APOIO: RedeApoio[] = [
   { nome: "CVV — Centro de Valorização da Vida", descricao: "Apoio emocional e prevenção do suicídio, gratuito e sigiloso, 24 horas.", contato: "Ligue 188", href: "tel:188", icon: "support_agent" },
   { nome: "SAMU 192", descricao: "Urgências e emergências, inclusive crises psiquiátricas com risco à vida.", contato: "Ligue 192", href: "tel:192", icon: "emergency" },
-  { nome: "Grupo de Apoio a Familiares (CAPS II)", descricao: "Encontros quinzenais para familiares e cuidadores, às quintas, 14h.", contato: "(71) 3621-5530", href: "tel:7136215530", icon: "groups" },
+  { nome: "Grupo de Apoio a Familiares (CAPS II)", descricao: "Encontros quinzenais para familiares e cuidadores, às quintas, 14h.", contato: "Telefone em validação pela SESAU", icon: "groups" },
   { nome: "Práticas Integrativas na Atenção Primária", descricao: "Yoga, meditação e auriculoterapia nas USF polo, com inscrição na recepção.", contato: "Procure sua USF de referência", icon: "self_improvement" },
   { nome: "Ouvidoria SUS", descricao: "Sugestões, elogios e reclamações sobre os serviços de saúde mental.", contato: "Ligue 136", href: "tel:136", icon: "record_voice_over" },
 ];
@@ -331,7 +308,7 @@ export const SEED_MANIFESTACOES: Manifestacao[] = [
     ...base("seed-man-1", "OUV-202610-104233", "Respondida", "2026-10-08T10:14:00.000Z"),
     tipo: "Elogio",
     assunto: "Atendimento",
-    unidade: "USF Gravatá — Dr. José Ramos da Silva",
+    unidade: "USF Gravatá",
     descricao: "Fui muito bem atendida pela equipe de enfermagem na campanha de vacinação contra a gripe. Atendimento rápido e humanizado.",
     nome: DEMO_USER.nome,
     email: DEMO_USER.email,
@@ -342,7 +319,7 @@ export const SEED_MANIFESTACOES: Manifestacao[] = [
     ...base("seed-man-2", "OUV-202611-118790", "Em análise", "2026-11-12T15:40:00.000Z"),
     tipo: "Reclamação",
     assunto: "Medicamentos",
-    unidade: "USF Gleba B — Irmã Dulce",
+    unidade: "USF Gleba B",
     descricao: "Losartana 50 mg em falta na farmácia da unidade há duas semanas. Preciso do medicamento de uso contínuo.",
     nome: DEMO_USER.nome,
     email: DEMO_USER.email,

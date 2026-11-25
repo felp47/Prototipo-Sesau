@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SectionRoute } from "../../components/category-page";
-import { StitchFrame } from "../../components/stitch-frame";
+import { CartaServicos } from "../../components/home/carta-servicos";
 
 export const metadata: Metadata = { title: "Transparência e Ouvidoria" };
 
@@ -9,7 +9,7 @@ export default function TransparenciaOuvidoriaPage() {
   return (
     <SectionRoute href="/institucional/transparencia-ouvidoria">
       <div className="rounded-2xl overflow-hidden shadow-sm">
-        <StitchFrame src="/telas/portal_da_sa_de_sesau_cama_ari_home/code.html" title="Carta de Serviços ao Cidadão de Camaçari" only={["carta-servicos"]} />
+        <CartaServicos />
       </div>
     </SectionRoute>
   );

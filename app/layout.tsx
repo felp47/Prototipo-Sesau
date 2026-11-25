@@ -3,9 +3,9 @@ import "./globals.css";
 import { Breadcrumbs } from "./components/breadcrumbs";
 import { DialogsProvider } from "./components/dialogs/global-dialogs";
 import { SiteHeader } from "./components/header/site-header";
+import { HashScroller } from "./components/hash-scroller";
 import { PortalProvider } from "./components/portal-provider";
 import { SiteFooter } from "./components/site-footer";
-import { HashScroller } from "./components/stitch-frame";
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" />
         {/* Fonte de ícones com display=block: evita exibir o nome do ícone como texto durante o carregamento */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font, @next/next/google-font-display */}
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
