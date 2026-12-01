@@ -39,6 +39,7 @@ export function MobileNav({ open, onClose, onDismiss, top, id }: MobileNavProps)
   return (
     <div
       id={id}
+      data-hc="panel"
       style={{ maxHeight: `calc(100dvh - ${top}px)` }}
       className="lg:hidden dropdown-enter absolute left-0 right-0 top-full z-50 bg-surface-card border-t border-border-subtle shadow-[0_12px_24px_rgba(74,21,77,0.12)] overflow-y-auto overscroll-contain"
     >
@@ -52,7 +53,7 @@ export function MobileNav({ open, onClose, onDismiss, top, id }: MobileNavProps)
             pathname === "/" ? "bg-brand-purple-soft text-brand-purple-deep" : "text-on-surface-variant hover:bg-brand-purple-soft hover:text-brand-purple-deep"
           }`}
         >
-          <span className="material-symbols-outlined text-[20px]">home</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[20px]">home</span>
           Início
         </Link>
         <nav aria-label="Menu principal (mobile)" className="flex flex-col gap-space-xs">
@@ -69,7 +70,7 @@ export function MobileNav({ open, onClose, onDismiss, top, id }: MobileNavProps)
                     aria-current={pathname === category.href ? "page" : undefined}
                     className={`flex-1 flex items-center gap-2 px-space-md py-3 font-label-md text-label-md ${active ? "text-brand-purple-deep" : "text-on-surface-variant"}`}
                   >
-                    <span className="material-symbols-outlined text-brand-purple-vivid text-[20px]">{category.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[20px]">{category.icon}</span>
                     {category.title}
                   </Link>
                   <button
@@ -80,7 +81,7 @@ export function MobileNav({ open, onClose, onDismiss, top, id }: MobileNavProps)
                     onClick={() => setExpanded(isExpanded ? null : category.href)}
                     className="h-12 w-12 flex items-center justify-center text-text-muted hover:text-brand-purple-deep border-l border-border-subtle"
                   >
-                    <span className={`material-symbols-outlined text-[22px] transition-transform ${isExpanded ? "rotate-180" : ""}`}>expand_more</span>
+                    <span aria-hidden="true" className={`material-symbols-outlined text-[22px] transition-transform ${isExpanded ? "rotate-180" : ""}`}>expand_more</span>
                   </button>
                 </div>
                 {isExpanded && (

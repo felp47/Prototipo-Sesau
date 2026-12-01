@@ -23,7 +23,7 @@ export function GuideCard({ eyebrow, title, children }: GuideCardProps) {
       <div className={`flex items-center justify-between gap-2 lg:block lg:pb-3 lg:mb-3 ${open ? "pb-3 mb-3" : ""}`}>
         <div className="min-w-0">
           <span className="font-label-sm text-label-sm uppercase font-bold text-brand-purple-base tracking-wider">{eyebrow}</span>
-          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-1">{title}</h3>
+          <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-1">{title}</h2>
         </div>
         <button
           type="button"

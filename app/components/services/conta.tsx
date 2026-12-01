@@ -145,7 +145,7 @@ export function MinhaConta() {
   if (!perfil) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-space-lg items-start">
-        <ServiceCard id="entrar" icon="login" title="Entrar ou criar cadastro" description="Identifique-se com seus dados para acompanhar seus protocolos em um só lugar.">
+        <ServiceCard id="entrar" level={2} icon="login" title="Entrar ou criar cadastro" description="Identifique-se com seus dados para acompanhar seus protocolos em um só lugar.">
           <PerfilForm mode="login" />
         </ServiceCard>
         <div className="bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3">
@@ -200,7 +200,7 @@ export function MinhaConta() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/institucional/acesso-funcionamento/atualizacao-cadastral" className="h-11 px-space-md rounded-lg bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft font-label-md text-label-md inline-flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px]">edit</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">edit</span>
             Atualizar dados
           </Link>
           <Button variant="secondary" icon="logout" onClick={() => setConfirmLogout(true)}>
@@ -218,7 +218,7 @@ export function MinhaConta() {
           <div key={g.titulo} className="bg-surface-card rounded-2xl shadow-sm p-space-md flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 font-label-lg text-label-lg text-brand-purple-deep">
-                <span className="material-symbols-outlined text-brand-purple-vivid text-[22px]">{g.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[22px]">{g.icon}</span>
                 {g.titulo}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold">{g.itens.length}</span>
@@ -240,7 +240,7 @@ export function MinhaConta() {
             )}
             <Link href={g.href} className="mt-auto font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
               Gerenciar
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
         ))}

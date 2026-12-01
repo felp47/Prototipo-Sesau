@@ -14,6 +14,8 @@ type SearchBoxProps = {
   /** Mostrar sugestões enquanto digita */
   suggestions?: boolean;
   onNavigate?: () => void;
+  /** Nome da área de busca para leitores de tela (precisa ser único na página) */
+  label?: string;
 };
 
 const STITCH_INPUT =
@@ -30,6 +32,7 @@ export function SearchBox({
   defaultValue = "",
   suggestions = true,
   onNavigate,
+  label = "Busca no portal",
 }: SearchBoxProps) {
   const router = useRouter();
   const listId = useId();
@@ -85,7 +88,7 @@ export function SearchBox({
   }
 
   return (
-    <form ref={wrapper} role="search" className={className} onSubmit={submit} noValidate>
+    <form ref={wrapper} role="search" aria-label={label} className={className} onSubmit={submit} noValidate>
       <input
         className={`${inputClassName}${error ? " border-error focus:border-error" : ""}`}
         placeholder={placeholder}
@@ -140,7 +143,7 @@ export function SearchBox({
                       }`}
                     >
                       <span className="block font-semibold">{result.title}</span>
-                      <span className="block text-text-muted text-[12px] leading-4">{result.context}</span>
+                      <span className="block text-text-muted text-(length:--text-caption) leading-4">{result.context}</span>
                     </Link>
                   </li>
                 ))}
@@ -159,7 +162,7 @@ export function SearchBox({
               className="mt-1 pt-1 border-t border-border-subtle/50 flex items-center justify-between px-space-sm py-1.5 rounded-lg font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark"
             >
               Ver todos os resultados
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
         </div>

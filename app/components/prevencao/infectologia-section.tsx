@@ -38,9 +38,9 @@ export function InfectologiaSection() {
             </div>
             <UnitAddress />
             <div>
-              <h4 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold mb-3 flex items-center gap-2">
+              <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold mb-3 flex items-center gap-2">
                 <Icon name="medical_services" className="text-primary text-[22px]" /> Especialidades e Serviços Disponíveis
-              </h4>
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
                 {SPECIALTIES.map((item) => (
                   <div key={item.title} className="p-3 bg-surface-container-low rounded-xl">
@@ -107,9 +107,9 @@ function UnitAddress() {
 function HowItWorks() {
   return (
     <div className="bg-surface-card rounded-2xl p-space-lg shadow-xs">
-      <h4 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold mb-space-sm flex items-center gap-2">
+      <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold mb-space-sm flex items-center gap-2">
         <Icon name="directions_walk" className="text-secondary text-[24px]" /> Como Funciona o Acolhimento sem Fila
-      </h4>
+      </h3>
       <div className="space-y-space-md">
         {STEPS.map((step, index) => (
           <div key={step.title} className="flex items-start gap-3">

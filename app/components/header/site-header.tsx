@@ -20,7 +20,7 @@ const A11Y_BUTTON = "px-space-xs max-lg:h-10 max-lg:min-w-9 hover:text-primary-f
  */
 export function SiteHeader() {
   const pathname = usePathname();
-  const { increaseFont, decreaseFont, toggleContrast, contrast, notify } = usePortal();
+  const { increaseFont, decreaseFont, canIncrease, canDecrease, toggleContrast, contrast, notify } = usePortal();
   const { perfil } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuTop, setMenuTop] = useState(153);
@@ -70,28 +70,28 @@ export function SiteHeader() {
       </a>
 
       {/* Barra de acessibilidade */}
-      <div className="bg-brand-purple-deep text-text-on-purple">
+      <div className="focus-on-dark bg-brand-purple-deep text-text-on-purple">
         <div className={`${CONTAINER} h-10 flex items-center justify-between font-label-sm text-label-sm`}>
           <div className="flex items-center gap-space-xs sm:gap-space-md">
             <span className="flex items-center gap-space-xs font-semibold">
-              <span className="material-symbols-outlined text-[17px]">accessibility_new</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[17px]">accessibility_new</span>
               <span className="hidden sm:inline">Acessibilidade</span>
             </span>
             <div className="flex items-center max-sm:gap-0 gap-space-xs">
-              <button className={`${A11Y_BUTTON} font-bold`} title="Aumentar fonte" type="button" onClick={increaseFont}>
-                A+
+              <button className={`${A11Y_BUTTON} font-bold`} title="Aumentar o tamanho do texto" type="button" aria-disabled={!canIncrease} onClick={increaseFont}>
+                A+<span className="sr-only"> aumentar o tamanho do texto</span>
               </button>
-              <button className={`${A11Y_BUTTON} font-bold`} title="Diminuir fonte" type="button" onClick={decreaseFont}>
-                A-
+              <button className={`${A11Y_BUTTON} font-bold`} title="Diminuir o tamanho do texto" type="button" aria-disabled={!canDecrease} onClick={decreaseFont}>
+                A-<span className="sr-only"> diminuir o tamanho do texto</span>
               </button>
               <button
                 className={`${A11Y_BUTTON} flex items-center gap-0.5`}
-                title="Alto Contraste"
+                title="Ativar ou desativar o alto contraste"
                 type="button"
                 aria-pressed={contrast}
                 onClick={toggleContrast}
               >
-                <span className="material-symbols-outlined text-[16px]">contrast</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">contrast</span>
                 Contraste
               </button>
               <button
@@ -102,7 +102,7 @@ export function SiteHeader() {
                   notify("A tradução em Libras depende da instalação do widget oficial VLibras (gov.br), que ainda não foi configurado neste portal.")
                 }
               >
-                <span className="material-symbols-outlined text-[16px]">sign_language</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">sign_language</span>
                 Libras
               </button>
             </div>
@@ -115,7 +115,7 @@ export function SiteHeader() {
               target="_blank"
             >
               Portal da Prefeitura de Camaçari
-              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[15px]">open_in_new</span>
             </a>
           </div>
         </div>
@@ -124,11 +124,11 @@ export function SiteHeader() {
       {/* Identidade + busca + conta */}
       <div className="bg-surface-card border-b border-border-subtle">
         <div className={`${CONTAINER} h-16 lg:h-20 flex items-center justify-between gap-space-sm sm:gap-space-md`}>
-          <Link href="/" className="flex items-center gap-space-sm sm:gap-space-md min-w-0" aria-label="Secretaria Municipal da Saúde — página inicial">
+          <Link href="/" className="flex items-center gap-space-sm sm:gap-space-md min-w-0">
             <div className="flex items-center gap-space-sm shrink-0">
               <Image
                 src="/images/logo-sesau-camacari.png"
-                alt="Prefeitura de Camaçari — Secretaria de Saúde"
+                alt="Prefeitura de Camaçari"
                 width={960}
                 height={337}
                 loading="eager"
@@ -140,6 +140,7 @@ export function SiteHeader() {
             <div className="flex flex-col justify-center min-w-0">
               <span className="font-headline-sm text-headline-sm text-brand-purple-deep leading-tight max-sm:text-[13px] max-sm:leading-4 min-[400px]:max-sm:text-[15px] min-[400px]:max-sm:leading-[18px] sm:truncate">Secretaria Municipal da Saúde</span>
               <span className="hidden sm:block font-label-sm text-label-sm text-text-muted truncate">Camaçari · Bahia · SUS - Sistema Único de Saúde</span>
+              <span className="sr-only">(página inicial)</span>
             </div>
           </Link>
           <div className="flex items-center gap-space-md shrink-0">
@@ -150,7 +151,7 @@ export function SiteHeader() {
               aria-label={perfil ? `Minha Conta: ${perfil.nome.split(" ")[0]}` : "Minha Conta"}
               className="h-11 px-space-sm sm:px-space-md rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-md text-label-md flex items-center gap-space-xs transition-all border border-border-subtle"
             >
-              <span className="material-symbols-outlined text-[20px]">account_circle</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">account_circle</span>
               <span className="hidden sm:inline">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Minha Conta"}</span>
             </Link>
           </div>
@@ -169,7 +170,7 @@ export function SiteHeader() {
             aria-controls="menu-mobile"
             onClick={toggleMobile}
           >
-            <span className="material-symbols-outlined text-[22px]">{mobileOpen ? "close" : "menu"}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[22px]">{mobileOpen ? "close" : "menu"}</span>
             Menu
           </button>
           <div className="flex items-center gap-space-xs shrink-0">
@@ -186,8 +187,11 @@ export function SiteHeader() {
               className="px-space-sm py-1.5 max-lg:min-h-10 rounded-full bg-status-emergency-bg border border-error/20 text-status-emergency font-label-sm text-label-sm font-bold flex items-center gap-1 hover:bg-status-emergency hover:text-on-error transition-all"
               href="/upa-24h"
             >
-              <span className="material-symbols-outlined text-[16px]">emergency</span>
-              Plantão UPA 24h
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">emergency</span>
+              {/* Com texto ampliado, "Plantão" fica só para leitores de tela onde falta espaço */}
+              <span>
+                <span className="upa-prefix">Plantão </span>UPA 24h
+              </span>
             </Link>
           </div>
         </div>

@@ -242,7 +242,7 @@ function InitialState() {
         <h4 className="font-label-lg text-label-lg text-slate-800">Digite o nome do remédio e escolha uma localidade</h4>
         <p className="font-body-md text-body-md text-text-muted">para consultar as orientações de retirada disponíveis na rede municipal.</p>
       </div>
-      <p className="text-xs text-slate-400 italic">(Nenhum dado é exibido sem que o cidadão inicie a consulta)</p>
+      <p className="text-xs text-text-muted italic">(Nenhum dado é exibido sem que o cidadão inicie a consulta)</p>
     </div>
   );
 }
@@ -252,7 +252,7 @@ function OrientationCard({ item }: { item: Orientation }) {
     <article className="bg-surface-card rounded-xl p-6 sm:p-7 shadow-xs border border-border-subtle hover:border-brand-purple-base/50 transition-all space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-subtle pb-4">
         <div>
-          <span className="text-[11px] font-bold tracking-wider uppercase text-brand-purple-base bg-brand-purple-soft px-2.5 py-1 rounded-sm">{TIPO_LABEL[item.unit.tipo]}</span>
+          <span className="text-(length:--text-caption-xs) font-bold tracking-wider uppercase text-brand-purple-base bg-brand-purple-soft px-2.5 py-1 rounded-sm">{TIPO_LABEL[item.unit.tipo]}</span>
           <h4 className="font-headline-sm text-headline-sm text-slate-900 mt-2">{item.unit.nome}</h4>
           <p className="text-xs text-text-muted flex items-center gap-1.5 mt-0.5">
             <Icon name="location_on" className="text-[15px] text-brand-purple-base" />

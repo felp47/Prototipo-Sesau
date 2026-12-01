@@ -19,6 +19,7 @@ export function SearchResults() {
         key={query}
         defaultValue={query}
         suggestions={false}
+        label="Nova busca"
         className="relative w-full max-w-2xl"
         placeholder="Qual serviço de saúde você está procurando?"
       />
@@ -39,7 +40,7 @@ export function SearchResults() {
         <p className="font-body-md text-body-md text-text-muted">Digite um termo para pesquisar as páginas do portal.</p>
       ) : results.length === 0 ? (
         <div role="status" className="bg-surface-card rounded-2xl p-8 shadow-sm flex flex-col items-center text-center gap-3">
-          <span className="material-symbols-outlined text-brand-purple-base text-[40px]">search_off</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[40px]">search_off</span>
           <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep">Nenhum resultado para &ldquo;{query}&rdquo;</h2>
           <p className="font-body-md text-body-md text-text-muted max-w-xl">
             Verifique a grafia ou tente termos mais gerais. Você também pode navegar pelos cinco eixos do portal:
@@ -73,7 +74,7 @@ export function SearchResults() {
                     <h2 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-brand-purple-base transition-colors">{result.title}</h2>
                     <p className="font-body-md text-body-md text-text-muted">{result.description}</p>
                   </div>
-                  <span className="material-symbols-outlined text-brand-purple-base text-[22px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[22px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
                 </Link>
               </li>
             ))}

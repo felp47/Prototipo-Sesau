@@ -6,6 +6,7 @@ import { SiteHeader } from "./components/header/site-header";
 import { HashScroller } from "./components/hash-scroller";
 import { PortalProvider } from "./components/portal-provider";
 import { SiteFooter } from "./components/site-footer";
+import { A11Y_BOOT_SCRIPT } from "./lib/a11y-prefs";
 
 export const metadata: Metadata = {
   title: {
@@ -17,8 +18,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR">
+    // suppressHydrationWarning: o script abaixo ajusta classe e estilo do <html> antes da hidratação
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {/* Aplica A+/A- e alto contraste salvos antes da primeira pintura (evita piscar) */}
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
@@ -32,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <DialogsProvider>
           <SiteHeader />
           <div className="lg:pt-[169px]">
-            <div className="site-content">
+            <div>
               <Breadcrumbs />
               <main id="conteudo-principal" tabIndex={-1} className="w-full bg-surface-canvas min-h-[50vh] focus:outline-none">
                 {children}

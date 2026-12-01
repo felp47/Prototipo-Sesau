@@ -229,7 +229,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-purple-soft text-brand-purple-base flex items-center justify-center">
-            <span className="material-symbols-outlined text-[24px]">{props.icon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[24px]">{props.icon}</span>
           </div>
           <div>
             <h3 className="font-headline-md text-headline-md text-brand-purple-deep">{props.title}</h3>
@@ -254,7 +254,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           </span>
           {!cpf && (
             <Link href="/minha-conta" className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px]">login</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">login</span>
               Entrar para vincular à sua conta
             </Link>
           )}
@@ -264,7 +264,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto] gap-2 items-end">
             <label className="relative sm:col-span-2 xl:col-span-1">
               <span className="sr-only">Buscar em {props.title}</span>
-              <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+              <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
               <input
                 type="search"
                 value={query}
@@ -326,7 +326,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
 
         {visible.length === 0 ? (
           <div className="flex flex-col items-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed border-border-strong">
-            <span className="material-symbols-outlined text-brand-purple-base text-[36px]">inbox</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">inbox</span>
             <p className="font-label-md text-label-md text-brand-purple-deep">{props.emptyMessage}</p>
             <Button variant="secondary" icon={props.createActions[0].icon} onClick={() => openCreate(props.createActions[0].preset)}>
               {props.createActions[0].label}
@@ -334,7 +334,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           </div>
         ) : filtered.length === 0 ? (
           <div role="status" className="flex flex-col items-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed border-border-strong">
-            <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
             <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum registro corresponde aos filtros.</p>
             <Button
               variant="ghost"

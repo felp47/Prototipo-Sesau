@@ -7,7 +7,7 @@ const TAG = {
   success: "bg-status-success-bg text-secondary font-semibold",
   purple: "bg-brand-purple-soft text-brand-purple-deep font-semibold",
   warning: "bg-status-warning-bg text-status-warning font-semibold",
-  emergency: "bg-status-emergency-bg text-status-emergency font-bold animate-pulse",
+  emergency: "bg-status-emergency-bg text-status-emergency font-bold",
 };
 
 const CTA = {

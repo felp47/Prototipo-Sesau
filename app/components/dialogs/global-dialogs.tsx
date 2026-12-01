@@ -61,7 +61,7 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
                   href={`tel:${onlyDigits(unit.data.telefone)}`}
                   className="h-11 px-space-md rounded-lg bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft font-label-md text-label-md inline-flex items-center gap-2"
                 >
-                  <span className="material-symbols-outlined text-[18px]">call</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">call</span>
                   Ligar
                 </a>
               )}

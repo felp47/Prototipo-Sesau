@@ -29,7 +29,7 @@ export function PageHero({ icon, badge, title, description }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
           <div className="lg:col-span-8 flex flex-col gap-space-xs">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold">
-              <span className="material-symbols-outlined text-[16px] text-brand-purple-vivid">{icon}</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-brand-purple-vivid">{icon}</span>
               <span>{badge}</span>
             </div>
             <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-brand-purple-deep tracking-tight">{title}</h1>
@@ -49,15 +49,15 @@ function ContactCard() {
       <span className="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Gabinete da Secretaria</span>
       <div className="flex flex-col gap-2 font-label-md text-label-md text-on-surface">
         <a href="tel:7136216824" className="flex items-center gap-2 max-lg:min-h-11 hover:text-brand-purple-base transition-colors">
-          <span className="material-symbols-outlined text-brand-purple-vivid text-[20px]">call</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[20px]">call</span>
           (71) 3621-6824
         </a>
         <span className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-brand-purple-vivid text-[20px]">schedule</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[20px]">schedule</span>
           Segunda a Sexta · 08h às 17h
         </span>
         <span className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-brand-purple-vivid text-[20px]">location_on</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[20px]">location_on</span>
           Centro Administrativo de Camaçari
         </span>
       </div>
@@ -65,7 +65,7 @@ function ContactCard() {
         href="/institucional/transparencia-ouvidoria"
         className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1 max-lg:min-h-11"
       >
-        <span className="material-symbols-outlined text-[16px]">contact_support</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-[16px]">contact_support</span>
         <span>Canais de Atendimento e Ouvidoria</span>
       </Link>
     </div>
@@ -103,14 +103,14 @@ function OtherAxes({ categories: others, className }: { categories: NavCategory[
   return (
     <div className={`bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3 ${className}`}>
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary-fixed-dim text-[24px]">account_tree</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary-fixed-dim text-[24px]">account_tree</span>
         <span className="font-headline-sm text-headline-sm font-bold">Outros eixos</span>
       </div>
       <nav aria-label="Outros eixos" className="flex flex-col gap-1">
         {others.map((other) => (
           <Link key={other.href} href={other.href} className="flex items-center justify-between bg-white/10 hover:bg-white/20 p-3 rounded-lg font-label-md text-label-md transition-colors">
             <span>{other.title}</span>
-            <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_right</span>
           </Link>
         ))}
       </nav>
@@ -133,7 +133,7 @@ function ItemCards({ items, eyebrow }: { items: NavItem[]; eyebrow?: string }) {
             {eyebrow && <span className="font-label-sm text-label-sm font-bold text-brand-purple-vivid uppercase tracking-wide">{eyebrow}</span>}
             <h3 className="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-brand-purple-base transition-colors">{item.footerLabel ?? item.label}</h3>
           </div>
-          <span className="material-symbols-outlined text-brand-purple-base text-[22px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[22px] transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
         </Link>
       ))}
     </div>
@@ -143,7 +143,7 @@ function ItemCards({ items, eyebrow }: { items: NavItem[]; eyebrow?: string }) {
 function SectionHeading({ section }: { section: NavSection }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="material-symbols-outlined w-8 h-8 shrink-0 rounded-full bg-brand-purple-soft text-brand-purple-deep flex items-center justify-center text-[18px]">{section.icon}</span>
+      <span aria-hidden="true" className="material-symbols-outlined w-8 h-8 shrink-0 rounded-full bg-brand-purple-soft text-brand-purple-deep flex items-center justify-center text-[18px]">{section.icon}</span>
       <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">
         <Link href={section.href} className="hover:text-brand-purple-base transition-colors">
           {section.label}

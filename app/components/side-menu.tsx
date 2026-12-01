@@ -34,10 +34,10 @@ export function SideMenu({ eyebrow, title, items }: SideMenuProps) {
             <div key={item.href} className="flex flex-col gap-1">
               <Link href={item.href} aria-current={active ? "page" : undefined} className={`${ITEM} ${active || expanded ? ITEM_ACTIVE : ITEM_IDLE}`}>
                 <div className="flex items-center gap-2">
-                  <span className={`material-symbols-outlined text-[20px] ${active || expanded ? "text-brand-purple-vivid" : "text-text-muted"}`}>{item.icon}</span>
+                  <span aria-hidden="true" className={`material-symbols-outlined text-[20px] ${active || expanded ? "text-brand-purple-vivid" : "text-text-muted"}`}>{item.icon}</span>
                   <span>{item.label}</span>
                 </div>
-                <span className={`material-symbols-outlined text-[18px] transition-transform ${expanded ? "rotate-90" : ""}`}>chevron_right</span>
+                <span aria-hidden="true" className={`material-symbols-outlined text-[18px] transition-transform ${expanded ? "rotate-90" : ""}`}>chevron_right</span>
               </Link>
               {expanded && (
                 <div className="ml-5 pl-3 border-l border-border-subtle flex flex-col gap-0.5">

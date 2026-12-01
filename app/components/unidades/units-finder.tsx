@@ -150,7 +150,7 @@ export function UnitsFinder() {
                   <div key={item.title} className="p-2.5 rounded-lg bg-surface-canvas text-center">
                     <Icon name={item.icon} className="text-brand-purple-base text-lg block mx-auto mb-1" />
                     <span className="font-semibold block text-on-surface">{item.title}</span>
-                    <span className="text-text-muted text-[11px] leading-4">{item.text}</span>
+                    <span className="text-text-muted text-(length:--text-caption-xs) leading-4">{item.text}</span>
                   </div>
                 ))}
               </div>

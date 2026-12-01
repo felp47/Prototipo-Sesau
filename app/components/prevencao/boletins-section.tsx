@@ -148,8 +148,8 @@ function Indicators() {
             <span>Circulação: Influenza A / VSR</span>
             <span className="text-status-warning font-semibold">Estável</span>
           </div>
-          <div className="w-full bg-border-subtle h-2 rounded-full overflow-hidden">
-            <div className="bg-status-warning h-full rounded-full w-[58%]" />
+          <div data-hc="track" className="w-full bg-border-subtle h-2 rounded-full overflow-hidden">
+            <div data-hc="fill" className="bg-status-warning h-full rounded-full w-[58%]" />
           </div>
         </div>
       </IndicatorCard>

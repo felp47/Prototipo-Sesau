@@ -20,7 +20,7 @@ function SearchInput({ value, onChange, placeholder, label }: { value: string; o
   return (
     <label className="relative block">
       <span className="sr-only">{label}</span>
-      <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+      <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
       <input type="search" value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={SEARCH} />
     </label>
   );
@@ -29,7 +29,7 @@ function SearchInput({ value, onChange, placeholder, label }: { value: string; o
 function EmptyResult({ message, onReset }: { message: string; onReset?: () => void }) {
   return (
     <div role="status" className="flex flex-col items-center text-center gap-2 py-8 rounded-xl border border-dashed border-border-strong">
-      <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+      <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
       <p className="font-label-md text-label-md text-brand-purple-deep">{message}</p>
       {onReset && (
         <Button variant="ghost" icon="filter_alt_off" onClick={onReset}>
@@ -253,7 +253,7 @@ export function CentrosCaps() {
               <div className="flex flex-wrap gap-3 mt-1">
                 {c.telefone ? (
                   <a href={`tel:${onlyDigits(c.telefone)}`} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
+                    <span aria-hidden="true" className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
                   </a>
                 ) : (
                   <span className="font-label-sm text-label-sm">
@@ -276,7 +276,7 @@ export function RedesApoio() {
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {REDES_APOIO.map((r) => (
           <li key={r.nome} className="rounded-xl border border-border-subtle bg-surface-canvas p-3 flex gap-3">
-            <span className="material-symbols-outlined text-brand-purple-vivid text-[26px]">{r.icon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[26px]">{r.icon}</span>
             <div>
               <p className="font-label-lg text-label-lg">{r.nome}</p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">{r.descricao}</p>

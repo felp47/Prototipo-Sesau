@@ -118,7 +118,7 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-2">
         <label className="relative sm:col-span-2 xl:col-span-4">
           <span className="sr-only">Buscar documentos</span>
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+          <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
           <input
             type="search"
             value={query}
@@ -162,7 +162,7 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center text-center gap-2 py-8 rounded-xl border border-dashed border-border-strong">
-          <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
           <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum documento encontrado para os filtros selecionados.</p>
           <Button variant="ghost" icon="filter_alt_off" onClick={reset}>
             Limpar filtros
@@ -172,7 +172,7 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
         <ul className="flex flex-col gap-2">
           {items.map((doc) => (
             <li key={doc.id} className="rounded-xl border border-border-subtle bg-surface-canvas p-3 flex flex-col sm:flex-row sm:items-center gap-3">
-              <span className="material-symbols-outlined text-brand-purple-vivid text-[26px]">description</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[26px]">description</span>
               <div className="flex-1 min-w-0">
                 <p className="font-label-lg text-label-lg text-on-surface">{doc.titulo}</p>
                 <p className="font-label-sm text-label-sm text-text-muted">
@@ -181,9 +181,10 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
               </div>
               <div className="flex gap-1.5 shrink-0">
                 <Button variant="secondary" icon="visibility" onClick={() => setViewing(doc)}>
-                  Ver
+                  Ver<span className="sr-only"> {doc.titulo}</span>
                 </Button>
-                <Button variant="secondary" icon="download" onClick={() => downloadDocument(doc)} aria-label={`Baixar ${doc.titulo}`}>
+                <Button variant="secondary" icon="download" onClick={() => downloadDocument(doc)}>
+                  <span className="sr-only">Baixar {doc.titulo}, </span>
                   {doc.tamanho}
                 </Button>
               </div>
