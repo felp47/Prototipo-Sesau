@@ -8,29 +8,29 @@ type NewsItem = Pick<Highlight, "tag" | "title" | "text" | "image"> & { href: st
 
 const NEWS: NewsItem[] = [
   {
-    tag: "Campanha Municipal",
+    tag: "Campanha",
     tagClassName: "bg-brand-purple-deep/90 text-white",
-    title: "Mutirão de Vacinação nas USFs de Camaçari atinge cobertura recorde no público infantil",
-    text: "Ação concentrada nos fins de semana facilitou o acesso de pais e responsáveis, garantindo atualização da caderneta de vacinas e proteção contra sarampo, pólio e gripe.",
+    title: "Mutirão de vacinação nos postos bate recorde entre as crianças",
+    text: "Com vacinação nos fins de semana, mais pais conseguiram levar os filhos. As crianças ficaram protegidas contra sarampo, pólio e gripe.",
     image: {
       src: "/images/noticia-mutirao-vacinacao.jpg",
       alt: "Enfermeira aplicando vacina no braço de uma criança acompanhada pela mãe em posto de saúde",
-      date: "18 de Fevereiro, 2025",
-      category: "Imunização",
+      date: "18 de fevereiro de 2025",
+      category: "Vacinação",
     },
-    cta: "Ler comunicado na íntegra",
+    cta: "Ler notícia",
     href: "/prevencao/noticias-imunizacao/ultimas-noticias",
   },
   {
     ...highlightNoticiaDengue,
     tagClassName: "bg-status-warning-bg text-status-warning font-semibold",
-    cta: "Ver roteiro dos bairros",
+    cta: "Ver bairros visitados",
     href: "/vigilancia-sanitaria/servicos-veterinarios",
   },
   {
     ...highlightNoticiaOdonto,
     tagClassName: "bg-status-success-bg text-secondary font-semibold",
-    cta: "Consultar datas e locais",
+    cta: "Ver datas e locais",
     href: "/servicos-clinicos/servicos-odontologicos",
   },
 ];
@@ -39,11 +39,11 @@ export function HomeNews() {
   return (
     <section id="noticias" className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-12 lg:py-16 w-full">
       <HomeSectionHeading
-        eyebrow="Comunicação e Alertas em Tempo Real"
+        eyebrow="Notícias"
         eyebrowClassName="text-brand-purple-deep"
-        title="Notícias e Campanhas Oficiais"
-        text="Ações comunitárias, mutirões de campo e atualizações de saúde preventiva em Camaçari."
-        link={{ label: "Acessar Boletim Epidemiológico e Notícias", href: "/prevencao/boletins-monitoramento" }}
+        title="Notícias e campanhas"
+        text="Mutirões, campanhas e avisos de saúde em Camaçari."
+        link={{ label: "Ver boletins de saúde", href: "/prevencao/boletins-monitoramento" }}
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
         {NEWS.map((item) => (

@@ -59,7 +59,7 @@ export function SiteFooter() {
             </Link>
             <div className="flex items-center gap-1">
               <span aria-hidden="true" className="material-symbols-outlined text-[18px]">schedule</span>
-              <span>Atendimento: Seg a Sex, 08h às 17h</span>
+              <span>Atendimento: segunda a sexta, das 8h às 17h</span>
             </div>
           </div>
         </div>
@@ -90,8 +90,8 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-4 text-center text-(length:--text-caption) text-text-muted-on-dark">
-          Versão de demonstração (MVP): os dados são fictícios, exceto a lista de postos de saúde, reunida de fontes públicas e sem validação formal da SESAU. Os registros ficam somente neste navegador e
-          nenhuma informação é enviada à SESAU.
+          Versão de teste: os dados são de exemplo, menos a lista de postos de saúde, que vem de fontes públicas e ainda não foi validada pela SESAU. O que você registra fica só neste
+          navegador e não é enviado à SESAU.
         </p>
       </div>
     </footer>

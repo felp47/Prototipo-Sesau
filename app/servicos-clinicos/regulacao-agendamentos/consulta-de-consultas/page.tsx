@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ItemRoute } from "../../../components/category-page";
 import { ConsultaConsultas } from "../../../components/services/clinicos";
 
-export const metadata: Metadata = { title: "Consulta de Consultas" };
+export const metadata: Metadata = { title: "Ver minhas consultas e exames" };
 
 export default function ConsultaDeConsultasPage() {
   return (

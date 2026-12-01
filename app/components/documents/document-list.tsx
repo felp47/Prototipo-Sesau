@@ -48,7 +48,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
                 notify(`Download iniciado: ${doc.titulo} (${doc.tamanho}).`);
               }}
             >
-              Baixar documento
+              Baixar
             </Button>
           </>
         )
@@ -57,7 +57,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
       {doc && (
         <div className="flex flex-col gap-space-md">
           <dl className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-x-4 gap-y-2">
-            <dt className="font-label-sm text-label-sm text-text-muted">Tema</dt>
+            <dt className="font-label-sm text-label-sm text-text-muted">Assunto</dt>
             <dd className="font-body-md text-body-md">{doc.tema}</dd>
             <dt className="font-label-sm text-label-sm text-text-muted">Referência</dt>
             <dd className="font-body-md text-body-md">{doc.periodo}</dd>
@@ -66,7 +66,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
           </dl>
           <p className="font-body-md text-body-md text-on-surface-variant">{doc.resumo}</p>
           <p className="font-label-sm text-label-sm text-status-warning bg-status-warning-bg rounded-lg p-3">
-            Versão de demonstração: o arquivo baixado é gerado no navegador com dados fictícios.
+            Versão de teste: o arquivo é criado no seu navegador, com dados de exemplo.
           </p>
         </div>
       )}
@@ -82,7 +82,7 @@ type DocumentListProps = {
   pageSize?: number;
 };
 
-export function DocumentList({ documents, initialYear = "", searchPlaceholder = "Buscar por título, tema ou resumo...", pageSize = 8 }: DocumentListProps) {
+export function DocumentList({ documents, initialYear = "", searchPlaceholder = "Buscar por título ou assunto", pageSize = 8 }: DocumentListProps) {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState(initialYear);
   const [tema, setTema] = useState("");
@@ -138,8 +138,8 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
             </option>
           ))}
         </select>
-        <select aria-label="Filtrar por tema" className={select} value={tema} onChange={(event) => { setTema(event.target.value); setPage(1); }}>
-          <option value="">Todos os temas</option>
+        <select aria-label="Filtrar por assunto" className={select} value={tema} onChange={(event) => { setTema(event.target.value); setPage(1); }}>
+          <option value="">Todos os assuntos</option>
           {temas.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -163,7 +163,7 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center text-center gap-2 py-8 rounded-xl border border-dashed border-border-strong">
           <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
-          <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum documento encontrado para os filtros selecionados.</p>
+          <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum documento encontrado.</p>
           <Button variant="ghost" icon="filter_alt_off" onClick={reset}>
             Limpar filtros
           </Button>

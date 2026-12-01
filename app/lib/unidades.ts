@@ -259,8 +259,8 @@ export function unidadePorCnes(cnes: string): Unidade {
 
 /** Frase de origem exibida nos detalhes da unidade */
 export function origemResumida(unidade: Unidade): string {
-  const base = unidade.notaEndereco ? `${unidade.notaEndereco} Demais dados conferidos no CNES/DATASUS em 25/11/2026.` : "Dados conferidos no CNES/DATASUS em 25/11/2026.";
-  return `${base} Protótipo: sem validação formal da SESAU.`;
+  const base = unidade.notaEndereco ? `${unidade.notaEndereco} Os outros dados foram conferidos no cadastro nacional (CNES/DATASUS) em 25/11/2026.` : "Dados conferidos no cadastro nacional (CNES/DATASUS) em 25/11/2026.";
+  return `${base} Ainda não validados pela SESAU.`;
 }
 
 /** Texto pesquisável: somente dados da base */

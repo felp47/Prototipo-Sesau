@@ -7,7 +7,7 @@ export default function NotFound() {
       <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[48px]">travel_explore</span>
       <h1 className="font-headline-lg text-headline-lg text-brand-purple-deep">Página não encontrada</h1>
       <p className="font-body-md text-body-md text-text-muted max-w-xl">
-        O endereço acessado não existe ou foi movido. Use o menu, a busca ou os atalhos abaixo.
+        Este endereço não existe ou mudou. Use o menu, a busca ou os atalhos abaixo.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
         <Link href="/" className="px-4 h-11 rounded-lg bg-brand-purple-base text-white font-label-md text-label-md flex items-center gap-2 hover:bg-brand-purple-dark transition-colors">

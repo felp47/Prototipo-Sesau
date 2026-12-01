@@ -29,36 +29,36 @@ type Service = {
 const SERVICES: Service[] = [
   {
     icon: "pill",
-    tag: "Estoque Online",
-    title: "Remédios nos Postos",
-    text: "Consulte a disponibilidade de medicamentos padronizados (REMUME) e farmácias distritais em Camaçari.",
+    tag: "Farmácia",
+    title: "Remédios nos postos",
+    text: "Veja quais remédios o SUS oferece e onde retirar.",
     tagStyle: "success",
-    cta: { label: "Consultar Estoque de Medicamentos", icon: "search", href: ESTOQUE_HREF },
+    cta: { label: "Buscar remédio", icon: "search", href: ESTOQUE_HREF },
   },
-  { ...highlightPostos, tagStyle: "purple", cta: { label: "Ver Postos de Saúde", icon: "map", href: POSTOS_HREF } },
+  { ...highlightPostos, tagStyle: "purple", cta: { label: "Ver postos de saúde", icon: "map", href: POSTOS_HREF } },
   {
     ...highlightUpa,
     tagStyle: "emergency",
-    cta: { label: "Ver UPAs e Pronto Atendimento", icon: "navigation", href: "/upa-24h", style: "emergency" },
+    cta: { label: "Ver UPAs", icon: "navigation", href: "/upa-24h", style: "emergency" },
     emergency: true,
   },
   {
     ...highlightRegulacao,
     tagStyle: "success",
-    cta: { label: "Acompanhar Regulação", icon: "fact_check", href: "/servicos-clinicos/regulacao-agendamentos", style: "secondary" },
+    cta: { label: "Ver consultas e exames", icon: "fact_check", href: "/servicos-clinicos/regulacao-agendamentos", style: "secondary" },
   },
   {
     icon: "vaccines",
-    tag: "Todas as Idades",
-    title: "Calendário de Vacinação",
-    text: "Esquemas vacinais para crianças, gestantes, idosos e campanhas ativas de Influenza e Covid-19 no município.",
+    tag: "Todas as idades",
+    title: "Vacinação",
+    text: "Vacinas para crianças, gestantes e idosos, e campanhas contra gripe e Covid-19.",
     tagStyle: "purple",
-    cta: { label: "Ver Campanhas de Vacina", icon: "event_note", href: "/prevencao/noticias-imunizacao" },
+    cta: { label: "Ver campanhas de vacinação", icon: "event_note", href: "/prevencao/noticias-imunizacao" },
   },
   {
     ...highlightZoonoses,
     tagStyle: "warning",
-    cta: { label: "Agendar Castramóvel & Focos", icon: "pets", href: "/vigilancia-sanitaria/servicos-veterinarios" },
+    cta: { label: "Castramóvel e focos do mosquito", icon: "pets", href: "/vigilancia-sanitaria/servicos-veterinarios" },
   },
 ];
 
@@ -67,11 +67,11 @@ export function PriorityServices() {
     <section id="servicos-prioritarios" className="bg-surface-card py-12 lg:py-16 shadow-inner">
       <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
         <HomeSectionHeading
-          eyebrow="Serviços Essenciais ao Cidadão"
+          eyebrow="Serviços para você"
           eyebrowClassName="text-status-success"
-          title="Serviços Prioritários Mais Buscados"
-          text="Ações frequentes da população para acesso descomplicado no dia a dia."
-          link={{ label: "Ver catálogo completo de postos e rotinas", href: POSTOS_HREF }}
+          title="Serviços mais procurados"
+          text="Acesse rápido o que a população mais usa."
+          link={{ label: "Ver postos de saúde", href: POSTOS_HREF }}
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
           {SERVICES.map((service) => (

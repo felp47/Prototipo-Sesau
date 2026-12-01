@@ -10,9 +10,9 @@ export default function MapaDoSitePage() {
     <>
       <PageHero
         icon="account_tree"
-        badge="Arquitetura da Informação SESAU"
+        badge="Todas as páginas"
         title="Mapa do Site"
-        description="Navegação temática estruturada para acesso rápido aos programas preventivos, rotinas clínicas, suporte farmacêutico e vigilância."
+        description="Lista de todas as páginas do portal, organizadas por área."
       />
       <section className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl w-full">
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">

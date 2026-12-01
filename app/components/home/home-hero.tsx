@@ -21,7 +21,7 @@ export function HomeHero() {
             </div>
             <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-white tracking-tight leading-tight">Portal da Saúde — SESAU Camaçari</h1>
             <p className="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl">
-              Atendimento público humanizado, acesso a serviços e assistência do SUS para todos os munícipes de Camaçari.
+              Serviços de saúde do SUS para quem mora em Camaçari.
             </p>
             <HomeSearch />
           </div>
@@ -42,7 +42,7 @@ function ManagementCard() {
       </div>
       <div>
         <span className="font-label-sm text-label-sm text-text-muted uppercase tracking-wider block">Gabinete da Secretaria</span>
-        <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-0.5">Gestão Municipal SESAU</h2>
+        <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-0.5">Secretaria da Saúde</h2>
         <p className="font-body-md text-body-md text-on-surface-variant mt-2">
           Responsável: <strong className="text-on-surface font-semibold">Rosângela Oliveira Santos de Almeida</strong>
         </p>
@@ -54,7 +54,7 @@ function ManagementCard() {
         </div>
         <div className="flex items-center gap-2 text-text-muted font-label-sm text-label-sm">
           <Icon name="schedule" className="text-[18px]" />
-          <span>Segunda a Sexta · 08h às 17h</span>
+          <span>Segunda a sexta, das 8h às 17h</span>
         </div>
         <div className="flex items-center gap-2 text-text-muted font-label-sm text-label-sm">
           <Icon name="location_on" className="text-[18px]" />
@@ -66,7 +66,7 @@ function ManagementCard() {
         href={OUVIDORIA_HREF}
       >
         <Icon name="contact_support" className="text-[18px]" />
-        <span>Canais de Atendimento e Ouvidoria</span>
+        <span>Fale com a Ouvidoria</span>
       </Link>
     </div>
   );

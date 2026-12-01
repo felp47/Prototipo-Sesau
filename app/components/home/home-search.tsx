@@ -9,10 +9,10 @@ import { Icon } from "../ui/material-icon";
 const SHORTCUTS: { label: string; query: string; go?: boolean }[] = [
   { label: "Vacina", query: "Vacina", go: true },
   { label: "Remédios", query: "Remédios" },
-  { label: "Agendamento de Consulta", query: "Agendamento de Consulta" },
-  { label: "Posto de Saúde", query: "Posto de Saúde", go: true },
+  { label: "Consultas", query: "Consulta" },
+  { label: "Postos de saúde", query: "Posto de Saúde", go: true },
   { label: "Castramóvel", query: "Castramóvel" },
-  { label: "Boletim", query: "Boletim Epidemiológico" },
+  { label: "Boletins", query: "Boletim" },
 ];
 
 type Feedback = { type: "error" } | { type: "ready"; query: string };
@@ -99,13 +99,13 @@ export function HomeSearch() {
             <div className="mt-6 p-3 bg-brand-purple-deep/90 rounded-lg text-primary-fixed font-label-sm text-label-sm flex items-center justify-between" id="search-feedback">
               {feedback.type === "error" ? (
                 <span className="flex items-center gap-2">
-                  <Icon name="error" className="text-[18px]" /> Digite ao menos 2 caracteres para buscar um serviço.
+                  <Icon name="error" className="text-[18px]" /> Digite pelo menos 2 letras.
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
                   <Icon name="check_circle" className="text-[18px]" />
                   <span>
-                    Pronto para pesquisar: <strong>{feedback.query}</strong> na rede municipal de Camaçari.
+                    Toque em Buscar para pesquisar: <strong>{feedback.query}</strong>
                   </span>
                 </span>
               )}

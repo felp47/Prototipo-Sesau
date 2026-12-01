@@ -8,28 +8,28 @@ export default function TermosDeUsoPage() {
     <LegalPage
       icon="gavel"
       title="Termos de Uso"
-      description="Condições para utilização do Portal da Saúde da Secretaria Municipal da Saúde de Camaçari."
+      description="Regras para usar o Portal da Saúde de Camaçari."
       sections={[
         {
-          heading: "1. Finalidade do portal",
-          body: <p>O portal reúne informações sobre os serviços do SUS em Camaçari e permite registrar manifestações, solicitações e agendamentos de forma simplificada.</p>,
+          heading: "1. Para que serve o portal",
+          body: <p>O portal reúne informações sobre os serviços do SUS em Camaçari. Nele você pode fazer pedidos, reclamações e agendamentos.</p>,
         },
         {
-          heading: "2. Protótipo sem integração",
+          heading: "2. Versão de teste",
           body: (
             <p>
-              Nesta versão os registros não são enviados à Secretaria: ficam salvos apenas no navegador utilizado. Protocolos, situações e respostas exibidos são simulados. Para
-              atendimento oficial, utilize a Central SESAU (71) 3621-6824 ou a Ouvidoria 136.
+              Nesta versão, os pedidos não chegam à Secretaria. Eles ficam salvos só no seu navegador. Protocolos, situações e respostas são de exemplo. Para
+              atendimento oficial, ligue para a Central SESAU, (71) 3621-6824, ou para a Ouvidoria, 136.
             </p>
           ),
         },
         {
-          heading: "3. Responsabilidades do usuário",
-          body: <p>O usuário se compromete a informar dados verdadeiros e a não utilizar os canais para fins ofensivos ou alheios aos serviços de saúde.</p>,
+          heading: "3. Suas responsabilidades",
+          body: <p>Informe dados verdadeiros. Não use o portal para ofender ninguém nem para assuntos que não sejam de saúde.</p>,
         },
         {
           heading: "4. Urgências",
-          body: <p>O portal não deve ser usado para situações de urgência. Em caso de emergência ligue 192 (SAMU) ou procure a UPA 24h mais próxima.</p>,
+          body: <p>Não use o portal em casos de urgência. Em uma emergência, ligue 192 (SAMU) ou vá à UPA 24h mais próxima.</p>,
         },
       ]}
     />

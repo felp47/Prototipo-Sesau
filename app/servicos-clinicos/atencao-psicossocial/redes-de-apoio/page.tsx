@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ItemRoute } from "../../../components/category-page";
 import { RedesApoio } from "../../../components/services/clinicos";
 
-export const metadata: Metadata = { title: "Redes de Apoio Emocional" };
+export const metadata: Metadata = { title: "Grupos de apoio" };
 
 export default function RedesDeApoioPage() {
   return (

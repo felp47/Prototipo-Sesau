@@ -40,12 +40,12 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
       <Modal
         open={repository !== null}
         onClose={() => setRepository(null)}
-        title="Repositório de Boletins Epidemiológicos"
+        title="Todos os boletins de saúde"
         description={`${BOLETINS.length} boletins publicados de 2020 a 2025`}
         icon="folder_open"
         size="lg"
       >
-        {repository && <DocumentList documents={BOLETINS} initialYear={repository.year} pageSize={6} searchPlaceholder="Buscar boletim, tema ou período..." />}
+        {repository && <DocumentList documents={BOLETINS} initialYear={repository.year} pageSize={6} searchPlaceholder="Buscar boletim, assunto ou período" />}
       </Modal>
       <Modal
         open={unit !== null}
@@ -93,7 +93,7 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
             <dd className="font-body-md text-body-md">
               <PendingValue value={unit.data.telefone} label="Telefone" />
             </dd>
-            <dt className="font-label-sm text-label-sm text-text-muted">Funcionamento</dt>
+            <dt className="font-label-sm text-label-sm text-text-muted">Horário</dt>
             <dd className="font-body-md text-body-md">
               <PendingValue value={unit.data.horario} label="Horário" />
             </dd>
@@ -105,11 +105,11 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
                 </span>
               ))}
             </dd>
-            <dt className="font-label-sm text-label-sm text-text-muted">Origem</dt>
+            <dt className="font-label-sm text-label-sm text-text-muted">Fonte dos dados</dt>
             <dd className="font-label-sm text-label-sm text-text-muted">{origemResumida(unit.data)}</dd>
           </dl>
         ) : (
-          <p className="font-body-md text-body-md text-on-surface-variant">Dados detalhados desta unidade não estão disponíveis. Use “Pesquisar no Google Maps” para procurá-la pelo nome.</p>
+          <p className="font-body-md text-body-md text-on-surface-variant">Não temos mais dados desta unidade. Use “Pesquisar no Google Maps” para encontrá-la pelo nome.</p>
         )}
       </Modal>
     </DialogsContext.Provider>

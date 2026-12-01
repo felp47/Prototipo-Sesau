@@ -93,7 +93,7 @@ function validateField(field: FieldConfig, values: Values): string | undefined {
       if (!isValidCns(value)) return "O Cartão SUS deve ter 15 dígitos.";
       break;
     case "email":
-      if (!isValidEmail(value)) return "Informe um e-mail válido (ex.: nome@email.com).";
+      if (!isValidEmail(value)) return "Digite um e-mail válido (ex.: nome@email.com).";
       break;
     case "tel":
       if (!isValidPhone(value)) return "Informe um telefone com DDD.";
@@ -103,7 +103,7 @@ function validateField(field: FieldConfig, values: Values): string | undefined {
       break;
   }
   if (field.kind === "text" || field.kind === "textarea") {
-    if (value.length < 3) return "Informe ao menos 3 caracteres.";
+    if (value.length < 3) return "Escreva pelo menos 3 letras.";
   }
   return field.validate?.(value, values);
 }
@@ -250,12 +250,12 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
       <div className="bg-surface-card rounded-2xl shadow-sm p-space-md flex flex-col gap-space-md">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="font-label-md text-label-md text-brand-purple-deep">
-            {cpf ? `Meus registros (${visible.length})` : `Registros feitos neste navegador (${visible.length})`}
+            {cpf ? `Meus pedidos (${visible.length})` : `Pedidos feitos neste navegador (${visible.length})`}
           </span>
           {!cpf && (
             <Link href="/minha-conta" className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
               <span aria-hidden="true" className="material-symbols-outlined text-[16px]">login</span>
-              Entrar para vincular à sua conta
+              Entrar para salvar na sua conta
             </Link>
           )}
         </div>
@@ -272,12 +272,12 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                   setQuery(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Buscar por protocolo ou texto..."
+                placeholder="Buscar por protocolo ou palavra"
                 className="w-full h-11 pl-10 pr-3 rounded-lg bg-surface-canvas border border-border-strong font-body-md text-label-md placeholder:text-text-muted focus:outline-none focus:border-brand-purple-base focus:bg-surface-card"
               />
             </label>
             <label className="sr-only" htmlFor={`${props.id}-status`}>
-              Filtrar por situação
+              Situação
             </label>
             <select
               id={`${props.id}-status`}
@@ -335,7 +335,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         ) : filtered.length === 0 ? (
           <div role="status" className="flex flex-col items-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed border-border-strong">
             <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
-            <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum registro corresponde aos filtros.</p>
+            <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum pedido encontrado.</p>
             <Button
               variant="ghost"
               icon="filter_alt_off"
@@ -489,7 +489,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           </dl>
         )}
         {viewing && !canEdit(viewing) && (
-          <p className="mt-space-md font-label-sm text-label-sm text-text-muted">Este registro já está em andamento e não pode mais ser editado.</p>
+          <p className="mt-space-md font-label-sm text-label-sm text-text-muted">Este pedido já está em andamento e não pode mais ser alterado.</p>
         )}
       </Modal>
 
@@ -498,7 +498,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         title={props.deleteLabel === "Cancelar" ? `Cancelar ${singular.toLowerCase()}?` : `Excluir ${singular.toLowerCase()}?`}
         message={
           <>
-            O registro <strong>{deleting?.protocolo}</strong> será removido deste navegador. Esta ação não pode ser desfeita.
+            O pedido <strong>{deleting?.protocolo}</strong> será apagado deste navegador. Não dá para desfazer.
           </>
         }
         confirmLabel={props.deleteLabel === "Cancelar" ? "Sim, cancelar" : "Sim, excluir"}

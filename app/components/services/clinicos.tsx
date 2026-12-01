@@ -63,7 +63,7 @@ export function ConsultaConsultas() {
   }
 
   return (
-    <ServiceCard id="consulta-de-consultas" icon="fact_check" title="Consulta de Consultas e Exames" description="Acompanhe a fila regulada, autorizações e datas agendadas pelo número do Cartão SUS.">
+    <ServiceCard id="consulta-de-consultas" icon="fact_check" title="Buscar pelo Cartão SUS" description="Digite o número do seu Cartão SUS para ver se a consulta ou o exame já foi autorizado e marcado.">
       <form
         noValidate
         onSubmit={(event) => {
@@ -95,7 +95,7 @@ export function ConsultaConsultas() {
             </p>
           ) : (
             <p id="cns-ajuda" className="font-label-sm text-label-sm text-text-muted">
-              Demonstração: use 898 0012 3456 7891 ou 700 5098 7654 3210.
+              Para testar, use 898 0012 3456 7891 ou 700 5098 7654 3210.
             </p>
           )}
         </div>
@@ -118,7 +118,7 @@ export function ConsultaConsultas() {
         </div>
       </form>
 
-      {result && result.length === 0 && <FormAlert tone="info">Nenhuma consulta ou exame regulado encontrado para este Cartão SUS.</FormAlert>}
+      {result && result.length === 0 && <FormAlert tone="info">Não encontramos consultas ou exames para este Cartão SUS.</FormAlert>}
       {result && result.length > 0 && (
         <div role="status" className="flex flex-col gap-2">
           <p className="font-label-md text-label-md text-brand-purple-deep">Paciente: {result[0].paciente}</p>
@@ -170,7 +170,7 @@ export function CronogramaCirurgias() {
   };
 
   return (
-    <ServiceCard id="cronograma-de-cirurgias" icon="event_note" title="Cronograma de Cirurgias Eletivas" description="Mutirões e cirurgias eletivas programadas na rede municipal.">
+    <ServiceCard id="cronograma-de-cirurgias" icon="event_note" title="Cirurgias marcadas" description="Mutirões e cirurgias que não são de urgência, já programadas.">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <div className="sm:col-span-3">
           <SearchInput value={query} onChange={(v) => { setQuery(v); setPage(1); }} placeholder="Buscar procedimento..." label="Buscar procedimento" />
@@ -219,7 +219,7 @@ export function CronogramaCirurgias() {
         </div>
       )}
       <Pager page={current} totalPages={totalPages} onChange={setPage} label="Paginação do cronograma de cirurgias" />
-      <p className="font-label-sm text-label-sm text-text-muted">A convocação do paciente é feita pela Central de Regulação a partir da fila. Acompanhe pela consulta acima.</p>
+      <p className="font-label-sm text-label-sm text-text-muted">A Central de Regulação chama o paciente pela ordem da fila. Acompanhe em “Ver minhas consultas e exames”.</p>
     </ServiceCard>
   );
 }
@@ -232,9 +232,9 @@ export function CentrosCaps() {
   const filtered = CAPS_UNIDADES.filter((c) => (!tipo || c.tipo === tipo) && (!query || normalize(`${c.nome} ${c.bairro} ${c.publico}`).includes(normalize(query))));
 
   return (
-    <ServiceCard id="centros-caps" icon="psychology" title="Centros de Atenção Psicossocial (CAPS)" description="Atendimento de portas abertas: não é necessário encaminhamento para o acolhimento.">
+    <ServiceCard id="centros-caps" icon="psychology" title="CAPS: atendimento em saúde mental" description="Pode ir direto. Não precisa de encaminhamento para o primeiro atendimento.">
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
-        <SearchInput value={query} onChange={setQuery} placeholder="Buscar por nome, bairro ou público..." label="Buscar CAPS" />
+        <SearchInput value={query} onChange={setQuery} placeholder="Nome, bairro ou público..." label="Buscar CAPS" />
         <select aria-label="Tipo de CAPS" className={SELECT} value={tipo} onChange={(e) => setTipo(e.target.value)}>
           <option value="">Todos os tipos</option>
           {tipos.map((t) => <option key={t}>{t}</option>)}
@@ -272,7 +272,7 @@ export function CentrosCaps() {
 /* 4.2 — Redes de apoio */
 export function RedesApoio() {
   return (
-    <ServiceCard id="redes-de-apoio" icon="diversity_3" title="Redes de Apoio Emocional" description="Canais gratuitos de escuta, acolhimento e urgência.">
+    <ServiceCard id="redes-de-apoio" icon="diversity_3" title="Apoio emocional" description="Contatos gratuitos para conversar, pedir ajuda ou buscar socorro.">
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {REDES_APOIO.map((r) => (
           <li key={r.nome} className="rounded-xl border border-border-subtle bg-surface-canvas p-3 flex gap-3">
@@ -302,7 +302,7 @@ export function AgendaOdontomovel() {
   const filtered = ODONTOMOVEL.filter((p) => (!distrito || p.distrito === distrito) && (periodo === "todas" || p.fim >= hoje));
 
   return (
-    <ServiceCard id="agenda-do-odontomovel" icon="dentistry" title="Agenda do Odontomóvel" description="Atendimento odontológico itinerante gratuito. Distribuição de senhas a partir das 7h no local.">
+    <ServiceCard id="agenda-do-odontomovel" icon="dentistry" title="Agenda do Odontomóvel" description="Dentista gratuito que vai até os bairros. As senhas são entregues a partir das 7h, no local.">
       <div className="flex flex-col sm:flex-row gap-2">
         <select aria-label="Distrito" className={`${SELECT} flex-1`} value={distrito} onChange={(e) => setDistrito(e.target.value)}>
           <option value="">Todos os distritos</option>
@@ -323,7 +323,7 @@ export function AgendaOdontomovel() {
         </div>
       </div>
       {filtered.length === 0 ? (
-        <EmptyResult message="Nenhuma parada programada para este filtro." onReset={() => { setDistrito(""); setPeriodo("todas"); }} />
+        <EmptyResult message="Nenhum atendimento marcado para esta busca." onReset={() => { setDistrito(""); setPeriodo("todas"); }} />
       ) : (
         <ul className="flex flex-col gap-2">
           {filtered.map((p) => (

@@ -5,49 +5,47 @@ import { PendingValue } from "../ui/pending-value";
 
 const UNITS = [
   {
-    tag: "Polo Principal - Sede",
+    tag: "Sede",
     name: "Farmácia Central Municipal (Policlínica)",
-    text: "Unidade central responsável pela distribuição de psicotrópicos, insulinas especiais, fórmulas enterais e processos de judicialização.",
+    text: "Entrega remédios controlados, insulinas especiais e fórmulas por sonda. Também atende pedidos feitos pela Justiça.",
     address: "Av. Jorge Amado, s/n - Ao lado da Policlínica Municipal",
-    hours: "Segunda a Sexta: 07h30 às 16h30 (Sem intervalo de almoço)",
+    hours: "Segunda a sexta, das 7h30 às 16h30 (sem fechar para almoço)",
     // divergente, em validação pela SESAU (docs/pendencias-sesau.md)
     phone: null,
   },
   {
-    tag: "Polo Descentralizado - Orla",
+    tag: "Orla",
     name: "Farmácia Integrada de Arembepe",
-    text: "Polo de apoio farmacêutico para toda a costa marítima de Camaçari, atendendo moradores de Jauá até Itacimirim.",
+    text: "Atende os moradores da Orla de Camaçari, de Jauá até Itacimirim.",
     address: "Rodovia BA-099, km 25 - Anexo à Unidade de Pronto Atendimento",
-    hours: "Segunda a Sexta: 08h00 às 16h00",
+    hours: "Segunda a sexta, das 8h às 16h",
     phone: "Telefone: (71) 3624-1189",
   },
 ];
 
 const FAQ: { question: string; answer: ReactNode }[] = [
   {
-    question: "Outra pessoa da família pode retirar os medicamentos em meu nome?",
+    question: "Outra pessoa pode retirar o remédio por mim?",
     answer: (
       <>
-        Sim. Para medicamentos comuns da Atenção Básica, o terceiro deve portar a <strong>receita médica original</strong>, o documento de identidade com foto do titular (ou certidão no caso de
-        crianças) e o documento pessoal com foto de quem está retirando. Para psicotrópicos (receita controlada retida), a identidade de quem retira é registrada no verso da notificação.
+        Sim. A pessoa deve levar a <strong>receita original</strong>, um documento com foto do paciente (ou a certidão de nascimento, se for criança) e o próprio documento com foto. Nos remédios
+        controlados, os dados de quem retira são anotados no verso da receita.
       </>
     ),
   },
   {
-    question: "O que fazer quando o medicamento não consta na lista padronizada (REMUME)?",
+    question: "E se o remédio não estiver na lista do SUS (REMUME)?",
     answer: (
       <>
-        Medicamentos de alto custo ou não-padronizados pelo município pertencem ao <strong>Componente Especializado (CEAF) do Estado da Bahia</strong>. O paciente deve procurar o guichê do CEAF na
-        Farmácia Central com laudo LME (Laudo de Solicitação de Medicamento) preenchido pelo médico para abertura de processo estadual.
+        Remédios de alto custo ou fora da lista são fornecidos pelo <strong>Estado da Bahia (CEAF)</strong>. Procure o guichê do CEAF na Farmácia Central com o laudo LME preenchido pelo médico.
       </>
     ),
   },
   {
-    question: "Qual o prazo para liberação das fórmulas alimentares após o laudo?",
+    question: "Quanto tempo demora para liberar a fórmula alimentar?",
     answer: (
       <>
-        A avaliação técnica da equipe de nutrição da SESAU leva em média de <strong>5 a 10 dias úteis</strong>. Casos emergenciais de recém-nascidos e pacientes pós-alta hospitalar contam com fluxo
-        prioritário de atendimento em até 48 horas úteis.
+        Em média, de <strong>5 a 10 dias úteis</strong> depois do laudo. Recém-nascidos e pacientes que acabaram de sair do hospital têm prioridade: até 48 horas úteis.
       </>
     ),
   },
@@ -59,7 +57,7 @@ export function ReferenciaSection() {
     <div className="scroll-mt-48 flex flex-col gap-space-md pt-4" id="farmacia-central">
       <div className="flex items-center gap-2">
         <Icon name="apartment" className="text-brand-purple-vivid text-[26px]" />
-        <h3 className="font-headline-lg text-headline-lg text-brand-purple-deep">Unidades de Referência Farmacêutica</h3>
+        <h3 className="font-headline-lg text-headline-lg text-brand-purple-deep">Farmácias de referência</h3>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
         {UNITS.map((unit) => (
@@ -86,7 +84,7 @@ export function ReferenciaSection() {
       </div>
       <div className="bg-surface-card rounded-xl shadow-md p-space-lg flex flex-col gap-4 mt-4">
         <h4 className="font-headline-sm text-headline-sm text-brand-purple-deep flex items-center gap-2">
-          <Icon name="help_center" className="text-brand-purple-vivid text-[22px]" /> Perguntas Frequentes da Assistência Farmacêutica
+          <Icon name="help_center" className="text-brand-purple-vivid text-[22px]" /> Perguntas frequentes
         </h4>
         <div className="flex flex-col gap-3">
           {FAQ.map((item) => (

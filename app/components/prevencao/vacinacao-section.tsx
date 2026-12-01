@@ -10,9 +10,9 @@ export function VacinacaoSection({ news, requirements }: { news: boolean; requir
   return (
     <section className="flex flex-col gap-space-lg scroll-mt-64" id="bloco-1-2">
       <PrevencaoHeading
-        eyebrow="Programa Municipal de Imunização (PNI Camaçari)"
-        title="Notícias e Campanhas Ativas de Vacinação"
-        text="Acompanhe o cronograma das ações volantes, as unidades básicas de atendimento e as vacinas em destaque disponíveis em todas as regiões do município."
+        eyebrow="Vacinação em Camaçari"
+        title="Notícias e campanhas de vacinação"
+        text="Veja as campanhas, onde se vacinar e o que levar."
       />
       {news && <VaccineNews />}
       {requirements && <VaccineRequirements />}
@@ -39,8 +39,8 @@ function VaccineNews() {
                 <Icon name="pin_drop" className="text-[24px]" />
               </div>
               <div>
-                <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">Salas de Vacina</h3>
-                <p className="font-label-sm text-label-sm text-text-muted">Unidades da base demonstrativa</p>
+                <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">Onde se vacinar</h3>
+                <p className="font-label-sm text-label-sm text-text-muted">Postos da lista de exemplo</p>
               </div>
             </div>
             <VaccineRooms />
@@ -49,7 +49,7 @@ function VaccineNews() {
             className="mt-space-md w-full py-3 rounded-xl bg-primary text-text-on-purple font-label-md text-label-md font-semibold text-center hover:bg-brand-purple-dark transition-all flex items-center justify-center gap-2"
             href={POSTOS_HREF}
           >
-            <Icon name="map" className="text-[20px]" /> Ver Postos de Saúde
+            <Icon name="map" className="text-[20px]" /> Ver postos de saúde
           </Link>
         </div>
       </div>
@@ -68,32 +68,32 @@ function CampaignCard() {
           fill
           sizes="(min-width: 1024px) 28vw, (min-width: 768px) 42vw, 100vw"
         />
-        <span className="absolute top-3 left-3 bg-secondary text-text-on-purple font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold shadow-md">Campanha em Andamento</span>
+        <span className="absolute top-3 left-3 bg-secondary text-text-on-purple font-label-sm text-label-sm px-2.5 py-1 rounded-full font-bold shadow-md">Campanha de vacinação</span>
       </div>
       <div className="p-space-lg md:w-7/12 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-space-xs text-text-muted font-label-sm text-label-sm mb-2">
             <Icon name="calendar_today" className="text-[16px]" />
-            <span>10 a 30 de Abril de 2025</span>
+            <span>10 a 30 de abril de 2025</span>
             <span>•</span>
-            <span>Sede e Costa de Camaçari</span>
+            <span>Sede e Orla</span>
           </div>
           <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold mb-2 group-hover:text-primary transition-colors">
-            Campanha Nacional de Vacinação contra a Gripe (Influenza) e Atualização da Caderneta
+            Vacina contra a gripe e atualização da caderneta
           </h3>
           <p className="font-body-md text-body-md text-on-surface-variant line-clamp-3">
-            Público prioritário ampliado: idosos a partir de 60 anos, gestantes, puérperas, crianças de 6 meses a menores de 6 anos e trabalhadores da saúde e educação. Doses disponíveis nas Unidades Básicas de Saúde.
+            Para idosos a partir de 60 anos, gestantes, mães que acabaram de ter bebê, crianças de 6 meses a 5 anos e trabalhadores da saúde e da educação. Vacina nos postos de saúde.
           </p>
         </div>
         <div className="pt-4 mt-2 flex flex-wrap items-center justify-between gap-2">
           <span className="font-label-sm text-label-sm font-semibold text-secondary flex items-center gap-1">
-            <Icon name="verified" className="text-[18px]" /> Dose Única Anual
+            <Icon name="verified" className="text-[18px]" /> Uma dose por ano
           </span>
           <Link
             className="inline-flex items-center px-space-md py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all"
             href={POSTOS_HREF}
           >
-            Ver Postos Abertos
+            Ver postos de saúde
           </Link>
         </div>
       </div>
@@ -117,24 +117,24 @@ const VACCINES: Vaccine[] = [
   {
     image: "/images/vacina-hpv.jpg",
     alt: "Estudantes adolescentes recebendo orientação sobre imunização contra o HPV em escola",
-    tag: "Dose Única Nacional",
+    tag: "Dose única",
     tagClassName: "bg-primary",
     audience: "Adolescentes de 9 a 14 anos",
-    title: "Imunização contra HPV em Dose Única em todas as UBS",
-    text: "Nova diretriz do Ministério da Saúde adotada pela SESAU: uma única aplicação garante proteção integral contra os principais subtipos do vírus.",
-    note: "Horário: 08h às 16h",
+    title: "Vacina contra o HPV em dose única nos postos (UBS)",
+    text: "Regra nova do Ministério da Saúde, seguida pela SESAU: uma dose protege contra os principais tipos do vírus.",
+    note: "Das 8h às 16h",
     link: { label: "Saiba mais", href: "/prevencao/noticias-imunizacao/campanhas-de-vacina" },
   },
   {
     image: "/images/vacina-bcg-hepatite.jpg",
     alt: "Profissionais de saúde examinando a caderneta de um recém-nascido na maternidade",
-    tag: "Recém-Nascidos",
+    tag: "Recém-nascidos",
     tagClassName: "bg-brand-purple-dark",
     audience: "Maternidade e Policlínica",
-    title: "Aplicação de BCG e Hepatite B na Alta Hospitalar",
-    text: "Bebês nascidos em Camaçari recebem as primeiras doses na própria maternidade ou com agendamento nas unidades polo. Dias e locais em validação pela SESAU.",
-    note: "Polos em validação pela SESAU",
-    link: { label: "Ver escala", href: POSTOS_HREF },
+    title: "Vacinas BCG e Hepatite B ao sair da maternidade",
+    text: "Bebês nascidos em Camaçari tomam as primeiras doses na maternidade ou com hora marcada em postos de referência. Dias e locais em validação pela SESAU.",
+    note: "Locais em validação pela SESAU",
+    link: { label: "Ver postos", href: POSTOS_HREF },
   },
 ];
 
@@ -163,25 +163,25 @@ function VaccineCard({ image, alt, tag, tagClassName, audience, title, text, not
 const REQUIREMENTS = [
   {
     icon: "badge",
-    title: "1. Documento com Foto",
-    text: "RG, CNH oficial com foto ou Carteira de Trabalho física ou digital. No caso de crianças, Certidão de Nascimento acompanhada do documento do responsável.",
-    note: "Obrigatório para identificação",
+    title: "1. Documento com foto",
+    text: "RG, CNH ou Carteira de Trabalho, no papel ou digital. Para crianças: certidão de nascimento e documento do responsável.",
+    note: "Obrigatório",
     noteIcon: "check_circle",
     noteClassName: "text-secondary",
   },
   {
     icon: "credit_card",
     title: "2. Cartão SUS ou CPF",
-    text: "O Cartão Nacional de Saúde (CNS) impresso ou digital, ou o número do CPF para sincronização imediata no Conecte SUS do Governo Federal.",
-    note: "Emissão na hora se não possuir",
+    text: "O Cartão SUS, no papel ou no celular, ou o número do CPF. Assim a vacina aparece no app Conecte SUS.",
+    note: "Se não tiver, o cartão é feito na hora",
     noteIcon: "check_circle",
     noteClassName: "text-secondary",
   },
   {
     icon: "menu_book",
-    title: "3. Caderneta de Vacinação",
-    text: "O livreto físico de vacinação para conferência das doses anteriores e aprazamento dos próximos reforços pediátricos ou de adultos.",
-    note: "Se perdeu, nova via é aberta",
+    title: "3. Caderneta de vacinação",
+    text: "Serve para conferir as vacinas que você já tomou e marcar as próximas doses.",
+    note: "Se perdeu, você recebe uma nova",
     noteIcon: "info",
     noteClassName: "text-status-warning",
   },
@@ -193,17 +193,15 @@ function VaccineRequirements() {
     <div className="bg-brand-purple-soft rounded-2xl p-space-lg md:p-space-xl scroll-mt-64 relative overflow-hidden" id="requisitos-vacina">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md mb-space-lg">
         <div>
-          <span className="font-label-sm text-label-sm bg-primary text-text-on-purple px-3 py-1 rounded-full font-bold">Orientações ao Cidadão</span>
-          <h3 className="font-headline-lg text-headline-lg text-brand-purple-deep mt-2">O que levar para se vacinar em Camaçari?</h3>
-          <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
-            Para garantir o registro correto no sistema e-SUS Nacional e o acompanhamento do seu esquema de imunização, compareça à sala de vacina com os documentos abaixo:
-          </p>
+          <span className="font-label-sm text-label-sm bg-primary text-text-on-purple px-3 py-1 rounded-full font-bold">Orientações</span>
+          <h3 className="font-headline-lg text-headline-lg text-brand-purple-deep mt-2">O que levar para se vacinar</h3>
+          <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">Leve estes documentos. Assim, a sua vacina fica registrada corretamente.</p>
         </div>
         <div className="flex items-center gap-2 bg-surface-card px-4 py-2.5 rounded-xl shadow-xs">
           <Icon name="how_to_reg" className="text-secondary text-[24px]" />
           <div className="text-label-sm font-label-sm">
-            <span className="font-bold text-on-surface block">Atendimento Gratuito SUS</span>
-            <span className="text-text-muted">Sem cobrança de qualquer taxa</span>
+            <span className="font-bold text-on-surface block">Gratuito pelo SUS</span>
+            <span className="text-text-muted">Você não paga nada</span>
           </div>
         </div>
       </div>

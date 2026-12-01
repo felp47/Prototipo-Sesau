@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ItemRoute } from "../../../components/category-page";
 import { CentrosCaps } from "../../../components/services/clinicos";
 
-export const metadata: Metadata = { title: "Centros CAPS" };
+export const metadata: Metadata = { title: "CAPS" };
 
 export default function CentrosCapsPage() {
   return (

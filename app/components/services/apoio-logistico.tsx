@@ -6,28 +6,28 @@ import { formatDate, maskCns } from "../../lib/validators";
 import { RecordManager } from "../records/record-manager";
 
 const CIDADES_TFD = ["Salvador - BA", "Feira de Santana - BA", "Aracaju - SE", "Recife - PE", "São Paulo - SP", "Barretos - SP"];
-const ESPECIALIDADES_TFD = ["Oncologia", "Cardiologia (alta complexidade)", "Neurocirurgia", "Nefrologia / Hemodiálise", "Transplantes", "Oftalmologia (alta complexidade)", "Ortopedia (alta complexidade)"];
+const ESPECIALIDADES_TFD = ["Câncer (oncologia)", "Coração (cardiologia)", "Cirurgia no cérebro ou na coluna (neurocirurgia)", "Rins e hemodiálise (nefrologia)", "Transplantes", "Olhos (oftalmologia)", "Ossos e articulações (ortopedia)"];
 const AREAS_VOLUNTARIADO = ["Campanhas de vacinação", "Mutirões de combate à dengue", "Acolhimento nas unidades", "Apoio administrativo", "Eventos de educação em saúde"];
-const DISPONIBILIDADES = ["Dias úteis — manhã", "Dias úteis — tarde", "Sábados", "Domingos e feriados", "Flexível"];
+const DISPONIBILIDADES = ["Segunda a sexta, de manhã", "Segunda a sexta, à tarde", "Sábados", "Domingos e feriados", "Qualquer horário"];
 
 export function TfdManager() {
   const collection = useTfd();
   return (
     <RecordManager<SolicitacaoTfd>
       id="tfd-logistica"
-      title="TFD — Tratamento Fora do Domicílio"
-      description="Solicite transporte e ajuda de custo para tratamento fora de Camaçari, mediante laudo do médico do SUS."
+      title="Pedir transporte para tratamento (TFD)"
+      description="Para quem precisa se tratar em outra cidade. Peça transporte e ajuda de custo com o laudo do médico do SUS."
       icon="airport_shuttle"
       singular="Solicitação de TFD"
       collection={collection}
-      createActions={[{ label: "Solicitar TFD", icon: "add_road" }]}
+      createActions={[{ label: "Fazer pedido", icon: "add_road" }]}
       fields={[
         { name: "paciente", label: "Nome do paciente", kind: "text", required: true, prefill: (p) => p.nome },
         { name: "cns", label: "Cartão SUS do paciente", kind: "cns", required: true, prefill: (p) => p.cns },
         { name: "cidadeDestino", label: "Cidade de destino", kind: "select", required: true, options: CIDADES_TFD.map((c) => ({ value: c, label: c })) },
-        { name: "especialidade", label: "Especialidade", kind: "select", required: true, options: ESPECIALIDADES_TFD.map((e) => ({ value: e, label: e })) },
-        { name: "dataConsulta", label: "Data do atendimento no destino", kind: "date", required: true, min: "today", help: "Solicite com no mínimo 10 dias de antecedência." },
-        { name: "acompanhante", label: "Necessita de acompanhante?", kind: "select", required: true, options: [{ value: "Sim", label: "Sim (mediante justificativa médica)" }, { value: "Não", label: "Não" }] },
+        { name: "especialidade", label: "Tipo de tratamento", kind: "select", required: true, options: ESPECIALIDADES_TFD.map((e) => ({ value: e, label: e })) },
+        { name: "dataConsulta", label: "Data do atendimento na outra cidade", kind: "date", required: true, min: "today", help: "Faça o pedido pelo menos 10 dias antes." },
+        { name: "acompanhante", label: "Precisa de acompanhante?", kind: "select", required: true, options: [{ value: "Sim", label: "Sim (com justificativa do médico)" }, { value: "Não", label: "Não" }] },
         { name: "observacoes", label: "Observações", kind: "textarea", maxLength: 500, placeholder: "Ex.: uso de cadeira de rodas, horário do exame..." },
       ]}
       summary={(r) => ({ title: `${r.especialidade} — ${r.cidadeDestino}`, subtitle: `${r.paciente} · atendimento em ${formatDate(r.dataConsulta)}` })}
@@ -39,13 +39,13 @@ export function TfdManager() {
         ["Data do atendimento", formatDate(r.dataConsulta)],
         ["Acompanhante", r.acompanhante],
         ["Observações", r.observacoes],
-        ["Próximo passo", "Apresente o laudo médico (com CID) e documentos na Central de TFD, Centro Administrativo, em até 5 dias úteis."],
+        ["Próximo passo", "Em até 5 dias úteis, leve o laudo do médico (com o CID) e seus documentos à Central de TFD, no Centro Administrativo."],
       ]}
       statusOptions={["Em análise", "Aprovada", "Viagem agendada", "Cancelada"]}
       editableStatuses={STATUS_EDITAVEIS.tfd}
       deleteLabel="Cancelar"
       successMessage={(r) => `Solicitação de TFD enviada. Protocolo ${r.protocolo}.`}
-      emptyMessage="Nenhuma solicitação de TFD registrada."
+      emptyMessage="Você ainda não fez nenhum pedido de transporte."
     />
   );
 }
@@ -55,8 +55,8 @@ export function VoluntariosManager() {
   return (
     <RecordManager<Voluntario>
       id="inscricao-de-voluntarios"
-      title="Inscrição de Voluntários"
-      description="Participe das campanhas e mutirões de saúde do município (Edital de Chamamento nº 02/2025)."
+      title="Inscrição de voluntário"
+      description="Ajude nas campanhas e mutirões de saúde da cidade (Edital nº 02/2025)."
       icon="volunteer_activism"
       singular="Inscrição"
       collection={collection}
@@ -68,7 +68,7 @@ export function VoluntariosManager() {
         { name: "telefone", label: "Telefone (WhatsApp)", kind: "tel", required: true, prefill: (p) => p.telefone },
         { name: "area", label: "Área de interesse", kind: "select", required: true, options: AREAS_VOLUNTARIADO.map((a) => ({ value: a, label: a })) },
         { name: "disponibilidade", label: "Disponibilidade", kind: "select", required: true, options: DISPONIBILIDADES.map((d) => ({ value: d, label: d })) },
-        { name: "observacoes", label: "Experiência ou observações", kind: "textarea", maxLength: 500, placeholder: "Ex.: sou estudante de enfermagem, tenho experiência em atendimento ao público..." },
+        { name: "observacoes", label: "Experiência ou observações", kind: "textarea", maxLength: 500, placeholder: "Ex.: sou estudante de enfermagem, já trabalhei com atendimento ao público..." },
       ]}
       summary={(r) => ({ title: `${r.nome} — ${r.area}`, subtitle: r.disponibilidade })}
       details={(r) => [
@@ -84,7 +84,7 @@ export function VoluntariosManager() {
       editableStatuses={STATUS_EDITAVEIS.voluntarios}
       deleteLabel="Cancelar"
       successMessage={(r) => `Inscrição recebida! Protocolo ${r.protocolo}. A equipe entrará em contato.`}
-      emptyMessage="Nenhuma inscrição de voluntário registrada."
+      emptyMessage="Você ainda não se inscreveu."
     />
   );
 }

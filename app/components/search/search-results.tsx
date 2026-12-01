@@ -6,7 +6,7 @@ import { categories, searchPortal } from "../../lib/site-map";
 import { SearchBox } from "./search-box";
 
 /* Mesmas sugestões "Mais buscados" da Home do Stitch */
-const SUGESTOES = ["Vacina", "Remédios", "Agendamento de Consulta", "Posto de Saúde", "Castramóvel", "Boletim Epidemiológico"];
+const SUGESTOES = ["Vacina", "Remédios", "Consulta", "Posto de Saúde", "Castramóvel", "Boletim"];
 
 export function SearchResults() {
   const params = useSearchParams();
@@ -37,13 +37,13 @@ export function SearchResults() {
       </div>
 
       {query === "" ? (
-        <p className="font-body-md text-body-md text-text-muted">Digite um termo para pesquisar as páginas do portal.</p>
+        <p className="font-body-md text-body-md text-text-muted">Digite o que você procura.</p>
       ) : results.length === 0 ? (
         <div role="status" className="bg-surface-card rounded-2xl p-8 shadow-sm flex flex-col items-center text-center gap-3">
           <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[40px]">search_off</span>
           <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep">Nenhum resultado para &ldquo;{query}&rdquo;</h2>
           <p className="font-body-md text-body-md text-text-muted max-w-xl">
-            Verifique a grafia ou tente termos mais gerais. Você também pode navegar pelos cinco eixos do portal:
+            Confira se a palavra está certa ou tente outra mais simples. Você também pode ir direto para uma área:
           </p>
           <div className="flex flex-wrap justify-center gap-2 mt-2">
             {categories.map((category) => (

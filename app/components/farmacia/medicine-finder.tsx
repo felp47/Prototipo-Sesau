@@ -19,24 +19,24 @@ const ORIENTATIONS: Orientation[] = [
   {
     unit: unidadePorCnes("6636446"),
     medicine: "Losartana Potássica 50mg (Comprimido Revestido)",
-    medicineNote: "Relação Municipal de Medicamentos Essenciais (REMUME)",
-    guidance: "Apresentar receita médica válida do SUS, documento oficial com foto e Cartão SUS vinculado ao município de Camaçari.",
+    medicineNote: "Está na lista de remédios do SUS em Camaçari (REMUME)",
+    guidance: "Leve a receita do SUS dentro da validade, um documento com foto e o Cartão SUS de Camaçari.",
   },
   {
     unit: unidadePorCnes("2387824"),
     medicine: "Losartana Potássica 50mg / Dipirona 500mg",
-    medicineNote: "Apresentações fornecidas na Atenção Básica",
-    guidance: "Dispensação mediante retenção de 1ª via de receita quando controlados ou carimbo de conferência para uso contínuo.",
+    medicineNote: "Entregues nos postos de saúde",
+    guidance: "Remédio controlado: a farmácia fica com a 1ª via da receita. Uso contínuo: a receita é carimbada.",
   },
 ];
 
 const REGIONS = [
-  { value: "", label: "Todas as regiões de Camaçari" },
+  { value: "", label: "Todas as regiões" },
   { value: "sede", label: "Sede (Centro, Gravatá, Ponto Certo, Gleba A, B, C, E)" },
   { value: "distrito", label: "Distrito Integrado (Vila de Abrantes, Jauá, Catu de Abrantes)" },
   { value: "orla-norte", label: "Costa de Camaçari — Orla (Arembepe, Barra do Jacuípe, Guarajuba)" },
   { value: "monte-gordo", label: "Monte Gordo e Itacimirim" },
-  { value: "zona-rural", label: "Zona Rural e Adjacências" },
+  { value: "zona-rural", label: "Zona rural" },
 ];
 
 const FIELD =
@@ -101,10 +101,10 @@ export function MedicineFinder() {
           <div className="flex items-center gap-2.5">
             <span className="w-3 h-3 shrink-0 rounded-full bg-brand-purple-base inline-block" />
             <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep" id="form-busca-titulo">
-              Consultar orientações de medicamentos
+              Onde retirar o remédio
             </h2>
           </div>
-          <span className="text-xs text-text-muted hidden sm:inline-block font-mono bg-surface-canvas px-2.5 py-1 rounded-sm border border-border-subtle">Dispensação Farmacêutica SUS</span>
+          <span className="text-xs text-text-muted hidden sm:inline-block font-mono bg-surface-canvas px-2.5 py-1 rounded-sm border border-border-subtle">Farmácia do SUS</span>
         </div>
         <form className="space-y-6" id="medicamento-search-form" noValidate onSubmit={submit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -131,17 +131,17 @@ export function MedicineFinder() {
               </div>
               <p className={HINT}>
                 <Icon name="info" className="text-[15px] text-brand-purple-base" />
-                <span>Você também pode buscar pelo princípio ativo, se souber.</span>
+                <span>Pode buscar também pelo nome da substância, se souber.</span>
               </p>
               {error && (
                 <p id="campo-remedio-erro" role="alert" className="mt-2 flex items-center gap-1 text-sm font-semibold text-error">
-                  <Icon name="error" className="text-[18px]" /> Informe o nome do remédio ou princípio ativo (mínimo de 3 letras).
+                  <Icon name="error" className="text-[18px]" /> Digite pelo menos 3 letras do nome do remédio.
                 </p>
               )}
             </div>
             <div className="space-y-1.5">
               <label className="block font-label-md text-label-md text-brand-purple-deep" htmlFor="campo-regiao">
-                Região ou localidade
+                Região
               </label>
               <div className="relative">
                 <Icon name="location_on" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" />
@@ -156,7 +156,7 @@ export function MedicineFinder() {
               </div>
               <p className={HINT}>
                 <Icon name="pin_drop" className="text-[15px] text-brand-purple-base" />
-                <span>A busca exibe orientações institucionais de onde solicitar o medicamento.</span>
+                <span>O resultado mostra onde pedir o remédio.</span>
               </p>
             </div>
           </div>
@@ -180,7 +180,7 @@ export function MedicineFinder() {
             </div>
             <div className="flex items-center gap-2 text-xs text-text-muted">
               <Icon name="check_circle" className="text-[16px] text-status-success" />
-              <span>Dados atualizados com a REMUME (Relação Municipal de Medicamentos)</span>
+              <span>Com base na REMUME, a lista de remédios do SUS em Camaçari</span>
             </div>
           </div>
         </form>
@@ -197,12 +197,12 @@ export function MedicineFinder() {
               )}
             </span>
           </h3>
-          <span className="text-xs text-text-muted bg-surface-card px-3 py-1 rounded-full border border-border-subtle">Dispensação vinculada à prescrição médica SUS</span>
+          <span className="text-xs text-text-muted bg-surface-card px-3 py-1 rounded-full border border-border-subtle">Só com receita do SUS</span>
         </div>
         {!search && <InitialState />}
         {search && search.results.length > 0 && (
           <div className="space-y-4">
-            <p className="text-xs text-text-muted">Exemplo demonstrativo: a oferta de cada medicamento por unidade ainda não foi confirmada pela SESAU.</p>
+            <p className="text-xs text-text-muted">Exemplo: a SESAU ainda não confirmou quais remédios cada posto tem.</p>
             {search.results.map((item) => (
               <OrientationCard key={item.unit.cnes} item={item} />
             ))}
@@ -212,15 +212,14 @@ export function MedicineFinder() {
           <div role="status" className="flex flex-col items-center text-center gap-2 py-10 px-6 rounded-xl border border-dashed border-purple-200 bg-white">
             <Icon name="search_off" className="text-[32px] text-brand-purple-base" />
             <p className="font-bold text-brand-purple-deep">Nenhuma orientação encontrada para “{search.query}”.</p>
-            <p className="text-sm text-text-muted">Confira a grafia, busque pelo princípio ativo ou procure a Farmácia Central / Policlínica.</p>
+            <p className="text-sm text-text-muted">Confira se o nome está certo, busque pela substância ou procure a Farmácia Central.</p>
           </div>
         )}
         <div className="p-3 bg-surface-canvas rounded-lg border border-border-subtle text-xs text-text-muted flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <Icon name="shield" className="text-[16px] text-brand-purple-base" />
             <span>
-              * Este portal exibe pontos de atendimento e diretrizes institucionais. Não contém indicadores em tempo real de &quot;disponível&quot; ou &quot;em estoque&quot; para evitar desinformação ao
-              munícipe.
+              * O portal mostra onde pedir o remédio e as regras de retirada. Ele não informa se o remédio está em estoque agora.
             </span>
           </div>
           <DocumentButton document="regulamento-farmaceutico" className="max-lg:min-h-11 text-brand-purple-base hover:underline font-semibold">
@@ -239,10 +238,10 @@ function InitialState() {
         <Icon name="manage_search" className="text-[32px]" />
       </div>
       <div className="max-w-md space-y-1">
-        <h4 className="font-label-lg text-label-lg text-slate-800">Digite o nome do remédio e escolha uma localidade</h4>
-        <p className="font-body-md text-body-md text-text-muted">para consultar as orientações de retirada disponíveis na rede municipal.</p>
+        <h4 className="font-label-lg text-label-lg text-slate-800">Digite o nome do remédio e escolha a região</h4>
+        <p className="font-body-md text-body-md text-text-muted">Você verá onde retirar.</p>
       </div>
-      <p className="text-xs text-text-muted italic">(Nenhum dado é exibido sem que o cidadão inicie a consulta)</p>
+      <p className="text-xs text-text-muted italic">(Os resultados aparecem depois da busca)</p>
     </div>
   );
 }
@@ -262,12 +261,12 @@ function OrientationCard({ item }: { item: Orientation }) {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-3.5 bg-surface-canvas rounded-lg border border-border-subtle">
-          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Medicamento / Apresentação:</span>
+          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Remédio:</span>
           <p className="font-label-md text-label-md text-slate-800">{item.medicine}</p>
           <span className="text-xs text-text-muted">{item.medicineNote}</span>
         </div>
         <div className="p-3.5 bg-surface-canvas rounded-lg border border-border-subtle">
-          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Orientação de retirada:</span>
+          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Como retirar:</span>
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed sm:leading-5">{item.guidance}</p>
         </div>
       </div>
@@ -295,7 +294,7 @@ function OrientationCard({ item }: { item: Orientation }) {
           unit={item.unit.nome}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-white text-brand-purple-dark text-xs font-semibold transition-colors cursor-pointer"
         >
-          <span>Ver detalhes da unidade</span>
+          <span>Ver detalhes do posto</span>
           <Icon name="chevron_right" className="text-[16px]" />
         </UnitButton>
       </div>

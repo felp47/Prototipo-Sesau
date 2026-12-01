@@ -5,17 +5,17 @@ import { MedicineTable } from "./medicine-table";
 const DOCUMENTS: { icon: string; title: string; content: ReactNode }[] = [
   {
     icon: "prescriptions",
-    title: "Receita Médica SUS Original",
-    content: "Emitida por profissional da rede pública ou conveniada com assinatura física ou digital validável, sem rasuras.",
+    title: "Receita original",
+    content: "Feita por profissional do SUS ou de serviço conveniado. Precisa ter assinatura (no papel ou digital) e não pode estar rasurada.",
   },
   {
     icon: "badge",
-    title: "Cartão SUS e Documento Oficial",
-    content: "RG ou CNH física/digital do paciente e comprovante de residência em Camaçari atualizado.",
+    title: "Documentos do paciente",
+    content: "Cartão SUS, RG ou CNH (no papel ou digital) e comprovante de residência atual em Camaçari.",
   },
   {
     icon: "history_toggle_off",
-    title: "Prazos de Validade da Receita",
+    title: "Validade da receita",
     content: (
       <ul className="font-body-md text-body-md text-on-surface-variant list-disc list-inside space-y-1">
         <li>
@@ -25,7 +25,7 @@ const DOCUMENTS: { icon: string; title: string; content: ReactNode }[] = [
           <strong>Controlados:</strong> até 30 dias.
         </li>
         <li>
-          <strong>Uso Contínuo:</strong> até 180 dias.
+          <strong>Uso contínuo:</strong> até 180 dias.
         </li>
       </ul>
     ),
@@ -37,14 +37,14 @@ export function MedicamentosSection() {
   return (
     <div className="scroll-mt-48 flex flex-col gap-space-lg" id="bloco-medicamentos">
       <div className="flex flex-col gap-1">
-        <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">Consulta de Medicamentos Padronizados (REMUME)</h2>
-        <p className="font-body-md text-body-md text-on-surface-variant">Filtre por nome comercial, princípio ativo da fórmula e polo de dispensação distrital.</p>
+        <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">Lista de remédios do SUS (REMUME)</h2>
+        <p className="font-body-md text-body-md text-on-surface-variant">Busque pelo nome do remédio e veja onde retirar.</p>
       </div>
       <MedicineTable />
       <div className="bg-surface-card p-space-lg rounded-xl shadow-md flex flex-col gap-4" id="documentacao-necessaria">
         <div className="flex items-center gap-2 pb-2">
           <Icon name="verified_user" className="text-brand-purple-vivid text-[24px]" />
-          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">Documentação Obrigatória para Retirada no SUS</h3>
+          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">O que levar para retirar o remédio</h3>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
           {DOCUMENTS.map((item) => (

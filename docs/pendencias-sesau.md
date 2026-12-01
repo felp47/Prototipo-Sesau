@@ -91,6 +91,26 @@ Serviços antigos que divergiam entre cartão e Detalhes:
 - E-mail da Ouvidoria, WhatsApp e indicadores de Prevenção.
 - Lista oficial de postos, UPAs e CAPS com endereço, telefone, horário e coordenadas.
 
+## Textos simplificados na Etapa 6 (01/12/2026): conteúdo mantido, sem confirmação
+
+Os textos foram reescritos em linguagem simples. As informações abaixo continuam iguais às das telas originais e ainda precisam de confirmação da SESAU:
+
+- **UPAs:** unidades em Gleba A, Pedreira do Abraão, Monte Gordo e Arembepe.
+- **Farmácia Integrada de Arembepe:** endereço (BA-099, km 25), telefone (71) 3624-1189 e horário das 8h às 16h.
+- **Centro de Infectologia:** endereço, telefone (71) 3622-7722, horário das 7h às 16h, CNES 2528194, prazo de 30 minutos para o resultado do teste e atendimento sem agendamento.
+- **Farmácia:** validade das receitas (antibióticos 10 dias, controlados 30 dias, uso contínuo 180 dias), documentos para retirada, prazo de 5 a 10 dias úteis para as fórmulas (48 horas nos casos prioritários) e as quatro etapas para pedir fórmulas e materiais.
+- **Prazos dos formulários:** Ouvidoria (30 dias), transporte para tratamento (pedido com 10 dias de antecedência e entrega de documentos em até 5 dias úteis), Vigilância Sanitária (visita em até 15 dias úteis) e zoonoses (visita em até 5 dias úteis).
+- **Ouvidoria:** e-mail ouvidoria.sus@camacari.ba.gov.br, telefone (71) 3622-7700 e horário das 8h às 17h.
+- **Odontomóvel:** senhas a partir das 7h.
+
+Textos retirados ou trocados por não terem base:
+
+- **Prevenção:** saiu o selo "Vigilância em Tempo Real" e o aviso "Sistema de Alerta Epidemiológico Ativo" passou a "Boletim da semana 16 de 2025".
+- **Página inicial:** o selo "Estoque Online" passou a "Farmácia". O portal não mostra o estoque em tempo real.
+- **Vacinação:** "Campanha em Andamento" passou a "Campanha de vacinação" e "Ver Postos Abertos" passou a "Ver postos de saúde".
+- **WhatsApp:** o botão "WhatsApp Saúde" levava à página da Ouvidoria e passou a se chamar "Fale com a Ouvidoria". O número do WhatsApp continua pendente.
+- **Carta de Serviços:** "Baixar Carta de Serviços (PDF)" passou a "Abrir Carta de Serviços", porque o link abre o site da Carta, não um PDF.
+
 ## Materiais provisórios
 
 - **Fotografias** (`public/images`): provisórias; não são registros reais da SESAU.

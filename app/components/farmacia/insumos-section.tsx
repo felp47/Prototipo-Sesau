@@ -2,35 +2,35 @@ import { Icon } from "../ui/material-icon";
 
 const PROGRAMS = [
   {
-    tag: "Setor de Nutrição SESAU",
+    tag: "Nutrição",
     icon: "nutrition",
-    title: "Fórmulas Alimentares Especiais",
-    text: "Destinado a crianças com alergia à proteína do leite de vaca (APLV), prematuros com indicação pediátrica estrita e pacientes oncológicos ou idosos em nutrição enteral.",
-    items: ["Fórmulas extensamente hidrolisadas e aminoácidos livres", "Dietas enterais hipercalóricas e hiperproteicas"],
-    cta: { label: "Ver Fluxo de Solicitação", icon: "arrow_forward", className: "bg-secondary text-on-secondary hover:bg-secondary/90" },
+    title: "Fórmulas alimentares",
+    text: "Para crianças com alergia ao leite de vaca (APLV), bebês prematuros com indicação do pediatra e pessoas com câncer ou idosos que se alimentam por sonda.",
+    items: ["Fórmulas especiais para alergia ao leite", "Dietas por sonda com mais calorias e proteínas"],
+    cta: { label: "Como pedir", icon: "arrow_forward", className: "bg-secondary text-on-secondary hover:bg-secondary/90" },
   },
   {
-    tag: "Apoio a Pacientes Acamados",
+    tag: "Pacientes acamados",
     icon: "healing",
-    title: "Materiais Higiênicos & Bolsas de Ostomia",
-    text: "Programa municipal de distribuição de fraldas geriátricas para idosos acamados, sondas, curativos especiais para úlceras e kits para ostomizados cadastrados na SESAU.",
-    items: ["Fraldas descartáveis geriátricas (P, M, G e GG)", "Placas hidrocolóides, fitas microporosas e bolsas coletoras"],
-    cta: { label: "Cadastrar Paciente", icon: "person_add", className: "bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark" },
+    title: "Fraldas e bolsas de ostomia",
+    text: "Fraldas para idosos acamados, sondas, curativos para feridas e bolsas para pessoas com ostomia cadastradas na SESAU.",
+    items: ["Fraldas para adultos (P, M, G e GG)", "Curativos, fitas e bolsas coletoras"],
+    cta: { label: "Como cadastrar o paciente", icon: "person_add", className: "bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark" },
   },
 ];
 
 const STEPS = [
-  { icon: "assignment", title: "Laudo Clínico", text: "Relatório emitido por médico ou nutricionista da rede SUS detalhando CID-10 e prescrição." },
-  { icon: "manage_accounts", title: "Triagem Social", text: "Entrevista com assistente social na sede da SESAU ou relatório de visita domiciliar da USF local." },
-  { icon: "task_alt", title: "Homologação", text: "Comissão técnica valida a quantidade mensal e gera o cartão de retirada programada." },
-  { icon: "local_shipping", title: "Retirada / Entrega", text: "Retirada na Farmácia Central ou envio para USF polo da Orla nas datas agendadas no protocolo." },
+  { icon: "assignment", title: "Laudo", text: "Peça ao médico ou nutricionista do SUS um laudo com o diagnóstico (CID-10) e a receita." },
+  { icon: "manage_accounts", title: "Conversa com assistente social", text: "Na sede da SESAU ou por visita em casa da equipe do seu posto de saúde." },
+  { icon: "task_alt", title: "Aprovação", text: "Uma equipe da SESAU define a quantidade por mês e emite o cartão de retirada." },
+  { icon: "local_shipping", title: "Retirada", text: "Na Farmácia Central ou no posto de referência da Orla, nas datas marcadas." },
 ];
 
 const DOCUMENTS = [
-  "Prescrição e laudo nutricional com data inferior a 60 dias",
-  "Comprovante de endereço de Camaçari em nome do paciente ou responsável",
-  "Cartão Nacional de Saúde (SUS) e RG/CPF autenticados",
-  "Em caso de acamados: termo de representação com RG do responsável legal",
+  "Receita e laudo com menos de 60 dias",
+  "Comprovante de endereço em Camaçari, no nome do paciente ou do responsável",
+  "Cartão SUS e RG ou CPF autenticados",
+  "Se o paciente for acamado: termo de representação e RG do responsável",
 ];
 
 /** Bloco "Insumos e Nutrição Especial" */
@@ -38,10 +38,8 @@ export function InsumosSection() {
   return (
     <div className="scroll-mt-48 flex flex-col gap-space-lg pt-6" id="bloco-insumos">
       <div className="flex flex-col gap-1">
-        <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">Insumos e Nutrição Especial</h2>
-        <p className="font-body-md text-body-md text-on-surface-variant">
-          Conheça os programas de suplementação alimentar clínica, fórmulas infantis e fornecimento continuado de materiais de apoio e higiene.
-        </p>
+        <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">Materiais e fórmulas</h2>
+        <p className="font-body-md text-body-md text-on-surface-variant">Fórmulas alimentares, fraldas e outros materiais entregues com regularidade pelo SUS.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
         {PROGRAMS.map((program) => (
@@ -54,7 +52,7 @@ export function InsumosSection() {
               <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep font-bold">{program.title}</h3>
               <p className="font-body-md text-body-md text-on-surface-variant">{program.text}</p>
               <div className="p-3 bg-surface-canvas rounded-lg space-y-1">
-                <span className="font-label-sm text-label-sm font-bold text-brand-purple-deep block">Itens Contemplados:</span>
+                <span className="font-label-sm text-label-sm font-bold text-brand-purple-deep block">O que é oferecido:</span>
                 {program.items.map((item) => (
                   <p key={item} className="text-label-sm font-label-sm text-text-muted">
                     • {item}
@@ -76,9 +74,9 @@ export function InsumosSection() {
       </div>
       <div className="bg-surface-card rounded-xl shadow-md p-space-lg flex flex-col gap-6" id="fluxo-triagem">
         <div>
-          <span className="font-label-sm text-label-sm uppercase font-bold text-brand-purple-base tracking-wider">Etapas de Acesso</span>
-          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-1">Fluxo de Triagem no Serviço Social e Nutrição SESAU</h3>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-1">Para solicitar dietas e insumos continuados, siga as quatro etapas regulamentadas pelo município:</p>
+          <span className="font-label-sm text-label-sm uppercase font-bold text-brand-purple-base tracking-wider">Passo a passo</span>
+          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep mt-1">Como pedir fórmulas e materiais</h3>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-1">São quatro etapas:</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {STEPS.map((step, index) => (
@@ -96,7 +94,7 @@ export function InsumosSection() {
         </div>
         <div className="p-4 rounded-lg bg-brand-purple-soft/50 flex flex-col gap-2">
           <span className="font-label-md text-label-md font-bold text-brand-purple-deep flex items-center gap-2">
-            <Icon name="folder_shared" className="text-[20px]" /> Documentos necessários para abertura do processo administrativo de Insumos:
+            <Icon name="folder_shared" className="text-[20px]" /> Documentos para fazer o pedido:
           </span>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-label-sm font-label-sm text-on-surface-variant pt-1">
             {DOCUMENTS.map((item) => (

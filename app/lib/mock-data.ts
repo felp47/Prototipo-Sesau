@@ -58,19 +58,19 @@ export type Documento = {
 };
 
 const TEMAS_BOLETIM = [
-  ["Monitoramento de Dengue & Chikungunya", "Arboviroses"],
-  ["Cobertura Vacinal Pediátrica & Idosos", "Imunização"],
-  ["Aedes Aegypti nos Bairros da Sede", "Arboviroses"],
-  ["Síndromes Respiratórias (Influenza / VSR)", "Respiratórias"],
-  ["Tuberculose e Hanseníase", "Doenças crônicas transmissíveis"],
-  ["IST/HIV e Hepatites Virais", "Infectologia"],
+  ["Dengue e chikungunya", "Dengue, zika e chikungunya"],
+  ["Vacinação de crianças e idosos", "Vacinação"],
+  ["Mosquito da dengue nos bairros da Sede", "Dengue, zika e chikungunya"],
+  ["Gripe e outras doenças respiratórias (Influenza e VSR)", "Doenças respiratórias"],
+  ["Tuberculose e hanseníase", "Tuberculose e hanseníase"],
+  ["IST, HIV e hepatites", "IST, HIV e hepatites"],
 ] as const;
 
 export const BOLETINS: Documento[] = (() => {
   const fixos: Documento[] = [
-    { id: "bol-2025-14", titulo: "Boletim Epidemiológico nº 14/2025", tipo: "Edição Ordinária", tema: "Arboviroses", data: "2025-04-14", periodo: "Semana Epidemiológica 14 e 15 (Abril/2025)", tamanho: "1.8 MB", resumo: "Monitoramento de Dengue & Chikungunya na sede e na orla, com casos notificados, confirmados e distribuição por bairro." },
-    { id: "bol-2025-imuniza", titulo: "Boletim Especial Imuniza Camaçari 2025.1", tipo: "Edição Temática", tema: "Imunização", data: "2025-03-28", periodo: "1º Trimestre Consolidado (Jan - Mar 2025)", tamanho: "2.4 MB", resumo: "Cobertura vacinal pediátrica e de idosos por unidade de saúde, com metas do Programa Nacional de Imunizações." },
-    { id: "bol-2025-it12", titulo: "Informe Técnico Semanal de Arboviroses nº 12", tipo: "Levantamento Rápido", tema: "Arboviroses", data: "2025-03-18", periodo: "Mapeamento de Índice de Infestação Predial (LIRAa)", tamanho: "940 KB", resumo: "Índice de infestação predial do Aedes aegypti nos bairros da sede, com recomendações de controle vetorial." },
+    { id: "bol-2025-14", titulo: "Boletim Epidemiológico nº 14/2025", tipo: "Edição regular", tema: "Dengue, zika e chikungunya", data: "2025-04-14", periodo: "Semanas 14 e 15 de 2025 (abril)", tamanho: "1.8 MB", resumo: "Casos de dengue e chikungunya na Sede e na Orla: casos avisados, confirmados e por bairro." },
+    { id: "bol-2025-imuniza", titulo: "Boletim Especial Imuniza Camaçari 2025.1", tipo: "Edição especial", tema: "Vacinação", data: "2025-03-28", periodo: "Janeiro a março de 2025", tamanho: "2.4 MB", resumo: "Quantas crianças e idosos foram vacinados em cada posto, comparado com as metas nacionais." },
+    { id: "bol-2025-it12", titulo: "Informe Técnico Semanal de Arboviroses nº 12", tipo: "Levantamento rápido", tema: "Dengue, zika e chikungunya", data: "2025-03-18", periodo: "Levantamento de focos do mosquito (LIRAa)", tamanho: "940 KB", resumo: "Quantos imóveis dos bairros da Sede têm focos do mosquito da dengue e o que fazer para combater." },
   ];
   const gerados: Documento[] = [];
   let numero = 13;
@@ -83,33 +83,33 @@ export const BOLETINS: Documento[] = (() => {
     gerados.push({
       id: `bol-${ano}-${String(mes).padStart(2, "0")}-${i}`,
       titulo: `Boletim Epidemiológico nº ${String(n).padStart(2, "0")}/${ano}`,
-      tipo: "Edição Ordinária",
+      tipo: "Edição regular",
       tema: categoria,
       data: `${ano}-${String(mes).padStart(2, "0")}-${String(10 + (i % 15)).padStart(2, "0")}`,
-      periodo: `Competência ${String(mes).padStart(2, "0")}/${ano}`,
+      periodo: `Mês ${String(mes).padStart(2, "0")}/${ano}`,
       tamanho: `${(0.8 + (i % 7) * 0.3).toFixed(1)} MB`,
-      resumo: `${tema}: indicadores do período, comparativo com o ano anterior e ações da Vigilância em Saúde.`,
+      resumo: `${tema}: números do período, comparação com o ano anterior e ações da Vigilância em Saúde.`,
     });
   }
   return [...fixos, ...gerados].sort((a, b) => b.data.localeCompare(a.data));
 })();
 
 export const PORTARIAS: Documento[] = [
-  { id: "port-2025-112", titulo: "Portaria SESAU nº 112/2025", tipo: "Portaria", tema: "Assistência Farmacêutica", data: "2025-10-06", periodo: "Diário Oficial do Município", tamanho: "320 KB", resumo: "Atualiza a Relação Municipal de Medicamentos Essenciais (REMUME) e os polos de dispensação." },
-  { id: "port-2025-098", titulo: "Portaria SESAU nº 098/2025", tipo: "Portaria", tema: "Atenção Primária", data: "2025-08-21", periodo: "Diário Oficial do Município", tamanho: "280 KB", resumo: "Define o horário estendido de funcionamento das USF polo aos sábados." },
-  { id: "port-2025-087", titulo: "Portaria SESAU nº 087/2025", tipo: "Portaria", tema: "Regulação", data: "2025-07-02", periodo: "Diário Oficial do Município", tamanho: "410 KB", resumo: "Estabelece o fluxo de regulação de consultas especializadas e exames de média complexidade." },
-  { id: "port-2025-063", titulo: "Portaria SESAU nº 063/2025", tipo: "Portaria", tema: "Vigilância Sanitária", data: "2025-05-15", periodo: "Diário Oficial do Município", tamanho: "350 KB", resumo: "Regulamenta prazos para renovação de alvará sanitário e termo de responsabilidade técnica." },
-  { id: "res-2025-cms-04", titulo: "Resolução CMS nº 04/2025", tipo: "Resolução", tema: "Controle Social", data: "2025-04-29", periodo: "Conselho Municipal de Saúde", tamanho: "190 KB", resumo: "Aprova o Relatório Anual de Gestão 2024 da Secretaria Municipal da Saúde." },
-  { id: "port-2025-041", titulo: "Portaria SESAU nº 041/2025", tipo: "Portaria", tema: "Apoio Logístico", data: "2025-03-11", periodo: "Diário Oficial do Município", tamanho: "260 KB", resumo: "Normatiza o Tratamento Fora do Domicílio (TFD): documentação, ajuda de custo e transporte." },
-  { id: "edital-2025-02", titulo: "Edital de Chamamento nº 02/2025", tipo: "Edital", tema: "Voluntariado", data: "2025-02-20", periodo: "Diário Oficial do Município", tamanho: "510 KB", resumo: "Chamamento público para voluntários em campanhas de vacinação e mutirões de saúde." },
-  { id: "port-2024-210", titulo: "Portaria SESAU nº 210/2024", tipo: "Portaria", tema: "Saúde Mental", data: "2024-11-28", periodo: "Diário Oficial do Município", tamanho: "300 KB", resumo: "Organiza a Rede de Atenção Psicossocial (RAPS) e o acolhimento nos CAPS." },
-  { id: "port-2024-176", titulo: "Portaria SESAU nº 176/2024", tipo: "Portaria", tema: "Saúde Bucal", data: "2024-09-09", periodo: "Diário Oficial do Município", tamanho: "240 KB", resumo: "Institui o cronograma itinerante do Odontomóvel nos distritos da orla." },
-  { id: "port-2024-133", titulo: "Portaria SESAU nº 133/2024", tipo: "Portaria", tema: "Zoonoses", data: "2024-07-17", periodo: "Diário Oficial do Município", tamanho: "220 KB", resumo: "Regulamenta o programa municipal de castração gratuita (Castramóvel)." },
+  { id: "port-2025-112", titulo: "Portaria SESAU nº 112/2025", tipo: "Portaria", tema: "Farmácia e remédios", data: "2025-10-06", periodo: "Diário Oficial do Município", tamanho: "320 KB", resumo: "Atualiza a lista de remédios do SUS em Camaçari (REMUME) e os locais de retirada." },
+  { id: "port-2025-098", titulo: "Portaria SESAU nº 098/2025", tipo: "Portaria", tema: "Postos de saúde", data: "2025-08-21", periodo: "Diário Oficial do Município", tamanho: "280 KB", resumo: "Define o horário de sábado de alguns postos de saúde (USF)." },
+  { id: "port-2025-087", titulo: "Portaria SESAU nº 087/2025", tipo: "Portaria", tema: "Consultas e exames", data: "2025-07-02", periodo: "Diário Oficial do Município", tamanho: "410 KB", resumo: "Define como são marcadas as consultas com especialistas e os exames." },
+  { id: "port-2025-063", titulo: "Portaria SESAU nº 063/2025", tipo: "Portaria", tema: "Alvará e licenças", data: "2025-05-15", periodo: "Diário Oficial do Município", tamanho: "350 KB", resumo: "Define prazos para renovar o alvará sanitário e o termo de responsabilidade técnica." },
+  { id: "res-2025-cms-04", titulo: "Resolução CMS nº 04/2025", tipo: "Resolução", tema: "Conselho de Saúde", data: "2025-04-29", periodo: "Conselho Municipal de Saúde", tamanho: "190 KB", resumo: "Aprova o relatório anual de 2024 da Secretaria da Saúde." },
+  { id: "port-2025-041", titulo: "Portaria SESAU nº 041/2025", tipo: "Portaria", tema: "Transporte para tratamento", data: "2025-03-11", periodo: "Diário Oficial do Município", tamanho: "260 KB", resumo: "Regras do transporte para tratamento em outra cidade (TFD): documentos, ajuda de custo e viagem." },
+  { id: "edital-2025-02", titulo: "Edital de Chamamento nº 02/2025", tipo: "Edital", tema: "Voluntariado", data: "2025-02-20", periodo: "Diário Oficial do Município", tamanho: "510 KB", resumo: "Convite para voluntários em campanhas de vacinação e mutirões de saúde." },
+  { id: "port-2024-210", titulo: "Portaria SESAU nº 210/2024", tipo: "Portaria", tema: "Saúde mental", data: "2024-11-28", periodo: "Diário Oficial do Município", tamanho: "300 KB", resumo: "Organiza a rede de saúde mental (RAPS) e o atendimento nos CAPS." },
+  { id: "port-2024-176", titulo: "Portaria SESAU nº 176/2024", tipo: "Portaria", tema: "Dentista", data: "2024-09-09", periodo: "Diário Oficial do Município", tamanho: "240 KB", resumo: "Cria a agenda do Odontomóvel nos bairros da Orla." },
+  { id: "port-2024-133", titulo: "Portaria SESAU nº 133/2024", tipo: "Portaria", tema: "Animais e zoonoses", data: "2024-07-17", periodo: "Diário Oficial do Município", tamanho: "220 KB", resumo: "Regras da castração gratuita de cães e gatos (Castramóvel)." },
 ];
 
 export const DOCUMENTOS_AVULSOS: Record<string, Documento> = {
-  "guia-cta": { id: "guia-cta", titulo: "Guia do Centro de Testagem e Aconselhamento (CTA)", tipo: "Guia de orientação", tema: "Infectologia", data: "2025-02-03", periodo: "Centro de Infectologia", tamanho: "1.1 MB", resumo: "Testagem rápida gratuita para HIV, sífilis e hepatites B e C, sigilo do atendimento, horários e encaminhamentos." },
-  "regulamento-farmaceutico": { id: "regulamento-farmaceutico", titulo: "Regulamento Farmacêutico Municipal", tipo: "Regulamento", tema: "Assistência Farmacêutica", data: "2025-10-06", periodo: "Farmácia Central", tamanho: "640 KB", resumo: "Regras de dispensação, validade de receitas, medicamentos controlados e retirada por terceiros." },
+  "guia-cta": { id: "guia-cta", titulo: "Guia do Centro de Testagem e Aconselhamento (CTA)", tipo: "Guia de orientação", tema: "Infectologia", data: "2025-02-03", periodo: "Centro de Infectologia", tamanho: "1.1 MB", resumo: "Teste rápido gratuito de HIV, sífilis e hepatites B e C, sigilo, horários e encaminhamentos." },
+  "regulamento-farmaceutico": { id: "regulamento-farmaceutico", titulo: "Regulamento Farmacêutico Municipal", tipo: "Regulamento", tema: "Assistência Farmacêutica", data: "2025-10-06", periodo: "Farmácia Central", tamanho: "640 KB", resumo: "Regras para entrega de remédios, validade das receitas, remédios controlados e retirada por outra pessoa." },
 };
 
 /* ------------------------------------------------------------------ */
@@ -147,22 +147,22 @@ export type Cirurgia = {
 };
 
 export const CIRURGIAS: Cirurgia[] = [
-  ["Colecistectomia videolaparoscópica", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-11-21", "Manhã", 4],
-  ["Herniorrafia inguinal", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-11-21", "Tarde", 6],
-  ["Facectomia (catarata)", "Oftalmologia", "Policlínica Municipal", "2026-11-24", "Manhã", 12],
-  ["Artroscopia de joelho", "Ortopedia", "Hospital Geral de Camaçari", "2026-11-25", "Manhã", 3],
-  ["Histerectomia", "Ginecologia", "Maternidade Municipal", "2026-11-26", "Manhã", 2],
-  ["Postectomia", "Urologia", "Policlínica Municipal", "2026-11-27", "Tarde", 8],
-  ["Facectomia (catarata)", "Oftalmologia", "Policlínica Municipal", "2026-12-01", "Manhã", 12],
-  ["Colecistectomia videolaparoscópica", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-12-02", "Manhã", 4],
-  ["Exérese de lipoma", "Cirurgia Geral", "Policlínica Municipal", "2026-12-03", "Tarde", 10],
+  ["Retirada da vesícula por vídeo (colecistectomia)", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-11-21", "Manhã", 4],
+  ["Correção de hérnia na virilha (herniorrafia inguinal)", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-11-21", "Tarde", 6],
+  ["Cirurgia de catarata (facectomia)", "Oftalmologia", "Policlínica Municipal", "2026-11-24", "Manhã", 12],
+  ["Cirurgia do joelho por vídeo (artroscopia)", "Ortopedia", "Hospital Geral de Camaçari", "2026-11-25", "Manhã", 3],
+  ["Retirada do útero (histerectomia)", "Ginecologia", "Maternidade Municipal", "2026-11-26", "Manhã", 2],
+  ["Cirurgia de fimose (postectomia)", "Urologia", "Policlínica Municipal", "2026-11-27", "Tarde", 8],
+  ["Cirurgia de catarata (facectomia)", "Oftalmologia", "Policlínica Municipal", "2026-12-01", "Manhã", 12],
+  ["Retirada da vesícula por vídeo (colecistectomia)", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-12-02", "Manhã", 4],
+  ["Retirada de caroço de gordura (lipoma)", "Cirurgia Geral", "Policlínica Municipal", "2026-12-03", "Tarde", 10],
   ["Correção de varizes", "Cirurgia Vascular", "Hospital Geral de Camaçari", "2026-12-04", "Manhã", 3],
   ["Laqueadura tubária", "Ginecologia", "Maternidade Municipal", "2026-12-08", "Manhã", 5],
   ["Vasectomia", "Urologia", "Policlínica Municipal", "2026-12-09", "Tarde", 8],
-  ["Artroplastia de quadril", "Ortopedia", "Hospital Geral de Camaçari", "2026-12-10", "Manhã", 1],
-  ["Pterígio", "Oftalmologia", "Policlínica Municipal", "2026-12-11", "Tarde", 9],
-  ["Tireoidectomia", "Cirurgia de Cabeça e Pescoço", "Hospital Geral de Camaçari", "2026-12-15", "Manhã", 2],
-  ["Herniorrafia umbilical", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-12-16", "Tarde", 6],
+  ["Prótese de quadril (artroplastia)", "Ortopedia", "Hospital Geral de Camaçari", "2026-12-10", "Manhã", 1],
+  ["Retirada de carne crescida no olho (pterígio)", "Oftalmologia", "Policlínica Municipal", "2026-12-11", "Tarde", 9],
+  ["Retirada da tireoide (tireoidectomia)", "Cirurgia de Cabeça e Pescoço", "Hospital Geral de Camaçari", "2026-12-15", "Manhã", 2],
+  ["Correção de hérnia no umbigo (herniorrafia umbilical)", "Cirurgia Geral", "Hospital Geral de Camaçari", "2026-12-16", "Tarde", 6],
 ].map(([procedimento, especialidade, unidade, data, turno, vagas], index) => ({
   id: `cir-${index}`,
   procedimento: procedimento as string,
@@ -186,33 +186,33 @@ export type Caps = {
 };
 
 export const CAPS_UNIDADES: Caps[] = [
-  { nome: "CAPS II Nise da Silveira", tipo: "CAPS II", publico: "Adultos com transtornos mentais graves e persistentes", endereco: null, bairro: "Centro", telefone: null, horario: "Seg a Sex · 08h às 18h" },
-  { nome: "CAPS AD Camaçari", tipo: "CAPS AD", publico: "Pessoas com necessidades decorrentes do uso de álcool e outras drogas", endereco: null, bairro: "Gleba A", telefone: null, horario: "Seg a Sex · 08h às 18h" },
-  { nome: "CAPSi Crescer", tipo: "CAPSi", publico: "Crianças e adolescentes", endereco: null, bairro: "Gravatá", telefone: null, horario: "Seg a Sex · 08h às 17h" },
-  { nome: "CAPS II Orla", tipo: "CAPS II", publico: "Adultos — atendimento aos distritos da orla", endereco: null, bairro: "Arembepe", telefone: null, horario: "Seg a Sex · 08h às 17h" },
-  { nome: "Unidade de Acolhimento Adulto", tipo: "UA", publico: "Acolhimento transitório vinculado ao CAPS AD", endereco: null, bairro: "Gleba C", telefone: null, horario: "24 horas" },
+  { nome: "CAPS II Nise da Silveira", tipo: "CAPS II", publico: "Adultos com sofrimento mental grave e duradouro", endereco: null, bairro: "Centro", telefone: null, horario: "Segunda a sexta, 8h às 18h" },
+  { nome: "CAPS AD Camaçari", tipo: "CAPS AD", publico: "Pessoas com problemas pelo uso de álcool e outras drogas", endereco: null, bairro: "Gleba A", telefone: null, horario: "Segunda a sexta, 8h às 18h" },
+  { nome: "CAPSi Crescer", tipo: "CAPSi", publico: "Crianças e adolescentes", endereco: null, bairro: "Gravatá", telefone: null, horario: "Segunda a sexta, 8h às 17h" },
+  { nome: "CAPS II Orla", tipo: "CAPS II", publico: "Adultos que moram na Orla", endereco: null, bairro: "Arembepe", telefone: null, horario: "Segunda a sexta, 8h às 17h" },
+  { nome: "Unidade de Acolhimento Adulto", tipo: "UA", publico: "Moradia temporária para pacientes do CAPS AD", endereco: null, bairro: "Gleba C", telefone: null, horario: "24 horas" },
 ];
 
 export type RedeApoio = { nome: string; descricao: string; contato: string; href?: string; icon: string };
 
 export const REDES_APOIO: RedeApoio[] = [
-  { nome: "CVV — Centro de Valorização da Vida", descricao: "Apoio emocional e prevenção do suicídio, gratuito e sigiloso, 24 horas.", contato: "Ligue 188", href: "tel:188", icon: "support_agent" },
-  { nome: "SAMU 192", descricao: "Urgências e emergências, inclusive crises psiquiátricas com risco à vida.", contato: "Ligue 192", href: "tel:192", icon: "emergency" },
-  { nome: "Grupo de Apoio a Familiares (CAPS II)", descricao: "Encontros quinzenais para familiares e cuidadores, às quintas, 14h.", contato: "Telefone em validação pela SESAU", icon: "groups" },
-  { nome: "Práticas Integrativas na Atenção Primária", descricao: "Yoga, meditação e auriculoterapia nas USF polo, com inscrição na recepção.", contato: "Procure sua USF de referência", icon: "self_improvement" },
-  { nome: "Ouvidoria SUS", descricao: "Sugestões, elogios e reclamações sobre os serviços de saúde mental.", contato: "Ligue 136", href: "tel:136", icon: "record_voice_over" },
+  { nome: "CVV — Centro de Valorização da Vida", descricao: "Conversa para apoio emocional e prevenção do suicídio. Gratuito, em sigilo, 24 horas.", contato: "Ligue 188", href: "tel:188", icon: "support_agent" },
+  { nome: "SAMU 192", descricao: "Urgências e emergências, inclusive crises de saúde mental com risco de vida.", contato: "Ligue 192", href: "tel:192", icon: "emergency" },
+  { nome: "Grupo de Apoio a Familiares (CAPS II)", descricao: "Encontros a cada 15 dias para familiares e cuidadores, às quintas, às 14h.", contato: "Telefone em validação pela SESAU", icon: "groups" },
+  { nome: "Práticas integrativas nos postos", descricao: "Yoga, meditação e auriculoterapia (agulhas ou sementes na orelha) em alguns postos. Inscrição na recepção.", contato: "Procure o seu posto de saúde", icon: "self_improvement" },
+  { nome: "Ouvidoria do SUS", descricao: "Sugestões, elogios e reclamações sobre a saúde mental.", contato: "Ligue 136", href: "tel:136", icon: "record_voice_over" },
 ];
 
 export type ParadaOdontomovel = { id: string; local: string; distrito: string; inicio: string; fim: string; servicos: string; vagasDia: number };
 
 export const ODONTOMOVEL: ParadaOdontomovel[] = [
-  { id: "odo-1", local: "Praça Central de Barra do Pojuca", distrito: "Barra do Pojuca", inicio: "2026-11-09", fim: "2026-11-13", servicos: "Profilaxia, restaurações e triagem", vagasDia: 30 },
-  { id: "odo-2", local: "Escola Municipal de Monte Gordo", distrito: "Monte Gordo", inicio: "2026-11-16", fim: "2026-11-20", servicos: "Profilaxia, restaurações e triagem", vagasDia: 30 },
-  { id: "odo-3", local: "Praça da Igreja de Vila de Abrantes", distrito: "Vila de Abrantes", inicio: "2026-11-23", fim: "2026-11-27", servicos: "Profilaxia, restaurações e extrações simples", vagasDia: 28 },
-  { id: "odo-4", local: "Associação de Moradores de Jauá", distrito: "Jauá", inicio: "2026-11-30", fim: "2026-12-04", servicos: "Profilaxia e aplicação de flúor (escolares)", vagasDia: 35 },
-  { id: "odo-5", local: "Largo de Arembepe", distrito: "Arembepe", inicio: "2026-12-07", fim: "2026-12-11", servicos: "Profilaxia, restaurações e triagem", vagasDia: 30 },
-  { id: "odo-6", local: "Quadra Poliesportiva de Guarajuba", distrito: "Guarajuba", inicio: "2026-12-14", fim: "2026-12-18", servicos: "Triagem e encaminhamento para CEO", vagasDia: 25 },
-  { id: "odo-7", local: "Centro Comunitário de Catu de Abrantes", distrito: "Catu de Abrantes", inicio: "2027-01-11", fim: "2027-01-15", servicos: "Profilaxia, restaurações e triagem", vagasDia: 30 },
+  { id: "odo-1", local: "Praça Central de Barra do Pojuca", distrito: "Barra do Pojuca", inicio: "2026-11-09", fim: "2026-11-13", servicos: "Limpeza, obturações e avaliação", vagasDia: 30 },
+  { id: "odo-2", local: "Escola Municipal de Monte Gordo", distrito: "Monte Gordo", inicio: "2026-11-16", fim: "2026-11-20", servicos: "Limpeza, obturações e avaliação", vagasDia: 30 },
+  { id: "odo-3", local: "Praça da Igreja de Vila de Abrantes", distrito: "Vila de Abrantes", inicio: "2026-11-23", fim: "2026-11-27", servicos: "Limpeza, obturações e extração simples de dente", vagasDia: 28 },
+  { id: "odo-4", local: "Associação de Moradores de Jauá", distrito: "Jauá", inicio: "2026-11-30", fim: "2026-12-04", servicos: "Limpeza e aplicação de flúor (estudantes)", vagasDia: 35 },
+  { id: "odo-5", local: "Largo de Arembepe", distrito: "Arembepe", inicio: "2026-12-07", fim: "2026-12-11", servicos: "Limpeza, obturações e avaliação", vagasDia: 30 },
+  { id: "odo-6", local: "Quadra Poliesportiva de Guarajuba", distrito: "Guarajuba", inicio: "2026-12-14", fim: "2026-12-18", servicos: "Avaliação e encaminhamento ao Centro de Especialidades Odontológicas (CEO)", vagasDia: 25 },
+  { id: "odo-7", local: "Centro Comunitário de Catu de Abrantes", distrito: "Catu de Abrantes", inicio: "2027-01-11", fim: "2027-01-15", servicos: "Limpeza, obturações e avaliação", vagasDia: 30 },
 ];
 
 /* ------------------------------------------------------------------ */

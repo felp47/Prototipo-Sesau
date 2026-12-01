@@ -66,7 +66,7 @@ function ContactCard() {
         className="text-center font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center justify-center gap-1 pt-1 max-lg:min-h-11"
       >
         <span aria-hidden="true" className="material-symbols-outlined text-[16px]">contact_support</span>
-        <span>Canais de Atendimento e Ouvidoria</span>
+        <span>Fale com a Ouvidoria</span>
       </Link>
     </div>
   );
@@ -74,7 +74,7 @@ function ContactCard() {
 
 function CategoryShell({ category, children }: { category: NavCategory; children: ReactNode }) {
   const menuItems = [
-    { label: "Visão geral", href: category.href, icon: category.icon },
+    { label: "Início da área", href: category.href, icon: category.icon },
     ...category.sections.map((section) => ({
       label: section.label,
       href: section.href,
@@ -88,7 +88,7 @@ function CategoryShell({ category, children }: { category: NavCategory; children
     <section className={`${CONTAINER} py-space-xl w-full`}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
         <aside className="lg:col-span-4 flex flex-col gap-space-md lg:sticky lg:top-[190px]">
-          <SideMenu eyebrow="Arquitetura de Serviços" title={`Guia de ${category.title}`} items={menuItems} />
+          <SideMenu eyebrow="Nesta área" title={category.title} items={menuItems} />
           <OtherAxes categories={others} className="max-lg:hidden" />
         </aside>
         <div className="lg:col-span-8 flex flex-col gap-space-2xl min-w-0">{children}</div>
@@ -104,9 +104,9 @@ function OtherAxes({ categories: others, className }: { categories: NavCategory[
     <div className={`bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3 ${className}`}>
       <div className="flex items-center gap-2">
         <span aria-hidden="true" className="material-symbols-outlined text-primary-fixed-dim text-[24px]">account_tree</span>
-        <span className="font-headline-sm text-headline-sm font-bold">Outros eixos</span>
+        <span className="font-headline-sm text-headline-sm font-bold">Outras áreas</span>
       </div>
-      <nav aria-label="Outros eixos" className="flex flex-col gap-1">
+      <nav aria-label="Outras áreas" className="flex flex-col gap-1">
         {others.map((other) => (
           <Link key={other.href} href={other.href} className="flex items-center justify-between bg-white/10 hover:bg-white/20 p-3 rounded-lg font-label-md text-label-md transition-colors">
             <span>{other.title}</span>

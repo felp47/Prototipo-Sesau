@@ -8,8 +8,8 @@ import { PendingValue } from "../ui/pending-value";
 type Region = "Sede" | "Orla";
 
 const REGIONS: { id: Region; label: string }[] = [
-  { id: "Sede", label: "Sede Urbana" },
-  { id: "Orla", label: "Costa (Orla)" },
+  { id: "Sede", label: "Sede" },
+  { id: "Orla", label: "Orla" },
 ];
 
 const ROOMS = UNIDADES.filter((unidade) => unidade.salaVacina);
@@ -20,7 +20,7 @@ export function VaccineRooms() {
 
   return (
     <>
-      <div className="flex gap-1.5 p-1 bg-surface-canvas rounded-lg mb-space-md" role="group" aria-label="Região das salas de vacina">
+      <div className="flex gap-1.5 p-1 bg-surface-canvas rounded-lg mb-space-md" role="group" aria-label="Região">
         {REGIONS.map((option) => (
           <button
             key={option.id}

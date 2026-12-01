@@ -3,9 +3,9 @@ import { CARTA_DE_SERVICOS_URL, OUVIDORIA_HREF } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
 
 const TOPICS = [
-  { icon: "verified_user", label: "Direitos do Paciente SUS" },
-  { icon: "history_edu", label: "Portarias & Diário Oficial" },
-  { icon: "contact_support", label: "Ouvidoria Geral 136" },
+  { icon: "verified_user", label: "Seus direitos no SUS" },
+  { icon: "history_edu", label: "Portarias e Diário Oficial" },
+  { icon: "contact_support", label: "Ouvidoria: ligue 136" },
 ];
 
 /**
@@ -20,11 +20,11 @@ export function CartaServicos() {
           <div className="flex-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold mb-3">
               <Icon name="menu_book" className="text-[18px]" />
-              <span>Transparência Pública e Direitos do Usuário</span>
+              <span>Transparência e direitos</span>
             </div>
-            <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep tracking-tight">Carta de Serviços ao Cidadão de Camaçari</h2>
+            <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep tracking-tight">Carta de Serviços</h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">
-              Acesse as normas de atendimento, prazos de marcação, lista de documentos obrigatórios para o Cartão SUS e canais diretos da Ouvidoria Municipal da Saúde.
+              Regras de atendimento, prazos para marcar consultas, documentos para o Cartão SUS e contatos da Ouvidoria.
             </p>
             <div className="grid grid-cols-1 @min-[640px]:grid-cols-3 gap-4 mt-6">
               {TOPICS.map((topic) => (
@@ -43,14 +43,14 @@ export function CartaServicos() {
               target="_blank"
             >
               <Icon name="download" className="text-[20px]" />
-              <span>Baixar Carta de Serviços (PDF)</span>
+              <span>Abrir Carta de Serviços</span>
             </a>
             <Link
               className="min-h-12 py-2 px-6 rounded-lg bg-surface-canvas hover:bg-brand-purple-soft text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-colors"
               href={OUVIDORIA_HREF}
             >
               <Icon name="record_voice_over" className="text-[20px]" />
-              <span>Registrar Elogio ou Denúncia</span>
+              <span>Fazer elogio, reclamação ou denúncia</span>
             </Link>
           </div>
         </div>

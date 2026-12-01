@@ -15,25 +15,25 @@ type Boletim = {
 const BOLETINS_RECENTES: Boletim[] = [
   {
     title: "Boletim Epidemiológico nº 14/2025",
-    published: "Publicado em 14 de Abril de 2025 · Edição Ordinária",
-    period: "Semana Epidemiológica 14 e 15 (Abril/2025)",
-    theme: "Monitoramento de Dengue & Chikungunya",
+    published: "Publicado em 14 de abril de 2025",
+    period: "Semanas 14 e 15 de 2025 (abril)",
+    theme: "Dengue e chikungunya",
     themeClassName: "bg-surface-variant text-brand-purple-deep",
     file: "PDF (1.8 MB)",
   },
   {
     title: "Boletim Especial Imuniza Camaçari 2025.1",
-    published: "Publicado em 28 de Março de 2025 · Edição Temática",
-    period: "1º Trimestre Consolidado (Jan - Mar 2025)",
-    theme: "Cobertura Vacinal Pediátrica & Idosos",
+    published: "Publicado em 28 de março de 2025",
+    period: "Janeiro a março de 2025",
+    theme: "Vacinação de crianças e idosos",
     themeClassName: "bg-brand-purple-soft text-primary",
     file: "PDF (2.4 MB)",
   },
   {
     title: "Informe Técnico Semanal de Arboviroses nº 12",
-    published: "Publicado em 18 de Março de 2025 · Levantamento Rápido",
-    period: "Mapeamento de Índice de Infestação Predial (LIRAa)",
-    theme: "Aedes Aegypti nos Bairros da Sede",
+    published: "Publicado em 18 de março de 2025",
+    period: "Levantamento de focos do mosquito (LIRAa)",
+    theme: "Mosquito da dengue nos bairros da Sede",
     themeClassName: "bg-status-warning-bg text-status-warning",
     file: "PDF (940 KB)",
   },
@@ -44,15 +44,15 @@ export function BoletinsSection() {
   return (
     <section className="flex flex-col gap-space-lg scroll-mt-64" id="bloco-1-1">
       <PrevencaoHeading
-        eyebrow="Diretoria de Vigilância em Saúde (DVS)"
-        title="Boletins e Monitoramento Epidemiológico"
-        text="Acompanhamento transparente dos dados de saúde coletiva, surtos sazonais, controle de vetores e publicações técnicas da SESAU Camaçari."
+        eyebrow="Vigilância em Saúde"
+        title="Boletins de saúde"
+        text="Números sobre doenças em Camaçari, como dengue e gripe, e o trabalho contra o mosquito."
       >
         <RepositoryButton
           year="2025"
           className="px-space-md py-2 max-lg:min-h-11 rounded-lg bg-surface-card hover:bg-surface-variant text-brand-purple-deep font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-xs transition-all"
         >
-          <Icon name="filter_alt" className="text-[18px]" /> Filtrar por Ano (2025)
+          <Icon name="filter_alt" className="text-[18px]" /> Ver boletins de 2025
         </RepositoryButton>
       </PrevencaoHeading>
       <Indicators />
@@ -95,15 +95,15 @@ function Indicators() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
       <IndicatorCard
         bar="bg-status-success"
-        label="Arboviroses"
+        label="Dengue, zika e chikungunya"
         tag="Controlado"
         tagClassName="bg-status-success-bg text-status-success"
         value="142"
-        text="Notificações investigadas no mês"
+        text="Casos investigados no mês"
       >
         <div className={DETAIL}>
           <div className="flex items-center justify-between text-label-sm font-label-sm text-text-muted mb-1">
-            <span>Tendência 6 semanas</span>
+            <span>Últimas 6 semanas</span>
             <span className="text-status-success font-bold flex items-center">
               <Icon name="trending_down" className="text-[14px]" /> -18%
             </span>
@@ -116,12 +116,12 @@ function Indicators() {
       </IndicatorCard>
       <IndicatorCard
         bar="bg-primary"
-        label="Cobertura Geral"
+        label="Vacinação infantil"
         tag="Meta: 95%"
         tagClassName="bg-brand-purple-soft text-brand-purple-deep"
         value="88.4%"
         valueClassName="text-brand-purple-deep"
-        text="Crianças menores de 2 anos"
+        text="Crianças com menos de 2 anos vacinadas"
       >
         <div className={`${DETAIL} flex items-center gap-3`}>
           <div className="relative w-10 h-10 shrink-0">
@@ -131,21 +131,21 @@ function Indicators() {
             </svg>
           </div>
           <div className="text-label-sm font-label-sm text-text-muted">
-            <span>+3.2% vs. último trimestre</span>
+            <span>+3,2% em relação ao trimestre anterior</span>
           </div>
         </div>
       </IndicatorCard>
       <IndicatorCard
         bar="bg-status-warning"
-        label="Vigilância Respiratória"
-        tag="Atenção Sazonal"
+        label="Doenças respiratórias"
+        tag="Atenção nesta época"
         tagClassName="bg-status-warning-bg text-status-warning"
         value="312"
-        text="Atendimentos respiratórios / sem."
+        text="Atendimentos por semana"
       >
         <div className={DETAIL}>
           <div className="flex items-center justify-between text-label-sm font-label-sm text-text-muted mb-1">
-            <span>Circulação: Influenza A / VSR</span>
+            <span>Vírus em circulação: gripe (Influenza A) e VSR</span>
             <span className="text-status-warning font-semibold">Estável</span>
           </div>
           <div data-hc="track" className="w-full bg-border-subtle h-2 rounded-full overflow-hidden">
@@ -155,15 +155,15 @@ function Indicators() {
       </IndicatorCard>
       <IndicatorCard
         bar="bg-secondary"
-        label="Ações em Campo"
+        label="Combate ao mosquito"
         tag="100% Sede/Orla"
         tagClassName="bg-secondary-container text-on-secondary-container"
         value="14.820"
-        text="Imóveis vistoriados este mês"
+        text="Imóveis visitados no mês"
       >
         <div className={`${DETAIL} flex items-center justify-between text-label-sm font-label-sm`}>
-          <span className="text-text-muted">Equipes mobilizadas:</span>
-          <span className="font-bold text-brand-purple-deep">128 agentes ACE</span>
+          <span className="text-text-muted">Agentes em campo:</span>
+          <span className="font-bold text-brand-purple-deep">128</span>
         </div>
       </IndicatorCard>
     </div>
@@ -179,21 +179,21 @@ function BoletinsTable() {
             <Icon name="picture_as_pdf" className="text-[24px]" />
           </div>
           <div>
-            <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">Boletins Epidemiológicos Oficiais</h3>
-            <p className="font-label-sm text-label-sm text-text-muted">Documentos técnicos assinados pela Vigilância em Saúde de Camaçari</p>
+            <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">Boletins publicados</h3>
+            <p className="font-label-sm text-label-sm text-text-muted">Assinados pela Vigilância em Saúde de Camaçari</p>
           </div>
         </div>
         <div className="flex items-center gap-space-xs text-label-sm font-label-sm text-primary font-semibold">
-          <Icon name="verified" className="text-[18px]" /> Autenticidade Diário Oficial de Camaçari
+          <Icon name="verified" className="text-[18px]" /> Publicados no Diário Oficial
         </div>
       </div>
       <div className="overflow-x-auto">
         <table role="table" className="table-stack-lg w-full text-left font-body-md text-body-md">
           <thead role="rowgroup">
             <tr role="row" className="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
-              <th role="columnheader" className="py-3 px-4 rounded-l-lg">Edição & Título do Informe</th>
-              <th role="columnheader" className="py-3 px-4">Período de Referência</th>
-              <th role="columnheader" className="py-3 px-4">Tema Central</th>
+              <th role="columnheader" className="py-3 px-4 rounded-l-lg">Boletim</th>
+              <th role="columnheader" className="py-3 px-4">Período</th>
+              <th role="columnheader" className="py-3 px-4">Assunto</th>
               <th role="columnheader" className="py-3 px-4">Status</th>
               <th role="columnheader" className="py-3 px-4 rounded-r-lg text-right">Arquivo</th>
             </tr>
@@ -208,13 +208,13 @@ function BoletinsTable() {
                     <span className="text-label-sm font-label-sm text-text-muted">{boletim.published}</span>
                   </div>
                 </td>
-                <td role="cell" data-label="Período de Referência" className="py-4 px-4 text-on-surface-variant font-label-sm text-label-sm">{boletim.period}</td>
-                <td role="cell" data-label="Tema Central" className="py-4 px-4">
+                <td role="cell" data-label="Período" className="py-4 px-4 text-on-surface-variant font-label-sm text-label-sm">{boletim.period}</td>
+                <td role="cell" data-label="Assunto" className="py-4 px-4">
                   <span className={`max-lg:inline-block max-lg:mt-1 px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${boletim.themeClassName}`}>{boletim.theme}</span>
                 </td>
                 <td role="cell" data-label="Status" className="py-4 px-4">
                   <span className="inline-flex items-center gap-1 text-secondary font-label-sm text-label-sm font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> Consolidado
+                    <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> Finalizado
                   </span>
                 </td>
                 <td role="cell" data-label="Arquivo" className="py-4 px-4 text-right">
@@ -231,9 +231,9 @@ function BoletinsTable() {
         </table>
       </div>
       <div className="mt-4 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-label-sm font-label-sm text-text-muted">
-        <span>Mostrando 3 de 48 boletins arquivados</span>
+        <span>3 de 48 boletins</span>
         <RepositoryButton className="max-lg:min-h-11 text-primary font-bold hover:underline flex items-center gap-1 text-left">
-          Acessar Repositório Histórico Completo de Boletins (2020 - 2025) <Icon name="arrow_forward" className="text-[16px]" />
+          Ver todos os boletins (2020 a 2025) <Icon name="arrow_forward" className="text-[16px]" />
         </RepositoryButton>
       </div>
     </div>

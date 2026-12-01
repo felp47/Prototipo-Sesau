@@ -11,9 +11,9 @@ import { PendingValue } from "../ui/pending-value";
 const SEARCH_TEXT = new Map(UNIDADES.map((unidade) => [unidade.cnes, textoDeBusca(unidade)]));
 
 const DOCUMENTS = [
-  { icon: "credit_card", title: "Cartão SUS", text: "Físico ou digital" },
-  { icon: "badge", title: "Documento", text: "Com foto (RG/CNH)" },
-  { icon: "home_pin", title: "Residência", text: "Comprovante atual" },
+  { icon: "credit_card", title: "Cartão SUS", text: "No papel ou no celular" },
+  { icon: "badge", title: "Documento", text: "Com foto (RG ou CNH)" },
+  { icon: "home_pin", title: "Endereço", text: "Comprovante de residência atual" },
 ];
 
 const CARD = "bg-surface-card rounded-xl shadow-xs border border-purple-100/60";
@@ -48,7 +48,7 @@ export function UnitsFinder() {
           <form className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end" id="search-form" onSubmit={submit}>
             <div className="md:col-span-12 lg:col-span-5 xl:col-span-6 flex flex-col space-y-1.5">
               <label className="text-label-sm font-semibold text-brand-purple-deep" htmlFor="input-bairro">
-                Buscar por bairro ou localidade
+                Bairro ou nome do posto
               </label>
               <div className="relative flex items-center">
                 <Icon name="search" className="absolute left-3.5 text-text-muted text-lg pointer-events-none" />
@@ -69,8 +69,8 @@ export function UnitsFinder() {
               <div className="relative flex items-center">
                 <select className={`${FIELD} px-3.5 pr-10 appearance-none cursor-pointer`} id="select-regiao" value={region} onChange={(event) => setRegion(event.target.value)}>
                   <option value="todos">Todas as regiões</option>
-                  <option value="Sede">Sede Municipal</option>
-                  <option value="Orla">Costa / Orla de Camaçari</option>
+                  <option value="Sede">Sede</option>
+                  <option value="Orla">Orla</option>
                 </select>
                 <Icon name="expand_more" className="absolute right-3 text-text-muted pointer-events-none text-lg" />
               </div>
@@ -101,7 +101,7 @@ export function UnitsFinder() {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center justify-between max-lg:gap-2 pb-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="text-headline-md font-headline-md text-on-surface">Unidades da Atenção Primária</h2>
+                <h2 className="text-headline-md font-headline-md text-on-surface">Postos encontrados</h2>
                 <span className="px-2.5 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-dark text-label-sm font-label-sm font-semibold" role="status">
                   {results.length === 1 ? "1 encontrada" : `${results.length} encontradas`}
                 </span>
@@ -121,7 +121,7 @@ export function UnitsFinder() {
             <div className={`overflow-hidden ${CARD}`}>
               <div className="p-4 bg-surface-card flex items-center gap-2 border-b border-purple-100/60">
                 <Icon name="location_on" className="text-brand-purple-base text-xl" />
-                <h3 className="text-sm font-bold text-on-surface">Localização das unidades</h3>
+                <h3 className="text-sm font-bold text-on-surface">Ver no mapa</h3>
               </div>
               <div className="p-4 space-y-3 text-sm text-text-muted">
                 <p>
@@ -143,7 +143,7 @@ export function UnitsFinder() {
             <div className={`p-4 ${CARD}`}>
               <div className="flex items-center gap-2 mb-2.5">
                 <Icon name="assignment" className="text-brand-purple-base text-lg" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-on-surface">O que levar para o atendimento</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-on-surface">O que levar</h4>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 {DOCUMENTS.map((item) => (
@@ -173,7 +173,7 @@ function UnitCard({ unit }: { unit: Unidade }) {
             <span className={`px-2.5 py-0.5 rounded-sm text-xs font-bold uppercase tracking-wider ${badge}`}>{unit.tipo}</span>
             <span className="text-xs text-text-muted flex items-center gap-1">
               <Icon name="location_on" className={`text-sm ${accent}`} />
-              {unit.bairro} · {unit.regiao === "Orla" ? "Costa / Orla" : "Sede"}
+              {unit.bairro} · {unit.regiao === "Orla" ? "Orla" : "Sede"}
             </span>
           </div>
           <h3 className="text-headline-sm font-headline-sm text-on-surface">{unit.nome}</h3>
@@ -232,7 +232,7 @@ function EmptyState() {
         <Icon name="sentiment_dissatisfied" className="text-3xl" />
       </div>
       <div className="space-y-1">
-        <h3 className="text-headline-sm font-headline-sm text-on-surface">Não encontramos unidades para essa busca</h3>
+        <h3 className="text-headline-sm font-headline-sm text-on-surface">Nenhum posto encontrado</h3>
         <p className="text-body-md font-body-md text-text-muted max-w-md mx-auto">
           Tente outro nome de bairro, logradouro ou selecione &apos;Todas as regiões&apos;. Se precisar, contate a Ouvidoria Municipal da Saúde.
         </p>
@@ -243,7 +243,7 @@ function EmptyState() {
           href="mailto:ouvidoria.sus@camacari.ba.gov.br"
         >
           <Icon name="support_agent" className="text-lg" />
-          <span>Falar com a Ouvidoria SUS</span>
+          <span>Fale com a Ouvidoria</span>
         </a>
       </div>
     </div>

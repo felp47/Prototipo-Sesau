@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PrevencaoView } from "../../../components/prevencao/prevencao-view";
 
-export const metadata: Metadata = { title: "Últimas Notícias" };
+export const metadata: Metadata = { title: "Últimas notícias" };
 
 /** Bloco de notícias e campanhas em vigor da tela 1.0 Prevenção. */
 export default function UltimasNoticiasPage() {

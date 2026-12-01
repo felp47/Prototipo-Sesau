@@ -122,7 +122,7 @@ export function SearchBox({
       </button>
       {error && (
         <p id={`${listId}-error`} role="alert" className="absolute left-0 top-full mt-1 z-50 bg-surface-card border border-error/30 rounded-lg px-3 py-1.5 font-label-sm text-label-sm text-error shadow-sm whitespace-nowrap">
-          Digite ao menos 2 caracteres para buscar.
+          Digite pelo menos 2 letras.
         </p>
       )}
       {showPanel && (

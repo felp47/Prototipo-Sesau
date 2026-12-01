@@ -23,20 +23,20 @@ const MEDICINES: Medicine[] = [
   {
     name: "Losartana Potássica 50 mg",
     form: "Comprimido revestido",
-    category: "Hipertensão (Atenção Primária)",
-    place: "Todas as UBS e USF",
-    placeNote: "Sede & Orla Municipal",
-    status: "Disponível em Rede",
+    category: "Pressão alta",
+    place: "Todos os postos (UBS e USF)",
+    placeNote: "Sede e Orla",
+    status: "Disponível nos postos",
     rule: "Receita válida: 180 dias",
     districts: ["sede", "orla"],
     keywords: "losartana potassica 50mg hipertensao cardiaco pressao",
   },
   {
     name: "Insulina Humana NPH 100 UI/mL",
-    form: "Suspensão injetável frasco 10ml (Termolábil)",
-    category: "Diabetes Mellitus",
-    place: "Farmácia Central & PA Arembepe",
-    placeNote: "Exige bolsa térmica para transporte",
+    form: "Injeção, frasco de 10 ml (sensível ao calor)",
+    category: "Diabetes",
+    place: "Farmácia Central e PA Arembepe",
+    placeNote: "Leve bolsa térmica",
     status: "Disponível",
     rule: "Receita válida: 90 dias",
     districts: ["sede", "orla"],
@@ -44,12 +44,12 @@ const MEDICINES: Medicine[] = [
   },
   {
     name: "Clonazepam 2,0 mg",
-    form: "Comprimido simples · Tarja Preta",
-    category: "Saúde Mental / CAPS",
+    form: "Comprimido · Tarja preta",
+    category: "Saúde mental / CAPS",
     categoryClassName: "bg-surface-variant",
-    place: "Polo Farmácia Central Camaçari",
-    placeNote: "Guichê Psicotrópicos Especializados",
-    status: "Receita B (Azul) Retida",
+    place: "Farmácia Central",
+    placeNote: "Guichê de remédios controlados",
+    status: "Receita azul (B), fica retida",
     restricted: true,
     rule: "Validade: 30 dias",
     districts: ["sede"],
@@ -58,21 +58,21 @@ const MEDICINES: Medicine[] = [
   {
     name: "Amoxicilina + Clavulanato 500/125 mg",
     form: "Comprimido revestido",
-    category: "Antibiótico / Controle Especial",
-    place: "USF Gleba B & USF Monte Gordo",
-    placeNote: "Distrito Sede & Orla",
+    category: "Antibiótico / controle especial",
+    place: "USF Gleba B e USF Monte Gordo",
+    placeNote: "Sede e Orla",
     status: "Disponível",
-    rule: "Receita 2 vias: 10 dias",
+    rule: "Receita em 2 vias: 10 dias",
     districts: ["sede", "orla"],
     keywords: "amoxicilina clavulanato potassio 500/125mg antibiotico infeccao",
   },
   {
     name: "Metformina (Cloridrato) 850 mg",
     form: "Comprimido de liberação imediata",
-    category: "Diabetes Tipo 2",
-    place: "Rede Básica Completa",
-    placeNote: "Postos de Saúde Sede e Litoral",
-    status: "Disponível em Rede",
+    category: "Diabetes tipo 2",
+    place: "Todos os postos de saúde",
+    placeNote: "Sede e Orla",
+    status: "Disponível nos postos",
     rule: "Receita válida: 180 dias",
     districts: ["sede", "orla"],
     keywords: "metformina cloridrato 850mg diabetes glicemia",
@@ -80,21 +80,21 @@ const MEDICINES: Medicine[] = [
   {
     name: "Dipirona Monoidratada 500 mg/mL",
     form: "Solução oral gotas 10ml",
-    category: "Analgésico e Antitérmico",
-    place: "Todas as Farmácias da SESAU",
-    placeNote: "Dispensação rápida",
+    category: "Dor e febre",
+    place: "Todas as farmácias da SESAU",
+    placeNote: "Retirada rápida",
     status: "Disponível",
     rule: "Receita válida: 30 dias",
     districts: ["sede", "orla"],
-    keywords: "dipirona monoidratada 500mg/ml gotas dor febre analgesico",
+    keywords: "dipirona monoidratada 500mg/ml gotas dor febre analgesico antitermico",
   },
 ];
 
 const QUICK_FILTERS = [
-  { label: "Hipertensão & Cardíacos", query: "Hipertensão" },
-  { label: "Diabetes & Insulinas", query: "Diabetes" },
+  { label: "Pressão alta e coração", query: "Pressão alta" },
+  { label: "Diabetes e insulina", query: "Diabetes" },
   { label: "Antibióticos", query: "Antibiótico" },
-  { label: "Controlados (Psicotrópicos)", query: "Saúde Mental" },
+  { label: "Remédios controlados", query: "Saúde mental" },
 ];
 
 const SEARCH_TEXT = new Map(
@@ -131,7 +131,7 @@ export function MedicineTable() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-7 flex flex-col gap-1">
             <label className="font-label-md text-label-md text-brand-purple-deep" htmlFor="filter-med">
-              Remédio ou Princípio Ativo
+              Nome do remédio
             </label>
             <div className="relative flex items-center">
               <Icon name="search" className="absolute left-3 text-text-muted text-[20px]" />
@@ -147,21 +147,21 @@ export function MedicineTable() {
           </div>
           <div className="md:col-span-5 flex flex-col gap-1">
             <label className="font-label-md text-label-md text-brand-purple-deep" htmlFor="filter-district">
-              Região de Camaçari
+              Região
             </label>
             <div className="relative flex items-center">
               <Icon name="map" className="absolute left-3 text-text-muted text-[20px]" />
               <select className={`${FIELD} pr-8 appearance-none cursor-pointer`} id="filter-district" value={district} onChange={(event) => setDistrict(event.target.value)}>
-                <option value="todos">Todos os Distritos</option>
-                <option value="sede">Distrito Sede (Centro, Glebas, Natal)</option>
-                <option value="orla">Orla de Camaçari (Arembepe, Barra, Monte)</option>
+                <option value="todos">Todas as regiões</option>
+                <option value="sede">Sede (Centro, Glebas, Natal)</option>
+                <option value="orla">Orla (Arembepe, Barra, Monte Gordo)</option>
               </select>
               <Icon name="expand_more" className="absolute right-3 pointer-events-none text-text-muted" />
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap pt-1">
-          <span className="font-label-sm text-label-sm text-text-muted font-bold mr-1">Filtros Frequentes:</span>
+          <span className="font-label-sm text-label-sm text-text-muted font-bold mr-1">Mais buscados:</span>
           {QUICK_FILTERS.map((filter) => (
             <button
               key={filter.query}
@@ -181,7 +181,7 @@ export function MedicineTable() {
         <div className="p-space-md bg-surface-container-high/30 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Icon name="format_list_bulleted" className="text-brand-purple-vivid text-[22px]" />
-            <span className="font-headline-sm text-headline-sm text-brand-purple-deep">Itens Padronizados em Rede</span>
+            <span className="font-headline-sm text-headline-sm text-brand-purple-deep">Remédios da lista</span>
           </div>
           <span className="font-label-sm text-label-sm font-bold text-brand-purple-base" role="status">
             {countLabel(results.length)}
@@ -191,10 +191,10 @@ export function MedicineTable() {
           <table role="table" className="table-stack-md w-full text-left" id="medicines-table">
             <thead role="rowgroup">
               <tr role="row" className="bg-surface-canvas text-brand-purple-deep font-label-sm text-label-sm">
-                <th role="columnheader" className="p-4 font-bold">Medicamento & Dosagem</th>
-                <th role="columnheader" className="p-4 font-bold">Categoria / Programa</th>
-                <th role="columnheader" className="p-4 font-bold">Polos de Retirada</th>
-                <th role="columnheader" className="p-4 font-bold">Status e Regra</th>
+                <th role="columnheader" className="p-4 font-bold">Remédio e dose</th>
+                <th role="columnheader" className="p-4 font-bold">Para que serve</th>
+                <th role="columnheader" className="p-4 font-bold">Onde retirar</th>
+                <th role="columnheader" className="p-4 font-bold">Situação e receita</th>
               </tr>
             </thead>
             <tbody role="rowgroup" className="divide-y divide-border-subtle font-body-md text-body-md">
@@ -207,8 +207,8 @@ export function MedicineTable() {
         {results.length === 0 && (
           <div className="flex p-8 text-center flex-col items-center justify-center gap-2">
             <Icon name="search_off" className="text-[48px] text-text-muted" />
-            <p className="font-headline-sm text-headline-sm text-brand-purple-deep">Nenhum medicamento encontrado para estes filtros.</p>
-            <p className="font-body-md text-body-md text-text-muted">Tente buscar pelo princípio ativo ou entre em contato com a Farmácia Central.</p>
+            <p className="font-headline-sm text-headline-sm text-brand-purple-deep">Nenhum remédio encontrado.</p>
+            <p className="font-body-md text-body-md text-text-muted">Tente outro nome ou fale com a Farmácia Central.</p>
             <button className="mt-2 px-4 py-2 bg-brand-purple-base text-text-on-purple rounded-lg font-label-md text-label-md" type="button" onClick={clear}>
               Limpar Pesquisa
             </button>
@@ -226,20 +226,20 @@ function MedicineRow({ medicine }: { medicine: Medicine }) {
         <strong className="font-headline-sm text-headline-sm block text-on-surface">{medicine.name}</strong>
         <span className="text-label-sm font-label-sm text-text-muted">{medicine.form}</span>
       </td>
-      <td role="cell" data-label="Categoria / Programa" className="p-4">
+      <td role="cell" data-label="Para que serve" className="p-4">
         <span
           className={`inline-block px-2.5 py-1 rounded-sm text-brand-purple-deep font-label-sm text-label-sm font-semibold ${medicine.categoryClassName ?? "bg-surface-container"}`}
         >
           {medicine.category}
         </span>
       </td>
-      <td role="cell" data-label="Polos de Retirada" className="p-4">
+      <td role="cell" data-label="Onde retirar" className="p-4">
         <div className="flex flex-col gap-0.5">
           <span className="font-label-md text-label-md font-bold text-brand-purple-deep">{medicine.place}</span>
           <span className="text-label-sm font-label-sm text-text-muted">{medicine.placeNote}</span>
         </div>
       </td>
-      <td role="cell" data-label="Status e Regra" className="p-4">
+      <td role="cell" data-label="Situação e receita" className="p-4">
         <div className="flex flex-col gap-1 items-start">
           <span
             className={`px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-bold ${

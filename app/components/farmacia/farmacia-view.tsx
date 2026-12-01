@@ -9,22 +9,22 @@ import { ReferenciaSection } from "./referencia-section";
 export type FarmaciaBlock = "medicamentos" | "insumos";
 
 const TABS = [
-  { id: "bloco-medicamentos", icon: "vaccines", label: "Acesso a Medicamentos (REMUME)" },
-  { id: "bloco-insumos", icon: "nutrition", label: "Insumos e Nutrição Especial" },
-  { id: "farmacia-central", icon: "local_pharmacy", label: "Polos e Atendimento Central" },
+  { id: "bloco-medicamentos", icon: "vaccines", label: "Remédios do SUS" },
+  { id: "bloco-insumos", icon: "nutrition", label: "Materiais e fórmulas" },
+  { id: "farmacia-central", icon: "local_pharmacy", label: "Farmácia Central" },
 ];
 
 const GUIDE = [
-  { id: "bloco-medicamentos", icon: "search_check", label: "Consulta de Remédios" },
-  { id: "documentacao-necessaria", icon: "description", label: "Documentos & Validade SUS" },
-  { id: "bloco-insumos", icon: "inventory_2", label: "Fórmulas & Fraldas" },
-  { id: "fluxo-triagem", icon: "account_tree", label: "Fluxo Triagem Social & Nutrição" },
-  { id: "farmacia-central", icon: "store", label: "Farmácia Central & Ouvidoria" },
+  { id: "bloco-medicamentos", icon: "search_check", label: "Buscar remédio" },
+  { id: "documentacao-necessaria", icon: "description", label: "Documentos para retirar" },
+  { id: "bloco-insumos", icon: "inventory_2", label: "Fórmulas e fraldas" },
+  { id: "fluxo-triagem", icon: "account_tree", label: "Como pedir fórmulas e materiais" },
+  { id: "farmacia-central", icon: "store", label: "Farmácia Central" },
 ];
 
 const STATS = [
-  { value: "184", label: "Itens REMUME" },
-  { value: "Em validação", label: "Polos Dispensadores" },
+  { value: "184", label: "Remédios na lista do SUS" },
+  { value: "Em validação", label: "Locais de retirada" },
 ];
 
 export function FarmaciaView({ blocks = ["medicamentos", "insumos"] }: { blocks?: FarmaciaBlock[] }) {
@@ -76,12 +76,11 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
           <div className="lg:col-span-8 flex flex-col gap-space-xs">
             <div className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold">
               <Icon name="medication" className="text-[16px] text-brand-purple-vivid" />
-              <span>Assistência Farmacêutica Municipal</span>
+              <span>Farmácia do SUS</span>
             </div>
-            <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-brand-purple-deep tracking-tight">Farmácia Municipal e Insumos Especiais</h1>
+            <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-brand-purple-deep tracking-tight">Farmácia</h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
-              Consulte a lista padronizada de medicamentos fornecidos pelo SUS em Camaçari (REMUME), orientações de retirada nas farmácias dos postos e acesso a fórmulas alimentares e materiais
-              especiais.
+              Veja quais remédios o SUS oferece em Camaçari, onde retirar e como pedir fórmulas alimentares e materiais.
             </p>
           </div>
         </div>
@@ -109,8 +108,8 @@ function FarmaciaHero({ visible }: { visible: string[] }) {
 function FarmaciaAside({ visible }: { visible: string[] }) {
   return (
     <aside className="lg:col-span-4 flex flex-col gap-space-md">
-      <GuideCard eyebrow="Arquitetura de Serviços" title="Guia de Farmácia">
-        <nav className="flex flex-col gap-1.5" aria-label="Guia de Farmácia">
+      <GuideCard eyebrow="Nesta área" title="Farmácia">
+        <nav className="flex flex-col gap-1.5" aria-label="Farmácia">
           {GUIDE.map((item, index) => (
             <BlockLink
               key={item.id}
@@ -132,19 +131,18 @@ function FarmaciaAside({ visible }: { visible: string[] }) {
       <div className="bg-status-warning-bg p-space-md rounded-xl shadow-xs text-status-warning flex flex-col gap-2">
         <div className="flex items-center gap-2 font-label-md text-label-md font-bold">
           <Icon name="info" className="text-[22px]" />
-          <span>Aviso Ético e Cidadão</span>
+          <span>Importante</span>
         </div>
         <p className="font-body-md text-body-md leading-relaxed text-on-surface">
-          Este painel é um <strong>guia de orientação e padronização</strong> das farmácias públicas de Camaçari. A dispensação presencial está condicionada à disponibilidade física momentânea de lote e
-          apresentação de receita médica original válida carimbada pelo SUS.
+          Esta página serve para orientar. Para retirar o remédio, ele precisa estar disponível na farmácia e você precisa levar a <strong>receita original do SUS, válida e carimbada</strong>.
         </p>
       </div>
       <div className="bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-md flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <Icon name="call" className="text-primary-fixed-dim text-[24px]" />
-          <span className="font-headline-sm text-headline-sm font-bold">Canal da Farmácia</span>
+          <span className="font-headline-sm text-headline-sm font-bold">Telefone da Farmácia</span>
         </div>
-        <p className="font-body-md text-body-md text-primary-fixed">Dúvidas sobre disponibilidade ou processos administrativos especiais:</p>
+        <p className="font-body-md text-body-md text-primary-fixed">Para dúvidas sobre remédios e pedidos especiais:</p>
         <div className="bg-white/10 p-3 rounded-lg flex items-center justify-between">
           <span className="font-label-md text-label-md font-semibold text-white">Telefone em validação pela SESAU</span>
         </div>
