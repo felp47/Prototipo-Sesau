@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { searchPortal } from "../../lib/site-map";
+import { SEARCH_KINDS, searchAll } from "../../lib/search";
+
+const KIND_SINGLE = Object.fromEntries(SEARCH_KINDS.map((kind) => [kind.id, kind.single]));
 
 type SearchBoxProps = {
   /** Classes do wrapper (Stitch: "relative hidden lg:block w-72") */
@@ -14,6 +16,8 @@ type SearchBoxProps = {
   /** Mostrar sugestões enquanto digita */
   suggestions?: boolean;
   onNavigate?: () => void;
+  /** Nome da área de busca para leitores de tela (precisa ser único na página) */
+  label?: string;
 };
 
 const STITCH_INPUT =
@@ -30,6 +34,7 @@ export function SearchBox({
   defaultValue = "",
   suggestions = true,
   onNavigate,
+  label = "Busca no portal",
 }: SearchBoxProps) {
   const router = useRouter();
   const listId = useId();
@@ -39,7 +44,7 @@ export function SearchBox({
   const [error, setError] = useState(false);
   const wrapper = useRef<HTMLFormElement>(null);
 
-  const results = useMemo(() => (suggestions ? searchPortal(query, 6) : []), [query, suggestions]);
+  const results = useMemo(() => (suggestions ? searchAll(query).slice(0, 6) : []), [query, suggestions]);
   const showPanel = suggestions && open && query.trim().length >= 2;
 
   useEffect(() => {
@@ -85,7 +90,7 @@ export function SearchBox({
   }
 
   return (
-    <form ref={wrapper} role="search" className={className} onSubmit={submit} noValidate>
+    <form ref={wrapper} role="search" aria-label={label} className={className} onSubmit={submit} noValidate>
       <input
         className={`${inputClassName}${error ? " border-error focus:border-error" : ""}`}
         placeholder={placeholder}
@@ -113,13 +118,15 @@ export function SearchBox({
       <button
         type="submit"
         aria-label="Pesquisar"
-        className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px] hover:text-brand-purple-deep transition-colors"
+        className="absolute left-0 top-0 h-11 w-10 flex items-center justify-center rounded-l-lg text-text-muted hover:text-brand-purple-deep transition-colors"
       >
-        search
+        <span aria-hidden="true" className="icon text-[20px]">
+          search
+        </span>
       </button>
       {error && (
         <p id={`${listId}-error`} role="alert" className="absolute left-0 top-full mt-1 z-50 bg-surface-card border border-error/30 rounded-lg px-3 py-1.5 font-label-sm text-label-sm text-error shadow-sm whitespace-nowrap">
-          Digite ao menos 2 caracteres para buscar.
+          Digite pelo menos 2 letras.
         </p>
       )}
       {showPanel && (
@@ -140,14 +147,16 @@ export function SearchBox({
                       }`}
                     >
                       <span className="block font-semibold">{result.title}</span>
-                      <span className="block text-text-muted text-[12px] leading-4">{result.context}</span>
+                      <span className="block text-text-muted text-(length:--text-caption) leading-4">
+                        {KIND_SINGLE[result.kind]} · {result.context}
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
               <p id={listId} className="px-space-sm py-1.5 font-label-sm text-label-sm text-text-muted">
-                Nenhuma página encontrada para “{query.trim()}”.
+                Nenhum resultado para “{query.trim()}”.
               </p>
             )}
             <Link
@@ -159,7 +168,7 @@ export function SearchBox({
               className="mt-1 pt-1 border-t border-border-subtle/50 flex items-center justify-between px-space-sm py-1.5 rounded-lg font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark"
             >
               Ver todos os resultados
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
         </div>

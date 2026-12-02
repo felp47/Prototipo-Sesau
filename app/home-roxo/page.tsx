@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { StitchFrame } from "../components/stitch-frame";
+import { HomeRoxoView } from "../components/home-roxo/home-roxo-view";
 
 export const metadata: Metadata = { title: "Home (tema roxo — versão alternativa)" };
 
 export default function HomeRoxoPage() {
-  return <StitchFrame src="/telas/home_sesau_cama_ari_novo_tema_roxo/code.html" title="Home (tema roxo — versão alternativa)" />;
+  return <HomeRoxoView />;
 }

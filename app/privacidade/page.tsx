@@ -9,17 +9,17 @@ export default function PrivacidadePage() {
     <LegalPage
       icon="shield_person"
       title="Privacidade e LGPD"
-      description="Como os dados informados no Portal da Saúde são tratados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018)."
+      description="Como o portal usa os seus dados, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018)."
       sections={[
         {
           heading: "Quais dados são coletados",
-          body: <p>Nome, CPF, Cartão SUS, data de nascimento, contatos e endereço informados em “Minha Conta”, além dos dados dos formulários de manifestação, solicitação e agendamento.</p>,
+          body: <p>Nome, CPF, Cartão SUS, data de nascimento, telefone, e-mail e endereço que você informa em “Minha Conta”, e os dados que você preenche nos formulários.</p>,
         },
         {
-          heading: "Onde os dados ficam armazenados",
+          heading: "Onde os dados ficam guardados",
           body: (
             <p>
-              Nesta versão de demonstração, todos os dados ficam no armazenamento local (localStorage) do seu navegador. Nada é enviado a servidores da Prefeitura ou de terceiros.
+              Nesta versão de teste, todos os dados ficam guardados só no seu navegador. Nada é enviado à Prefeitura nem a outras empresas.
             </p>
           ),
         },
@@ -27,14 +27,13 @@ export default function PrivacidadePage() {
           heading: "Como apagar seus dados",
           body: (
             <p>
-              Em <Link href="/minha-conta" className="font-bold text-brand-purple-base hover:text-brand-purple-dark">Minha Conta</Link> use “Restaurar dados de demonstração”, ou limpe os dados de
-              navegação deste site no seu navegador.
+              Em <Link href="/minha-conta" className="font-bold text-brand-purple-base hover:text-brand-purple-dark">Minha Conta</Link> use “Voltar aos dados de teste” ou apague os dados deste site no seu navegador.
             </p>
           ),
         },
         {
           heading: "Preferências de acessibilidade",
-          body: <p>O tamanho da fonte e o alto contraste escolhidos também ficam salvos apenas neste navegador.</p>,
+          body: <p>O tamanho do texto e o alto contraste que você escolher também ficam salvos só neste navegador.</p>,
         },
       ]}
     />

@@ -4,7 +4,7 @@ import { SectionPage } from "../../components/category-page";
 import { findSection } from "../../lib/site-map";
 import { AgendaOdontomovel } from "../../components/services/clinicos";
 
-export const metadata: Metadata = { title: "Serviços Odontológicos" };
+export const metadata: Metadata = { title: "Dentista" };
 
 export default function ServicosOdontologicosPage() {
   const match = findSection("/servicos-clinicos/servicos-odontologicos");

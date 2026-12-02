@@ -8,18 +8,19 @@ import { formatDate, isValidCns, maskCns, onlyDigits } from "../../lib/validator
 import { useToday } from "../../lib/store";
 import { StatusBadge } from "../records/status-badge";
 import { FormAlert } from "../ui/form-fields";
-import { Button } from "../ui/modal";
+import { PendingValue } from "../ui/pending-value";
+import { Button } from "../ui/button";
 import { Pager } from "../ui/pager";
 import { ServiceCard } from "./service-card";
 
-const SELECT = "h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
+const SELECT = "max-sm:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
 const SEARCH = "w-full h-11 pl-10 pr-3 rounded-lg bg-surface-canvas border border-border-strong font-body-md text-label-md placeholder:text-text-muted focus:outline-none focus:border-brand-purple-base focus:bg-surface-card";
 
 function SearchInput({ value, onChange, placeholder, label }: { value: string; onChange: (value: string) => void; placeholder: string; label: string }) {
   return (
     <label className="relative block">
       <span className="sr-only">{label}</span>
-      <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+      <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
       <input type="search" value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={SEARCH} />
     </label>
   );
@@ -28,7 +29,7 @@ function SearchInput({ value, onChange, placeholder, label }: { value: string; o
 function EmptyResult({ message, onReset }: { message: string; onReset?: () => void }) {
   return (
     <div role="status" className="flex flex-col items-center text-center gap-2 py-8 rounded-xl border border-dashed border-border-strong">
-      <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+      <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
       <p className="font-label-md text-label-md text-brand-purple-deep">{message}</p>
       {onReset && (
         <Button variant="ghost" icon="filter_alt_off" onClick={onReset}>
@@ -62,7 +63,7 @@ export function ConsultaConsultas() {
   }
 
   return (
-    <ServiceCard id="consulta-de-consultas" icon="fact_check" title="Consulta de Consultas e Exames" description="Acompanhe a fila regulada, autorizações e datas agendadas pelo número do Cartão SUS.">
+    <ServiceCard id="consulta-de-consultas" icon="fact_check" title="Buscar pelo Cartão SUS" description="Digite o número do seu Cartão SUS para ver se a consulta ou o exame já foi autorizado e marcado.">
       <form
         noValidate
         onSubmit={(event) => {
@@ -94,13 +95,13 @@ export function ConsultaConsultas() {
             </p>
           ) : (
             <p id="cns-ajuda" className="font-label-sm text-label-sm text-text-muted">
-              Demonstração: use 898 0012 3456 7891 ou 700 5098 7654 3210.
+              Para testar, use 898 0012 3456 7891 ou 700 5098 7654 3210.
             </p>
           )}
         </div>
         <div className="flex gap-2 sm:pt-[26px]">
           <Button type="submit" icon="search" loading={loading}>
-            Consultar
+            Ver agendamentos
           </Button>
           {perfil && (
             <Button
@@ -117,7 +118,7 @@ export function ConsultaConsultas() {
         </div>
       </form>
 
-      {result && result.length === 0 && <FormAlert tone="info">Nenhuma consulta ou exame regulado encontrado para este Cartão SUS.</FormAlert>}
+      {result && result.length === 0 && <FormAlert tone="info">Não encontramos consultas ou exames para este Cartão SUS.</FormAlert>}
       {result && result.length > 0 && (
         <div role="status" className="flex flex-col gap-2">
           <p className="font-label-md text-label-md text-brand-purple-deep">Paciente: {result[0].paciente}</p>
@@ -169,7 +170,7 @@ export function CronogramaCirurgias() {
   };
 
   return (
-    <ServiceCard id="cronograma-de-cirurgias" icon="event_note" title="Cronograma de Cirurgias Eletivas" description="Mutirões e cirurgias eletivas programadas na rede municipal.">
+    <ServiceCard id="cronograma-de-cirurgias" icon="event_note" title="Cirurgias marcadas" description="Mutirões e cirurgias que não são de urgência, já programadas.">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <div className="sm:col-span-3">
           <SearchInput value={query} onChange={(v) => { setQuery(v); setPage(1); }} placeholder="Buscar procedimento..." label="Buscar procedimento" />
@@ -192,25 +193,25 @@ export function CronogramaCirurgias() {
         <EmptyResult message="Nenhuma cirurgia encontrada para os filtros." onReset={reset} />
       ) : (
         <div className="overflow-x-auto rounded-xl border border-border-subtle">
-          <table className="w-full min-w-[620px] text-left">
-            <thead className="bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm uppercase">
-              <tr>
-                <th className="p-3">Data</th>
-                <th className="p-3">Procedimento</th>
-                <th className="p-3">Unidade</th>
-                <th className="p-3 text-right">Vagas</th>
+          <table role="table" className="table-stack-md w-full min-w-[560px] text-left">
+            <thead role="rowgroup" className="bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm uppercase">
+              <tr role="row">
+                <th role="columnheader" className="p-3">Data</th>
+                <th role="columnheader" className="p-3">Procedimento</th>
+                <th role="columnheader" className="p-3">Unidade</th>
+                <th role="columnheader" className="p-3 text-right">Vagas</th>
               </tr>
             </thead>
-            <tbody className="font-label-md text-label-md font-medium">
+            <tbody role="rowgroup" className="font-label-md text-label-md font-medium">
               {filtered.slice((current - 1) * pageSize, current * pageSize).map((c) => (
-                <tr key={c.id} className="border-t border-border-subtle">
-                  <td className="p-3 whitespace-nowrap">{formatDate(c.data)} · {c.turno}</td>
-                  <td className="p-3">
+                <tr key={c.id} role="row" className="border-t border-border-subtle">
+                  <td role="cell" data-label="Data" className="p-3 whitespace-nowrap">{formatDate(c.data)} · {c.turno}</td>
+                  <td role="cell" data-label="Procedimento" className="p-3">
                     {c.procedimento}
                     <span className="block font-label-sm text-label-sm text-text-muted">{c.especialidade}</span>
                   </td>
-                  <td className="p-3">{c.unidade}</td>
-                  <td className="p-3 text-right font-bold text-brand-purple-deep">{c.vagas}</td>
+                  <td role="cell" data-label="Unidade" className="p-3">{c.unidade}</td>
+                  <td role="cell" data-label="Vagas" className="p-3 text-right font-bold text-brand-purple-deep">{c.vagas}</td>
                 </tr>
               ))}
             </tbody>
@@ -218,7 +219,7 @@ export function CronogramaCirurgias() {
         </div>
       )}
       <Pager page={current} totalPages={totalPages} onChange={setPage} label="Paginação do cronograma de cirurgias" />
-      <p className="font-label-sm text-label-sm text-text-muted">A convocação do paciente é feita pela Central de Regulação a partir da fila. Acompanhe pela consulta acima.</p>
+      <p className="font-label-sm text-label-sm text-text-muted">A Central de Regulação chama o paciente pela ordem da fila. Acompanhe em “Ver minhas consultas e exames”.</p>
     </ServiceCard>
   );
 }
@@ -231,9 +232,9 @@ export function CentrosCaps() {
   const filtered = CAPS_UNIDADES.filter((c) => (!tipo || c.tipo === tipo) && (!query || normalize(`${c.nome} ${c.bairro} ${c.publico}`).includes(normalize(query))));
 
   return (
-    <ServiceCard id="centros-caps" icon="psychology" title="Centros de Atenção Psicossocial (CAPS)" description="Atendimento de portas abertas: não é necessário encaminhamento para o acolhimento.">
+    <ServiceCard id="centros-caps" icon="psychology" title="CAPS: atendimento em saúde mental" description="Pode ir direto. Não precisa de encaminhamento para o primeiro atendimento.">
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
-        <SearchInput value={query} onChange={setQuery} placeholder="Buscar por nome, bairro ou público..." label="Buscar CAPS" />
+        <SearchInput value={query} onChange={setQuery} placeholder="Nome, bairro ou público..." label="Buscar CAPS" />
         <select aria-label="Tipo de CAPS" className={SELECT} value={tipo} onChange={(e) => setTipo(e.target.value)}>
           <option value="">Todos os tipos</option>
           {tipos.map((t) => <option key={t}>{t}</option>)}
@@ -248,14 +249,17 @@ export function CentrosCaps() {
               <span className="self-start px-2 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-deep font-label-sm text-label-sm font-bold">{c.tipo}</span>
               <p className="font-label-lg text-label-lg">{c.nome}</p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">{c.publico}</p>
-              <p className="font-label-sm text-label-sm text-text-muted">{c.endereco} — {c.bairro} · {c.horario}</p>
+              <p className="font-label-sm text-label-sm text-text-muted"><PendingValue value={c.endereco} label="Endereço" /> — {c.bairro} · {c.horario}</p>
               <div className="flex flex-wrap gap-3 mt-1">
-                <a href={`tel:${onlyDigits(c.telefone)}`} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
-                </a>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.endereco}, ${c.bairro}, Camaçari BA`)}`} target="_blank" rel="noopener noreferrer" className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px]">map</span>Ver no mapa
-                </a>
+                {c.telefone ? (
+                  <a href={`tel:${onlyDigits(c.telefone)}`} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
+                    <span aria-hidden="true" className="material-symbols-outlined text-[16px]">call</span>{c.telefone}
+                  </a>
+                ) : (
+                  <span className="font-label-sm text-label-sm">
+                    <PendingValue value={null} label="Telefone" />
+                  </span>
+                )}
               </div>
             </li>
           ))}
@@ -268,16 +272,16 @@ export function CentrosCaps() {
 /* 4.2 — Redes de apoio */
 export function RedesApoio() {
   return (
-    <ServiceCard id="redes-de-apoio" icon="diversity_3" title="Redes de Apoio Emocional" description="Canais gratuitos de escuta, acolhimento e urgência.">
+    <ServiceCard id="redes-de-apoio" icon="diversity_3" title="Apoio emocional" description="Contatos gratuitos para conversar, pedir ajuda ou buscar socorro.">
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
         {REDES_APOIO.map((r) => (
           <li key={r.nome} className="rounded-xl border border-border-subtle bg-surface-canvas p-3 flex gap-3">
-            <span className="material-symbols-outlined text-brand-purple-vivid text-[26px]">{r.icon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[26px]">{r.icon}</span>
             <div>
               <p className="font-label-lg text-label-lg">{r.nome}</p>
               <p className="font-label-sm text-label-sm text-on-surface-variant">{r.descricao}</p>
               {r.href ? (
-                <a href={r.href} className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark">{r.contato}</a>
+                <a href={r.href} className="inline-flex items-center max-lg:min-h-11 font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark">{r.contato}</a>
               ) : (
                 <span className="font-label-sm text-label-sm font-bold text-brand-purple-deep">{r.contato}</span>
               )}
@@ -298,7 +302,7 @@ export function AgendaOdontomovel() {
   const filtered = ODONTOMOVEL.filter((p) => (!distrito || p.distrito === distrito) && (periodo === "todas" || p.fim >= hoje));
 
   return (
-    <ServiceCard id="agenda-do-odontomovel" icon="dentistry" title="Agenda do Odontomóvel" description="Atendimento odontológico itinerante gratuito. Distribuição de senhas a partir das 7h no local.">
+    <ServiceCard id="agenda-do-odontomovel" icon="dentistry" title="Agenda do Odontomóvel" description="Dentista gratuito que vai até os bairros. As senhas são entregues a partir das 7h, no local.">
       <div className="flex flex-col sm:flex-row gap-2">
         <select aria-label="Distrito" className={`${SELECT} flex-1`} value={distrito} onChange={(e) => setDistrito(e.target.value)}>
           <option value="">Todos os distritos</option>
@@ -319,7 +323,7 @@ export function AgendaOdontomovel() {
         </div>
       </div>
       {filtered.length === 0 ? (
-        <EmptyResult message="Nenhuma parada programada para este filtro." onReset={() => { setDistrito(""); setPeriodo("todas"); }} />
+        <EmptyResult message="Nenhum atendimento marcado para esta busca." onReset={() => { setDistrito(""); setPeriodo("todas"); }} />
       ) : (
         <ul className="flex flex-col gap-2">
           {filtered.map((p) => (

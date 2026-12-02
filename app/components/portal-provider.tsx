@@ -1,12 +1,15 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { applyPrefs, getPrefs, getServerPrefs, MAX_FONT_SCALE, MIN_FONT_SCALE, setPrefs, subscribePrefs } from "../lib/a11y-prefs";
 
 type Notice = { id: number; message: string };
 
 type PortalContextValue = {
   fontScale: number;
   contrast: boolean;
+  canIncrease: boolean;
+  canDecrease: boolean;
   increaseFont: () => void;
   decreaseFont: () => void;
   toggleContrast: () => void;
@@ -16,49 +19,24 @@ type PortalContextValue = {
 
 const PortalContext = createContext<PortalContextValue | null>(null);
 
-const STORAGE_KEY = "sesau-a11y";
-const MIN_SCALE = 0.9;
-const MAX_SCALE = 1.3;
-
-function readPrefs(): { fontScale: number; contrast: boolean } {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { fontScale: 1, contrast: false };
-    const parsed = JSON.parse(raw) as { fontScale?: number; contrast?: boolean };
-    const scale = typeof parsed.fontScale === "number" ? Math.min(MAX_SCALE, Math.max(MIN_SCALE, parsed.fontScale)) : 1;
-    return { fontScale: scale, contrast: Boolean(parsed.contrast) };
-  } catch {
-    return { fontScale: 1, contrast: false };
-  }
-}
-
 export function PortalProvider({ children }: { children: ReactNode }) {
-  const [fontScale, setFontScale] = useState(1);
-  const [contrast, setContrast] = useState(false);
+  // Preferências salvas no navegador (o servidor sempre usa o padrão)
+  const prefs = useSyncExternalStore(subscribePrefs, getPrefs, getServerPrefs);
+  const { fontScale, contrast } = prefs;
   const [notice, setNotice] = useState<Notice | null>(null);
-  const loaded = useRef(false);
+  const [announcement, setAnnouncement] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    const prefs = readPrefs();
-    // Preferências salvas no navegador são aplicadas após a hidratação
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFontScale(prefs.fontScale);
-    setContrast(prefs.contrast);
-    loaded.current = true;
+  // O script do <head> já aplicou as preferências; em desenvolvimento o React
+  // pode limpar o <html> ao remontar, então elas são reaplicadas antes da pintura.
+  useLayoutEffect(() => {
+    applyPrefs(getPrefs());
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.style.setProperty("--content-zoom", String(fontScale));
-    root.classList.toggle("a11y-contrast", contrast);
-    if (!loaded.current) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ fontScale, contrast }));
-    } catch {
-      /* armazenamento indisponível: preferências valem só nesta visita */
-    }
-  }, [fontScale, contrast]);
+  const changeFont = useCallback((step: number) => {
+    setPrefs((current) => ({ ...current, fontScale: Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, current.fontScale + step)) }));
+    setAnnouncement(`Tamanho do texto: ${Math.round(getPrefs().fontScale * 100)}%`);
+  }, []);
 
   const notify = useCallback((message: string) => {
     if (timer.current) clearTimeout(timer.current);
@@ -70,24 +48,32 @@ export function PortalProvider({ children }: { children: ReactNode }) {
     () => ({
       fontScale,
       contrast,
-      increaseFont: () => setFontScale((v) => Math.min(MAX_SCALE, Math.round((v + 0.1) * 10) / 10)),
-      decreaseFont: () => setFontScale((v) => Math.max(MIN_SCALE, Math.round((v - 0.1) * 10) / 10)),
-      toggleContrast: () => setContrast((v) => !v),
+      canIncrease: fontScale < MAX_FONT_SCALE,
+      canDecrease: fontScale > MIN_FONT_SCALE,
+      increaseFont: () => changeFont(0.1),
+      decreaseFont: () => changeFont(-0.1),
+      toggleContrast: () => {
+        setPrefs((current) => ({ ...current, contrast: !current.contrast }));
+        setAnnouncement(getPrefs().contrast ? "Alto contraste ativado" : "Alto contraste desativado");
+      },
       notify,
     }),
-    [fontScale, contrast, notify],
+    [fontScale, contrast, notify, changeFont],
   );
 
   return (
     <PortalContext.Provider value={value}>
       {children}
-      <div aria-live="polite" role="status" className="fixed bottom-4 right-4 left-4 sm:left-auto z-[200] flex justify-end pointer-events-none">
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
+      <div data-hc="layer" aria-live="polite" role="status" className="fixed bottom-4 right-4 left-4 sm:left-auto z-[200] flex justify-end pointer-events-none">
         {notice && (
           <div
             key={notice.id}
             className="toast-enter pointer-events-auto max-w-md bg-brand-purple-deep text-text-on-purple p-space-md rounded-xl shadow-[0_12px_24px_rgba(74,21,77,0.25)] flex items-start gap-3"
           >
-            <span className="material-symbols-outlined text-primary-fixed-dim text-[22px]">info</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary-fixed-dim text-[22px]">info</span>
             <p className="font-label-md text-label-md font-medium flex-1">{notice.message}</p>
             <button
               type="button"
@@ -95,7 +81,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
               className="text-primary-fixed hover:text-white transition-colors"
               aria-label="Fechar aviso"
             >
-              <span className="material-symbols-outlined text-[20px]">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
         )}

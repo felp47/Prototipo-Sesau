@@ -5,7 +5,8 @@ import type { Documento } from "../../lib/mock-data";
 import { normalize } from "../../lib/site-map";
 import { formatDate } from "../../lib/validators";
 import { usePortal } from "../portal-provider";
-import { Button, Modal } from "../ui/modal";
+import { Button } from "../ui/button";
+import { Modal } from "../ui/modal";
 import { Pager } from "../ui/pager";
 
 /** Gera e baixa o documento (versão de demonstração em HTML, sem servidor) */
@@ -48,7 +49,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
                 notify(`Download iniciado: ${doc.titulo} (${doc.tamanho}).`);
               }}
             >
-              Baixar documento
+              Baixar
             </Button>
           </>
         )
@@ -57,7 +58,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
       {doc && (
         <div className="flex flex-col gap-space-md">
           <dl className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-x-4 gap-y-2">
-            <dt className="font-label-sm text-label-sm text-text-muted">Tema</dt>
+            <dt className="font-label-sm text-label-sm text-text-muted">Assunto</dt>
             <dd className="font-body-md text-body-md">{doc.tema}</dd>
             <dt className="font-label-sm text-label-sm text-text-muted">Referência</dt>
             <dd className="font-body-md text-body-md">{doc.periodo}</dd>
@@ -66,7 +67,7 @@ export function DocumentViewer({ doc, onClose }: { doc: Documento | null; onClos
           </dl>
           <p className="font-body-md text-body-md text-on-surface-variant">{doc.resumo}</p>
           <p className="font-label-sm text-label-sm text-status-warning bg-status-warning-bg rounded-lg p-3">
-            Versão de demonstração: o arquivo baixado é gerado no navegador com dados fictícios.
+            Versão de teste: o arquivo é criado no seu navegador, com dados de exemplo.
           </p>
         </div>
       )}
@@ -82,7 +83,7 @@ type DocumentListProps = {
   pageSize?: number;
 };
 
-export function DocumentList({ documents, initialYear = "", searchPlaceholder = "Buscar por título, tema ou resumo...", pageSize = 8 }: DocumentListProps) {
+export function DocumentList({ documents, initialYear = "", searchPlaceholder = "Buscar por título ou assunto", pageSize = 8 }: DocumentListProps) {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState(initialYear);
   const [tema, setTema] = useState("");
@@ -111,14 +112,14 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
     setSort("recentes");
     setPage(1);
   };
-  const select = "h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
+  const select = "max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base";
 
   return (
     <div className="flex flex-col gap-space-md">
-      <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2">
-        <label className="relative sm:col-span-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto] gap-2">
+        <label className="relative sm:col-span-2 xl:col-span-4">
           <span className="sr-only">Buscar documentos</span>
-          <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+          <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
           <input
             type="search"
             value={query}
@@ -138,8 +139,8 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
             </option>
           ))}
         </select>
-        <select aria-label="Filtrar por tema" className={select} value={tema} onChange={(event) => { setTema(event.target.value); setPage(1); }}>
-          <option value="">Todos os temas</option>
+        <select aria-label="Filtrar por assunto" className={select} value={tema} onChange={(event) => { setTema(event.target.value); setPage(1); }}>
+          <option value="">Todos os assuntos</option>
           {temas.map((t) => (
             <option key={t} value={t}>
               {t}
@@ -162,8 +163,8 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center text-center gap-2 py-8 rounded-xl border border-dashed border-border-strong">
-          <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
-          <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum documento encontrado para os filtros selecionados.</p>
+          <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+          <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum documento encontrado.</p>
           <Button variant="ghost" icon="filter_alt_off" onClick={reset}>
             Limpar filtros
           </Button>
@@ -172,7 +173,7 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
         <ul className="flex flex-col gap-2">
           {items.map((doc) => (
             <li key={doc.id} className="rounded-xl border border-border-subtle bg-surface-canvas p-3 flex flex-col sm:flex-row sm:items-center gap-3">
-              <span className="material-symbols-outlined text-brand-purple-vivid text-[26px]">description</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid text-[26px]">description</span>
               <div className="flex-1 min-w-0">
                 <p className="font-label-lg text-label-lg text-on-surface">{doc.titulo}</p>
                 <p className="font-label-sm text-label-sm text-text-muted">
@@ -180,10 +181,11 @@ export function DocumentList({ documents, initialYear = "", searchPlaceholder = 
                 </p>
               </div>
               <div className="flex gap-1.5 shrink-0">
-                <Button variant="secondary" className="h-9" icon="visibility" onClick={() => setViewing(doc)}>
-                  Ver
+                <Button variant="secondary" icon="visibility" onClick={() => setViewing(doc)}>
+                  Ver<span className="sr-only"> {doc.titulo}</span>
                 </Button>
-                <Button variant="secondary" className="h-9" icon="download" onClick={() => downloadDocument(doc)} aria-label={`Baixar ${doc.titulo}`}>
+                <Button variant="secondary" icon="download" onClick={() => downloadDocument(doc)}>
+                  <span className="sr-only">Baixar {doc.titulo}, </span>
                   {doc.tamanho}
                 </Button>
               </div>

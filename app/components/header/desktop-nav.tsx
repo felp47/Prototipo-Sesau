@@ -9,7 +9,7 @@ import { categories, isActivePath, pathOf, slugify, type NavCategory } from "../
 const TRIGGER_BASE =
   "py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-brand-purple-soft hover:text-brand-purple-deep transition-all flex items-center gap-1 whitespace-nowrap";
 const TRIGGER_ACTIVE =
-  "py-2 transition-all flex items-center gap-1 whitespace-nowrap bg-brand-purple-soft text-brand-purple-deep font-label-md rounded-lg";
+  "py-2 transition-all flex items-center gap-1 whitespace-nowrap bg-brand-purple-soft text-brand-purple-deep font-label-md text-body-md rounded-lg";
 /* Stitch usa px-space-md; entre 1024px e 1279px o espaçamento é reduzido para caber na linha */
 const TRIGGER_PADDING = "px-2 xl:px-space-md";
 const DROPDOWN_PANEL =

@@ -1,11 +1,15 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { BOLETINS, DOCUMENTOS_AVULSOS, UNIDADES, type Documento, type Unidade } from "../../lib/mock-data";
+import { BOLETINS, DOCUMENTOS_AVULSOS, type Documento } from "../../lib/mock-data";
 import { normalize } from "../../lib/site-map";
+import { enderecoCompleto, origemResumida, TIPO_LABEL, unidadePorNome, type Unidade } from "../../lib/unidades";
 import { onlyDigits } from "../../lib/validators";
 import { DocumentList, DocumentViewer } from "../documents/document-list";
-import { Button, Modal } from "../ui/modal";
+import { MapSearchLink } from "../map-search-link";
+import { Button, ButtonLink, buttonClass } from "../ui/button";
+import { Modal } from "../ui/modal";
+import { PendingValue } from "../ui/pending-value";
 
 type DialogsContextValue = {
   openDocument: (idOrTitle: string) => void;
@@ -15,18 +19,9 @@ type DialogsContextValue = {
 
 const DialogsContext = createContext<DialogsContextValue | null>(null);
 
-export function mapsUrl(query: string) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${query}, Camaçari BA`)}`;
-}
-
 function findDocument(idOrTitle: string): Documento | undefined {
   const key = normalize(idOrTitle);
   return DOCUMENTOS_AVULSOS[idOrTitle] ?? [...BOLETINS, ...Object.values(DOCUMENTOS_AVULSOS)].find((doc) => doc.id === idOrTitle || normalize(doc.titulo) === key);
-}
-
-export function findUnit(name: string): Unidade | undefined {
-  const key = normalize(name);
-  return UNIDADES.find((u) => normalize(u.nome) === key) ?? UNIDADES.find((u) => key.includes(normalize(u.nome)) || normalize(u.nome).includes(key));
 }
 
 export function DialogsProvider({ children }: { children: ReactNode }) {
@@ -36,7 +31,7 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
 
   const openDocument = useCallback((idOrTitle: string) => setDoc(findDocument(idOrTitle) ?? null), []);
   const openRepository = useCallback((year = "") => setRepository({ year }), []);
-  const openUnit = useCallback((name: string) => setUnit({ name, data: findUnit(name) }), []);
+  const openUnit = useCallback((name: string) => setUnit({ name, data: unidadePorNome(name) }), []);
   const value = useMemo(() => ({ openDocument, openRepository, openUnit }), [openDocument, openRepository, openUnit]);
 
   return (
@@ -46,40 +41,32 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
       <Modal
         open={repository !== null}
         onClose={() => setRepository(null)}
-        title="Repositório de Boletins Epidemiológicos"
+        title="Todos os boletins de saúde"
         description={`${BOLETINS.length} boletins publicados de 2020 a 2025`}
         icon="folder_open"
         size="lg"
       >
-        {repository && <DocumentList documents={BOLETINS} initialYear={repository.year} pageSize={6} searchPlaceholder="Buscar boletim, tema ou período..." />}
+        {repository && <DocumentList documents={BOLETINS} initialYear={repository.year} pageSize={6} searchPlaceholder="Buscar boletim, assunto ou período" />}
       </Modal>
       <Modal
         open={unit !== null}
         onClose={() => setUnit(null)}
         title={unit?.data?.nome ?? unit?.name ?? ""}
-        description={unit?.data?.tipo}
+        description={unit?.data && `${TIPO_LABEL[unit.data.tipo]} · CNES ${unit.data.cnes}`}
         icon="local_hospital"
         footer={
           unit && (
             <>
-              {unit.data && (
-                <a
-                  href={`tel:${onlyDigits(unit.data.telefone)}`}
-                  className="h-11 px-space-md rounded-lg bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft font-label-md text-label-md inline-flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[18px]">call</span>
+              {unit.data?.telefone && (
+                <ButtonLink href={`tel:${onlyDigits(unit.data.telefone)}`} variant="secondary" icon="call">
                   Ligar
-                </a>
+                </ButtonLink>
               )}
-              <a
-                href={mapsUrl(unit.data ? `${unit.data.endereco}, ${unit.data.bairro}` : unit.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 px-space-md rounded-lg bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark font-label-md text-label-md inline-flex items-center gap-2"
-              >
-                <span className="material-symbols-outlined text-[18px]">directions</span>
-                Traçar rota
-              </a>
+              <MapSearchLink
+                place={unit.data?.nome ?? unit.name}
+                className={buttonClass()}
+                iconClassName="text-[18px]"
+              />
               <Button variant="secondary" onClick={() => setUnit(null)}>
                 Fechar
               </Button>
@@ -89,14 +76,24 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
       >
         {unit?.data ? (
           <dl className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-x-4 gap-y-2">
+            {unit.data.outroNome && (
+              <>
+                <dt className="font-label-sm text-label-sm text-text-muted">Também cadastrada como</dt>
+                <dd className="font-body-md text-body-md">{unit.data.outroNome}</dd>
+              </>
+            )}
             <dt className="font-label-sm text-label-sm text-text-muted">Endereço</dt>
             <dd className="font-body-md text-body-md">
-              {unit.data.endereco} — {unit.data.bairro} ({unit.data.regiao})
+              {enderecoCompleto(unit.data)} ({unit.data.regiao})
             </dd>
             <dt className="font-label-sm text-label-sm text-text-muted">Telefone</dt>
-            <dd className="font-body-md text-body-md">{unit.data.telefone}</dd>
-            <dt className="font-label-sm text-label-sm text-text-muted">Funcionamento</dt>
-            <dd className="font-body-md text-body-md">{unit.data.horario}</dd>
+            <dd className="font-body-md text-body-md">
+              <PendingValue value={unit.data.telefone} label="Telefone" />
+            </dd>
+            <dt className="font-label-sm text-label-sm text-text-muted">Horário</dt>
+            <dd className="font-body-md text-body-md">
+              <PendingValue value={unit.data.horario} label="Horário" />
+            </dd>
             <dt className="font-label-sm text-label-sm text-text-muted">Serviços</dt>
             <dd className="flex flex-wrap gap-1.5">
               {unit.data.servicos.map((s) => (
@@ -105,9 +102,11 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
                 </span>
               ))}
             </dd>
+            <dt className="font-label-sm text-label-sm text-text-muted">Fonte dos dados</dt>
+            <dd className="font-label-sm text-label-sm text-text-muted">{origemResumida(unit.data)}</dd>
           </dl>
         ) : (
-          <p className="font-body-md text-body-md text-on-surface-variant">Dados detalhados desta unidade não estão disponíveis. Use “Traçar rota” para localizá-la no mapa.</p>
+          <p className="font-body-md text-body-md text-on-surface-variant">Não temos mais dados desta unidade. Use “Pesquisar no Google Maps” para encontrá-la pelo nome.</p>
         )}
       </Modal>
     </DialogsContext.Provider>

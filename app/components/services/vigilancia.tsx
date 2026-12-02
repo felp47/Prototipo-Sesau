@@ -14,18 +14,18 @@ const VISA = {
   alvara: {
     tipo: TIPO_ALVARA,
     id: "renovacao-de-alvara",
-    title: "Renovação de Alvará Sanitário",
-    description: "Protocole a renovação do alvará sanitário do seu estabelecimento.",
+    title: "Renovar alvará sanitário",
+    description: "Peça a renovação do alvará sanitário do seu estabelecimento.",
     icon: "autorenew",
     action: { label: "Renovar alvará", icon: "autorenew" },
   },
   rt: {
     tipo: TIPO_RT,
     id: "termo-de-resp-tecnica",
-    title: "Termo de Responsabilidade Técnica",
-    description: "Protocole o termo de responsabilidade técnica do seu estabelecimento.",
+    title: "Termo de responsabilidade técnica",
+    description: "Informe quem é o profissional responsável técnico pelo seu estabelecimento.",
     icon: "assignment_ind",
-    action: { label: "Enviar termo de RT", icon: "assignment_ind" },
+    action: { label: "Enviar termo", icon: "assignment_ind" },
   },
 } as const;
 
@@ -45,12 +45,12 @@ export function VisaManager({ tipo }: { tipo: keyof typeof VISA }) {
       collection={collection}
       createActions={[{ ...config.action, preset: { tipo: config.tipo } }]}
       fields={[
-        { name: "tipo", label: "Tipo de solicitação", kind: "select", required: true, full: true, options: [{ value: config.tipo, label: config.tipo }] },
-        { name: "razaoSocial", label: "Razão social", kind: "text", required: true },
+        { name: "tipo", label: "Tipo de pedido", kind: "select", required: true, full: true, options: [{ value: config.tipo, label: config.tipo }] },
+        { name: "razaoSocial", label: "Razão social (nome da empresa)", kind: "text", required: true },
         { name: "cnpj", label: "CNPJ", kind: "cnpj", required: true },
         { name: "atividade", label: "Atividade", kind: "select", required: true, options: ATIVIDADES.map((a) => ({ value: a, label: a })) },
         { name: "endereco", label: "Endereço do estabelecimento", kind: "text", required: true },
-        { name: "responsavelTecnico", label: "Responsável técnico", kind: "text", required: (v) => v.tipo === TIPO_RT, help: "Obrigatório para o termo de RT." },
+        { name: "responsavelTecnico", label: "Responsável técnico", kind: "text", required: (v) => v.tipo === TIPO_RT, help: "Obrigatório no termo de responsabilidade técnica." },
         { name: "registroConselho", label: "Registro no conselho (CRF, CRM...)", kind: "text", required: (v) => v.tipo === TIPO_RT, placeholder: "Ex.: CRF-BA 12345" },
         { name: "observacoes", label: "Observações", kind: "textarea", maxLength: 500 },
       ]}
@@ -64,7 +64,7 @@ export function VisaManager({ tipo }: { tipo: keyof typeof VISA }) {
         ["Responsável técnico", r.responsavelTecnico],
         ["Registro no conselho", r.registroConselho],
         ["Observações", r.observacoes],
-        ["Próximo passo", "A vistoria sanitária será agendada pela equipe da VISA em até 15 dias úteis (Portaria SESAU nº 063/2025)."],
+        ["Próximo passo", "A Vigilância Sanitária vai marcar a visita ao local em até 15 dias úteis (Portaria SESAU nº 063/2025)."],
       ]}
       statusOptions={["Protocolado", "Em vistoria", "Deferido", "Indeferido"]}
       editableStatuses={STATUS_EDITAVEIS.visa}
@@ -83,8 +83,8 @@ export function CastramovelManager() {
   return (
     <RecordManager<AgendamentoCastracao>
       id="castramovel"
-      title="Castramóvel — Agendamento de castração"
-      description="Castração gratuita de cães e gatos. Escolha um mutirão com vagas disponíveis."
+      title="Agendar castração"
+      description="Castração gratuita de cães e gatos. Escolha uma data com vagas."
       icon="pets"
       singular="Agendamento"
       collection={collection}
@@ -92,7 +92,7 @@ export function CastramovelManager() {
       fields={[
         {
           name: "mutiraoId",
-          label: "Mutirão (data e local)",
+          label: "Data e local",
           kind: "select",
           required: true,
           full: true,
@@ -120,14 +120,14 @@ export function CastramovelManager() {
           ["Tutor", r.tutor],
           ["Telefone", r.telefone],
           ["Mutirão", m ? `${formatDate(m.data)} · ${m.local} (${m.bairro})` : "—"],
-          ["Orientações", "Jejum de 8 horas de comida e 4 horas de água. Cães com guia e focinheira; gatos em caixa de transporte."],
+          ["Orientações", "O animal deve ficar 8 horas sem comer e 4 horas sem beber água. Leve cães com guia e focinheira e gatos em caixa de transporte."],
         ];
       }}
       statusOptions={["Confirmado", "Realizado", "Cancelado"]}
       editableStatuses={STATUS_EDITAVEIS.castracoes}
       deleteLabel="Cancelar"
       successMessage={(r) => `Castração agendada para ${r.nomeAnimal}. Protocolo ${r.protocolo}.`}
-      emptyMessage="Nenhum agendamento do Castramóvel."
+      emptyMessage="Você ainda não agendou nenhuma castração."
     />
   );
 }
@@ -137,19 +137,19 @@ export function ZoonosesManager() {
   return (
     <RecordManager<DenunciaZoonose>
       id="controle-de-zoonoses"
-      title="Controle de Zoonoses — Visita e denúncia de focos"
-      description="Solicite a visita de agentes de endemias ou denuncie focos do mosquito Aedes aegypti e outros riscos."
+      title="Pedir visita ou denunciar foco"
+      description="Peça a visita de um agente ou denuncie focos do mosquito da dengue e outros riscos."
       icon="pest_control"
       singular="Solicitação"
       collection={collection}
-      createActions={[{ label: "Solicitar visita / denunciar foco", icon: "report" }]}
+      createActions={[{ label: "Fazer pedido", icon: "report" }]}
       fields={[
         { name: "tipo", label: "Tipo", kind: "select", required: true, full: true, options: ["Foco do mosquito (água parada)", "Terreno baldio com lixo", "Escorpiões / animais peçonhentos", "Morcegos ou ratos", "Animal com suspeita de raiva"].map((t) => ({ value: t, label: t })) },
-        { name: "endereco", label: "Endereço da ocorrência", kind: "text", required: true, prefill: (p) => p.endereco },
+        { name: "endereco", label: "Endereço do problema", kind: "text", required: true, prefill: (p) => p.endereco },
         { name: "bairro", label: "Bairro", kind: "select", required: true, options: BAIRROS.map((b) => ({ value: b, label: b })), prefill: (p) => p.bairro },
         { name: "referencia", label: "Ponto de referência", kind: "text" },
         { name: "telefone", label: "Telefone para contato", kind: "tel", prefill: (p) => p.telefone },
-        { name: "descricao", label: "Descrição", kind: "textarea", required: true, maxLength: 600, validate: (v) => (v.length < 15 ? "Descreva com ao menos 15 caracteres." : undefined) },
+        { name: "descricao", label: "Descrição", kind: "textarea", required: true, maxLength: 600, validate: (v) => (v.length < 15 ? "Escreva pelo menos 15 letras." : undefined) },
       ]}
       summary={(r) => ({ title: r.tipo, subtitle: `${r.endereco} — ${r.bairro}` })}
       details={(r) => [
@@ -158,13 +158,13 @@ export function ZoonosesManager() {
         ["Referência", r.referencia],
         ["Telefone", r.telefone],
         ["Descrição", r.descricao],
-        ["Prazo", "A equipe de endemias realiza a visita em até 5 dias úteis."],
+        ["Prazo", "Um agente visita o local em até 5 dias úteis."],
       ]}
       statusOptions={["Recebida", "Visita agendada", "Concluída"]}
       editableStatuses={STATUS_EDITAVEIS.zoonoses}
       deleteLabel="Cancelar"
       successMessage={(r) => `Solicitação registrada. Protocolo ${r.protocolo}.`}
-      emptyMessage="Nenhuma solicitação de visita registrada."
+      emptyMessage="Você ainda não fez nenhum pedido."
     />
   );
 }

@@ -1,0 +1,106 @@
+import { OUVIDORIA_HREF } from "../../lib/site-map";
+import { BlockLink } from "../block-link";
+import { Icon } from "../ui/material-icon";
+import { BoletinsSection } from "./boletins-section";
+import { InfectologiaSection } from "./infectologia-section";
+import { VacinacaoSection } from "./vacinacao-section";
+import { ButtonLink } from "../ui/button";
+
+/** Blocos da área de Prevenção; cada página escolhe quais exibir */
+export type PrevencaoBlock = "boletins" | "noticias" | "requisitos" | "infectologia";
+
+const ALL_BLOCKS: PrevencaoBlock[] = ["boletins", "noticias", "requisitos", "infectologia"];
+
+const TABS = [
+  { id: "bloco-1-1", icon: "query_stats", label: "Boletins de saúde" },
+  { id: "bloco-1-2", icon: "vaccines", label: "Notícias e vacinas" },
+  { id: "bloco-1-3", icon: "biotech", label: "Centro de Infectologia" },
+  { id: "requisitos-vacina", icon: "assignment_turned_in", label: "O que levar" },
+];
+
+export function PrevencaoView({ blocks = ALL_BLOCKS }: { blocks?: PrevencaoBlock[] }) {
+  const show = (block: PrevencaoBlock) => blocks.includes(block);
+  const vacinacao = show("noticias") || show("requisitos");
+  const visible = [
+    ...(show("boletins") ? ["bloco-1-1"] : []),
+    ...(vacinacao ? ["bloco-1-2"] : []),
+    ...(show("requisitos") ? ["requisitos-vacina"] : []),
+    ...(show("infectologia") ? ["bloco-1-3"] : []),
+  ];
+
+  return (
+    <div className="flex flex-col w-full">
+      <div className="w-full bg-surface-container-low py-space-sm">
+        <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between">
+          <div className="hidden md:flex items-center gap-2 bg-surface-card px-3 py-1 rounded-full shadow-xs text-label-sm font-label-sm text-secondary">
+            <span className="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse" />
+            <span>Boletim da semana 16 de 2025</span>
+          </div>
+        </div>
+      </div>
+      <section className="w-full bg-linear-to-b/srgb from-surface-container-low via-surface-card to-surface-canvas pt-space-lg pb-space-2xl">
+        <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+            <div className="lg:col-span-8 flex flex-col gap-space-sm">
+              <div className="flex items-center gap-space-xs">
+                <span className="bg-primary text-text-on-purple font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider font-bold">Prevenção</span>
+              </div>
+              <h1 className="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-brand-purple-deep leading-tight md:leading-[44px]">Prevenção e vacinas</h1>
+              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                Campanhas de vacinação, boletins sobre doenças em Camaçari e o Centro de Infectologia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="w-full bg-surface-card shadow-xs">
+        <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xs flex max-lg:flex-wrap items-center gap-space-sm overflow-x-auto scrollbar-none">
+          {TABS.map((tab, index) => (
+            <BlockLink
+              key={tab.id}
+              id={tab.id}
+              visible={visible}
+              className={`px-space-md py-2 max-lg:min-h-11 rounded-full font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                index === 0
+                  ? "bg-brand-purple-soft text-brand-purple-deep font-semibold hover:bg-brand-purple-base hover:text-text-on-purple"
+                  : "bg-surface-canvas text-on-surface-variant font-medium hover:bg-brand-purple-soft hover:text-brand-purple-deep"
+              }`}
+            >
+              <Icon name={tab.icon} className="text-[18px]" /> {tab.label}
+            </BlockLink>
+          ))}
+        </div>
+      </div>
+      <div className="w-full max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-2xl flex flex-col gap-space-2xl">
+        {show("boletins") && <BoletinsSection />}
+        {vacinacao && <VacinacaoSection news={show("noticias")} requirements={show("requisitos")} />}
+        {show("infectologia") && <InfectologiaSection />}
+        <ContactBanner />
+      </div>
+    </div>
+  );
+}
+
+function ContactBanner() {
+  return (
+    <div className="w-full bg-linear-to-r/srgb from-brand-purple-deep to-primary text-text-on-purple rounded-2xl p-space-lg md:p-space-xl shadow-md flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+      <div className="flex items-center gap-space-md">
+        <div className="w-14 h-14 rounded-full bg-surface-card/10 flex items-center justify-center shrink-0">
+          <Icon name="support_agent" className="text-primary-fixed text-[32px]" />
+        </div>
+        <div>
+          <h3 className="font-headline-sm text-headline-sm font-bold">Dúvidas sobre vacinas?</h3>
+          <p className="font-body-md text-body-md text-primary-fixed-dim mt-0.5">Ligue para a SESAU ou fale com a Ouvidoria.</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-space-sm lg:shrink-0">
+        <ButtonLink href="tel:7136216824" variant="secondary" size="lg" icon="phone">
+          Ligar para (71) 3621-6824
+        </ButtonLink>
+        <ButtonLink href={OUVIDORIA_HREF} variant="onDark" size="lg" icon="chat">
+          Fale com a Ouvidoria
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}

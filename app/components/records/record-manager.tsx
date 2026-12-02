@@ -22,7 +22,8 @@ import {
 } from "../../lib/validators";
 import { usePortal } from "../portal-provider";
 import { FormAlert, SelectField, TextAreaField, TextField } from "../ui/form-fields";
-import { Button, ConfirmDialog, Modal } from "../ui/modal";
+import { Button } from "../ui/button";
+import { ConfirmDialog, Modal } from "../ui/modal";
 import { Pager } from "../ui/pager";
 import { StatusBadge } from "./status-badge";
 
@@ -93,7 +94,7 @@ function validateField(field: FieldConfig, values: Values): string | undefined {
       if (!isValidCns(value)) return "O Cartão SUS deve ter 15 dígitos.";
       break;
     case "email":
-      if (!isValidEmail(value)) return "Informe um e-mail válido (ex.: nome@email.com).";
+      if (!isValidEmail(value)) return "Digite um e-mail válido (ex.: nome@email.com).";
       break;
     case "tel":
       if (!isValidPhone(value)) return "Informe um telefone com DDD.";
@@ -103,7 +104,7 @@ function validateField(field: FieldConfig, values: Values): string | undefined {
       break;
   }
   if (field.kind === "text" || field.kind === "textarea") {
-    if (value.length < 3) return "Informe ao menos 3 caracteres.";
+    if (value.length < 3) return "Escreva pelo menos 3 letras.";
   }
   return field.validate?.(value, values);
 }
@@ -229,7 +230,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="flex items-start gap-3">
           <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-purple-soft text-brand-purple-base flex items-center justify-center">
-            <span className="material-symbols-outlined text-[24px]">{props.icon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[24px]">{props.icon}</span>
           </div>
           <div>
             <h3 className="font-headline-md text-headline-md text-brand-purple-deep">{props.title}</h3>
@@ -250,21 +251,21 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
       <div className="bg-surface-card rounded-2xl shadow-sm p-space-md flex flex-col gap-space-md">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="font-label-md text-label-md text-brand-purple-deep">
-            {cpf ? `Meus registros (${visible.length})` : `Registros feitos neste navegador (${visible.length})`}
+            {cpf ? `Meus pedidos (${visible.length})` : `Pedidos feitos neste navegador (${visible.length})`}
           </span>
           {!cpf && (
             <Link href="/minha-conta" className="font-label-sm text-label-sm font-bold text-brand-purple-base hover:text-brand-purple-dark flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px]">login</span>
-              Entrar para vincular à sua conta
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">login</span>
+              Entrar para salvar na sua conta
             </Link>
           )}
         </div>
 
         {visible.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-2 items-end">
-            <label className="relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto] gap-2 items-end">
+            <label className="relative sm:col-span-2 xl:col-span-1">
               <span className="sr-only">Buscar em {props.title}</span>
-              <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
+              <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px]">search</span>
               <input
                 type="search"
                 value={query}
@@ -272,12 +273,12 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                   setQuery(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Buscar por protocolo ou texto..."
+                placeholder="Buscar por protocolo ou palavra"
                 className="w-full h-11 pl-10 pr-3 rounded-lg bg-surface-canvas border border-border-strong font-body-md text-label-md placeholder:text-text-muted focus:outline-none focus:border-brand-purple-base focus:bg-surface-card"
               />
             </label>
             <label className="sr-only" htmlFor={`${props.id}-status`}>
-              Filtrar por situação
+              Situação
             </label>
             <select
               id={`${props.id}-status`}
@@ -286,7 +287,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                 setStatusFilter(event.target.value);
                 setPage(1);
               }}
-              className="h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
+              className="max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
             >
               <option value="">Todas as situações</option>
               {props.statusOptions.map((status) => (
@@ -302,7 +303,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
               id={`${props.id}-ordem`}
               value={sort}
               onChange={(event) => setSort(event.target.value as typeof sort)}
-              className="h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
+              className="max-xl:min-w-0 h-11 px-3 rounded-lg bg-surface-canvas border border-border-strong font-label-md text-label-md text-on-surface focus:outline-none focus:border-brand-purple-base"
             >
               <option value="recentes">Mais recentes</option>
               <option value="antigos">Mais antigos</option>
@@ -326,7 +327,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
 
         {visible.length === 0 ? (
           <div className="flex flex-col items-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed border-border-strong">
-            <span className="material-symbols-outlined text-brand-purple-base text-[36px]">inbox</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">inbox</span>
             <p className="font-label-md text-label-md text-brand-purple-deep">{props.emptyMessage}</p>
             <Button variant="secondary" icon={props.createActions[0].icon} onClick={() => openCreate(props.createActions[0].preset)}>
               {props.createActions[0].label}
@@ -334,8 +335,8 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           </div>
         ) : filtered.length === 0 ? (
           <div role="status" className="flex flex-col items-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed border-border-strong">
-            <span className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
-            <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum registro corresponde aos filtros.</p>
+            <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-base text-[36px]">search_off</span>
+            <p className="font-label-md text-label-md text-brand-purple-deep">Nenhum pedido encontrado.</p>
             <Button
               variant="ghost"
               icon="filter_alt_off"
@@ -368,16 +369,17 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-1.5 shrink-0">
-                      <Button variant="secondary" icon="visibility" className="h-9" onClick={() => setViewing(record)}>
-                        Detalhes
+                      <Button variant="secondary" icon="visibility" onClick={() => setViewing(record)}>
+                        Ver detalhes<span className="sr-only">: {title}</span>
                       </Button>
                       {canEdit(record) && (
-                        <Button variant="secondary" icon="edit" className="h-9" onClick={() => openEdit(record)}>
-                          Editar
+                        <Button variant="secondary" icon="edit" onClick={() => openEdit(record)}>
+                          Editar<span className="sr-only">: {title}</span>
                         </Button>
                       )}
-                      <Button variant="ghost" icon="delete" className="h-9 text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(record)}>
+                      <Button variant="dangerGhost" icon="delete" onClick={() => setDeleting(record)}>
                         {props.deleteLabel ?? "Excluir"}
+                        <span className="sr-only">: {title}</span>
                       </Button>
                     </div>
                   </li>
@@ -453,7 +455,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         footer={
           viewing && (
             <>
-              <Button variant="ghost" icon="delete" className="text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(viewing)}>
+              <Button variant="dangerGhost" icon="delete" onClick={() => setDeleting(viewing)}>
                 {props.deleteLabel ?? "Excluir"}
               </Button>
               {canEdit(viewing) && (
@@ -489,7 +491,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
           </dl>
         )}
         {viewing && !canEdit(viewing) && (
-          <p className="mt-space-md font-label-sm text-label-sm text-text-muted">Este registro já está em andamento e não pode mais ser editado.</p>
+          <p className="mt-space-md font-label-sm text-label-sm text-text-muted">Este pedido já está em andamento e não pode mais ser alterado.</p>
         )}
       </Modal>
 
@@ -498,7 +500,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         title={props.deleteLabel === "Cancelar" ? `Cancelar ${singular.toLowerCase()}?` : `Excluir ${singular.toLowerCase()}?`}
         message={
           <>
-            O registro <strong>{deleting?.protocolo}</strong> será removido deste navegador. Esta ação não pode ser desfeita.
+            O pedido <strong>{deleting?.protocolo}</strong> será apagado deste navegador. Não dá para desfazer.
           </>
         }
         confirmLabel={props.deleteLabel === "Cancelar" ? "Sim, cancelar" : "Sim, excluir"}

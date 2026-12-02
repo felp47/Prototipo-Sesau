@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { StitchFrame } from "../components/stitch-frame";
+import { PrevencaoView } from "../components/prevencao/prevencao-view";
 
-export const metadata: Metadata = { title: "Prevenção e Imunização" };
+export const metadata: Metadata = { title: "Prevenção e vacinas" };
 
 export default function PrevencaoPage() {
-  return <StitchFrame src="/telas/1.0_preven_o_e_imuniza_o_sesau_cama_ari/code.html" title="Prevenção e Imunização" />;
+  return <PrevencaoView />;
 }

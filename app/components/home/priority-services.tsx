@@ -1,0 +1,107 @@
+import { ESTOQUE_HREF, POSTOS_HREF, highlightPostos, highlightRegulacao, highlightUpa, highlightZoonoses } from "../../lib/site-map";
+import { Icon } from "../ui/material-icon";
+import { HomeSectionHeading } from "./section-heading";
+import { ButtonLink, type ButtonVariant } from "../ui/button";
+
+const TAG = {
+  success: "bg-status-success-bg text-secondary font-semibold",
+  purple: "bg-brand-purple-soft text-brand-purple-deep font-semibold",
+  warning: "bg-status-warning-bg text-status-warning font-semibold",
+  emergency: "bg-status-emergency-bg text-status-emergency font-bold",
+};
+
+const CTA = { default: "tonal", secondary: "accent", emergency: "danger" } as const satisfies Record<string, ButtonVariant>;
+
+type Service = {
+  icon: string;
+  tag: string;
+  title: string;
+  text: string;
+  tagStyle: keyof typeof TAG;
+  cta: { label: string; icon: string; href: string; style?: keyof typeof CTA };
+  emergency?: boolean;
+};
+
+const SERVICES: Service[] = [
+  {
+    icon: "pill",
+    tag: "Farmácia",
+    title: "Remédios nos postos",
+    text: "Veja quais remédios o SUS oferece e onde retirar.",
+    tagStyle: "success",
+    cta: { label: "Buscar remédio", icon: "search", href: ESTOQUE_HREF },
+  },
+  { ...highlightPostos, tagStyle: "purple", cta: { label: "Ver postos de saúde", icon: "map", href: POSTOS_HREF } },
+  {
+    ...highlightUpa,
+    tagStyle: "emergency",
+    cta: { label: "Ver UPAs", icon: "navigation", href: "/upa-24h", style: "emergency" },
+    emergency: true,
+  },
+  {
+    ...highlightRegulacao,
+    tagStyle: "success",
+    cta: { label: "Ver consultas e exames", icon: "fact_check", href: "/servicos-clinicos/regulacao-agendamentos", style: "secondary" },
+  },
+  {
+    icon: "vaccines",
+    tag: "Todas as idades",
+    title: "Vacinação",
+    text: "Vacinas para crianças, gestantes e idosos, e campanhas contra gripe e Covid-19.",
+    tagStyle: "purple",
+    cta: { label: "Ver campanhas de vacinação", icon: "event_note", href: "/prevencao/noticias-imunizacao" },
+  },
+  {
+    ...highlightZoonoses,
+    tagStyle: "warning",
+    cta: { label: "Castramóvel e focos do mosquito", icon: "pets", href: "/vigilancia-sanitaria/servicos-veterinarios" },
+  },
+];
+
+export function PriorityServices() {
+  return (
+    <section id="servicos-prioritarios" className="bg-surface-card py-12 lg:py-16 shadow-inner">
+      <div className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop">
+        <HomeSectionHeading
+          eyebrow="Serviços para você"
+          eyebrowClassName="text-status-success"
+          title="Serviços mais procurados"
+          text="Acesse rápido o que a população mais usa."
+          link={{ label: "Ver postos de saúde", href: POSTOS_HREF }}
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          {SERVICES.map((service) => (
+            <ServiceCard key={service.title} {...service} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServiceCard({ icon, tag, tagStyle, title, text, cta, emergency }: Service) {
+  return (
+    <div className="bg-surface-canvas rounded-2xl p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between relative overflow-hidden">
+      {emergency && <div className="w-full h-1.5 bg-status-emergency absolute top-0 left-0" />}
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div
+            className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+              emergency ? "bg-status-emergency-bg text-status-emergency" : "bg-brand-purple-soft text-brand-purple-base"
+            }`}
+          >
+            <Icon name={icon} className="text-[26px]" />
+          </div>
+          <span className={`px-3 py-1 rounded-full font-label-sm text-label-sm ${TAG[tagStyle]}`}>{tag}</span>
+        </div>
+        <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep">{title}</h3>
+        <p className="font-body-md text-body-md text-on-surface-variant mt-2">{text}</p>
+      </div>
+      <div className="mt-6">
+        <ButtonLink href={cta.href} variant={CTA[cta.style ?? "default"]} block icon={cta.icon}>
+          {cta.label}
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}

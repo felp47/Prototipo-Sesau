@@ -1,5 +1,5 @@
-import { StitchFrame } from "./components/stitch-frame";
+import { HomeView } from "./components/home/home-view";
 
 export default function HomePage() {
-  return <StitchFrame src="/telas/portal_da_sa_de_sesau_cama_ari_home/code.html" title="Portal da Saúde — SESAU Camaçari" />;
+  return <HomeView />;
 }

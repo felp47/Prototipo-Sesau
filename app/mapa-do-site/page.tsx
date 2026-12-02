@@ -10,15 +10,15 @@ export default function MapaDoSitePage() {
     <>
       <PageHero
         icon="account_tree"
-        badge="Arquitetura da Informação SESAU"
+        badge="Todas as páginas"
         title="Mapa do Site"
-        description="Navegação temática estruturada para acesso rápido aos programas preventivos, rotinas clínicas, suporte farmacêutico e vigilância."
+        description="Lista de todas as páginas do portal, organizadas por área."
       />
       <section className="max-w-7xl mx-auto px-margin md:px-margin-tablet lg:px-margin-desktop py-space-xl w-full">
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
           <li className="bg-surface-card rounded-2xl p-6 shadow-sm">
             <Link href="/" className="flex items-center gap-2 font-headline-sm text-headline-sm text-brand-purple-deep hover:text-brand-purple-base">
-              <span className="material-symbols-outlined text-brand-purple-vivid">home</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid">home</span>
               Início
             </Link>
             <ul className="mt-3 space-y-2 font-label-md text-label-md">
@@ -52,7 +52,7 @@ export default function MapaDoSitePage() {
           {categories.map((category) => (
             <li key={category.href} className="bg-surface-card rounded-2xl p-6 shadow-sm">
               <Link href={category.href} className="flex items-center gap-2 font-headline-sm text-headline-sm text-brand-purple-deep hover:text-brand-purple-base">
-                <span className="material-symbols-outlined text-brand-purple-vivid">{category.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-brand-purple-vivid">{category.icon}</span>
                 {category.title}
               </Link>
               <ul className="mt-3 space-y-3">

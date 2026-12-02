@@ -3,7 +3,7 @@
 
 /*
  * Tokens do design system exportado pelo Google Stitch
- * (mesmo tailwind.config usado nas telas em /telas/*). Os nomes são idênticos
+ * (mesma paleta das telas originais, em /telas). Os nomes são idênticos
  * aos do Stitch para que o JSX use exatamente as mesmas classes do HTML original.
  */
 @theme {
@@ -23,6 +23,11 @@
   --color-on-background: #241727;
   --color-text-muted: #68586e;
   --color-text-on-purple: #ffffff;
+  /* Texto secundário sobre o fundo escuro do rodapé (#230b26): contraste 6,5:1 */
+  --color-text-muted-on-dark: #a893ad;
+  /* Indicador de foco: roxo sobre fundos claros, rosa-claro sobre fundos escuros */
+  --color-focus: #7b357d;
+  --color-focus-on-dark: #ffd6f9;
   --color-border-subtle: #e5d9e8;
   --color-border-strong: #bfa5c4;
   --color-outline: #81737e;
@@ -33,6 +38,12 @@
   --color-primary-fixed: #ffd6f9;
   --color-primary-fixed-dim: #feaafb;
   --color-secondary: #006d3d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #91f4b3;
+  --color-on-secondary-container: #007240;
+  --color-secondary-fixed: #93f7b6;
+  --color-secondary-fixed-dim: #78da9b;
+  --color-on-secondary-fixed: #00210f;
   --color-brand-purple-deep: #4a154d;
   --color-brand-purple-dark: #5a1e5c;
   --color-brand-purple-base: #7b357d;
@@ -70,37 +81,51 @@
   --font-headline-lg: "Public Sans", Arial, Helvetica, sans-serif;
   --font-display-lg: "Public Sans", Arial, Helvetica, sans-serif;
 
-  --text-label-sm: 13px;
-  --text-label-sm--line-height: 18px;
+  --text-label-sm: calc(13px * var(--font-scale, 1));
+  --text-label-sm--line-height: calc(18px * var(--font-scale, 1));
   --text-label-sm--letter-spacing: 0.02em;
   --text-label-sm--font-weight: 500;
-  --text-label-md: 15px;
-  --text-label-md--line-height: 20px;
+  --text-label-md: calc(15px * var(--font-scale, 1));
+  --text-label-md--line-height: calc(20px * var(--font-scale, 1));
   --text-label-md--letter-spacing: 0.01em;
   --text-label-md--font-weight: 600;
-  --text-label-lg: 17px;
-  --text-label-lg--line-height: 24px;
+  --text-label-lg: calc(17px * var(--font-scale, 1));
+  --text-label-lg--line-height: calc(24px * var(--font-scale, 1));
   --text-label-lg--letter-spacing: 0.01em;
   --text-label-lg--font-weight: 600;
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
+  --text-body-md: calc(16px * var(--font-scale, 1));
+  --text-body-md--line-height: calc(24px * var(--font-scale, 1));
   --text-body-md--font-weight: 400;
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
+  --text-body-lg: calc(18px * var(--font-scale, 1));
+  --text-body-lg--line-height: calc(28px * var(--font-scale, 1));
   --text-body-lg--font-weight: 400;
-  --text-headline-sm: 19px;
-  --text-headline-sm--line-height: 26px;
+  --text-headline-sm: calc(19px * var(--font-scale, 1));
+  --text-headline-sm--line-height: calc(26px * var(--font-scale, 1));
   --text-headline-sm--font-weight: 600;
-  --text-headline-md: 22px;
-  --text-headline-md--line-height: 30px;
+  --text-headline-md: calc(22px * var(--font-scale, 1));
+  --text-headline-md--line-height: calc(30px * var(--font-scale, 1));
   --text-headline-md--letter-spacing: -0.005em;
   --text-headline-md--font-weight: 600;
-  --text-headline-lg: 28px;
-  --text-headline-lg--line-height: 36px;
+  --text-headline-lg: calc(28px * var(--font-scale, 1));
+  --text-headline-lg--line-height: calc(36px * var(--font-scale, 1));
   --text-headline-lg--letter-spacing: -0.01em;
   --text-headline-lg--font-weight: 700;
-  --text-display-lg: 36px;
-  --text-display-lg--line-height: 44px;
+  --text-display-lg: calc(36px * var(--font-scale, 1));
+  --text-display-lg--line-height: calc(44px * var(--font-scale, 1));
+
+  /* Tamanhos pequenos usados em legendas (antes text-[11px]/text-[12px]) */
+  --text-caption-xs: calc(11px * var(--font-scale, 1));
+  --text-caption: calc(12px * var(--font-scale, 1));
+
+  /* Escala padrão do Tailwind, também ligada ao A+/A- */
+  --text-xs: calc(0.75rem * var(--font-scale, 1));
+  --text-sm: calc(0.875rem * var(--font-scale, 1));
+  --text-base: calc(1rem * var(--font-scale, 1));
+  --text-lg: calc(1.125rem * var(--font-scale, 1));
+  --text-xl: calc(1.25rem * var(--font-scale, 1));
+  --text-2xl: calc(1.5rem * var(--font-scale, 1));
+  --text-3xl: calc(1.875rem * var(--font-scale, 1));
+  --text-4xl: calc(2.25rem * var(--font-scale, 1));
   --text-display-lg--letter-spacing: -0.02em;
   --text-display-lg--font-weight: 700;
 }
@@ -125,8 +150,15 @@
     cursor: default;
   }
 
+  /* Abaixo de 1024px só a barra de navegação (48px) fica fixa; acima, o cabeçalho inteiro */
   [id] {
-    scroll-margin-top: 196px;
+    scroll-margin-top: 72px;
+  }
+
+  @media (width >= 64rem) {
+    [id] {
+      scroll-margin-top: 196px;
+    }
   }
 }
 
@@ -146,6 +178,30 @@
   user-select: none;
 }
 
+/*
+ * Ícone (componente Icon). Fica na camada components para que as classes de
+ * tamanho (text-[18px] etc.) prevaleçam; a regra .material-symbols-outlined do
+ * Google Fonts não usa camadas e fixa todos os ícones em 24px.
+ */
+@layer components {
+  .icon {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga";
+    user-select: none;
+  }
+}
+
 .scrollbar-none {
   scrollbar-width: none;
 }
@@ -154,27 +210,275 @@
   display: none;
 }
 
-/* Telas do Stitch incorporadas (altura ajustada pelo bridge.js) */
-.stitch-frame {
-  display: block;
-  width: 100%;
-  border: 0;
-  background: var(--color-surface-canvas);
-  transition: opacity 0.2s ease;
+/*
+ * Tabelas em telas pequenas: cada linha vira um bloco e cada célula mostra o nome
+ * da coluna (data-label). Nenhuma informação é removida.
+ * .table-stack-md: abaixo de 768px · .table-stack-lg: abaixo de 1024px
+ */
+@media (width < 48rem) {
+  .table-stack-md,
+  .table-stack-md :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-stack-md thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table-stack-md tr {
+    padding: 0.75rem 1rem;
+  }
+
+  .table-stack-md td {
+    padding: 0.25rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table-stack-md td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: calc(13px * var(--font-scale, 1));
+    line-height: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
 }
 
-.stitch-frame[data-ready="false"] {
-  opacity: 0;
+@media (width < 64rem) {
+  .table-stack-lg,
+  .table-stack-lg :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table-stack-lg thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table-stack-lg tr {
+    padding: 0.75rem 0;
+  }
+
+  .table-stack-lg td {
+    padding: 0.25rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table-stack-lg td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: calc(13px * var(--font-scale, 1));
+    line-height: calc(18px * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  /* Campos com 16px evitam que o celular amplie a página ao tocar neles */
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: calc(16px * max(1, var(--font-scale, 1)));
+  }
 }
 
-/* Acessibilidade: aumento de fonte e alto contraste controlados pelo header */
-.site-content {
-  zoom: var(--content-zoom, 1);
+/*
+ * ---------- Acessibilidade ----------
+ * A+/A- muda --font-scale no <html> (todos os tamanhos de texto acima usam essa variável).
+ * Alto contraste: classe .a11y-contrast no <html>. As duas são aplicadas antes da
+ * primeira pintura pelo script em app/layout.tsx e mantidas pelo PortalProvider.
+ */
+
+
+/*
+ * Cabeçalho: o texto também cresce com A+, mas até 110% (limite medido para caber
+ * em 320 px sem rolagem lateral). As variáveis são recalculadas aqui com esse limite.
+ */
+.site-header {
+  --header-font-scale: min(var(--font-scale, 1), 1.1);
+  --text-label-sm: calc(13px * var(--header-font-scale));
+  --text-label-sm--line-height: calc(18px * var(--header-font-scale));
+  --text-label-md: calc(15px * var(--header-font-scale));
+  --text-label-md--line-height: calc(20px * var(--header-font-scale));
+  --text-label-lg: calc(17px * var(--header-font-scale));
+  --text-label-lg--line-height: calc(24px * var(--header-font-scale));
+  --text-body-md: calc(16px * var(--header-font-scale));
+  --text-body-md--line-height: calc(24px * var(--header-font-scale));
+  --text-body-lg: calc(18px * var(--header-font-scale));
+  --text-body-lg--line-height: calc(28px * var(--header-font-scale));
+  --text-headline-sm: calc(19px * var(--header-font-scale));
+  --text-headline-sm--line-height: calc(26px * var(--header-font-scale));
+  --text-headline-md: calc(22px * var(--header-font-scale));
+  --text-headline-md--line-height: calc(30px * var(--header-font-scale));
+  --text-headline-lg: calc(28px * var(--header-font-scale));
+  --text-headline-lg--line-height: calc(36px * var(--header-font-scale));
+  --text-display-lg: calc(36px * var(--header-font-scale));
+  --text-display-lg--line-height: calc(44px * var(--header-font-scale));
+  --text-caption-xs: calc(11px * var(--header-font-scale));
+  --text-caption: calc(12px * var(--header-font-scale));
+  --text-xs: calc(0.75rem * var(--header-font-scale));
+  --text-sm: calc(0.875rem * var(--header-font-scale));
+  --text-base: calc(1rem * var(--header-font-scale));
+  --text-lg: calc(1.125rem * var(--header-font-scale));
+  --text-xl: calc(1.25rem * var(--header-font-scale));
+  --text-2xl: calc(1.5rem * var(--header-font-scale));
+  --text-3xl: calc(1.875rem * var(--header-font-scale));
+  --text-4xl: calc(2.25rem * var(--header-font-scale));
 }
 
-.a11y-contrast .site-content,
-.a11y-contrast .site-header {
-  filter: contrast(1.35);
+/* Texto ampliado: em telas estreitas e em 1024-1279 px o botão da UPA mostra só "UPA 24h" */
+@media (max-width: 39.99rem), (min-width: 64rem) and (max-width: 79.99rem) {
+  [data-font-large] .upa-prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Foco visível. Fora de camadas para prevalecer sobre "outline-none" das utilidades. */
+:is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Áreas de fundo escuro (barra de acessibilidade, rodapé) */
+.focus-on-dark :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+/* Alto contraste: fundo preto, texto branco, links e botões em amarelo */
+.a11y-contrast {
+  --hc-bg: #000000;
+  --hc-text: #ffffff;
+  --hc-action: #ffff00;
+  --hc-border: #ffffff;
+  --hc-placeholder: #cccccc;
+  --hc-track: #6b6b6b;
+  color-scheme: dark;
+}
+
+.a11y-contrast body,
+.a11y-contrast body *:not(svg *, img, picture, video, iframe) {
+  background-color: var(--hc-bg) !important;
+  background-image: none !important;
+  color: var(--hc-text) !important;
+  border-color: var(--hc-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.a11y-contrast body *::before,
+.a11y-contrast body *::after {
+  color: var(--hc-text) !important;
+  border-color: var(--hc-border) !important;
+}
+
+/* Camadas decorativas vazias (sombreados sobre fotos, divisórias) ficam transparentes */
+.a11y-contrast body *:empty:not(input, textarea, select, button, [data-hc]) {
+  background-color: transparent !important;
+}
+
+/* Cartões e painéis ganham contorno (no tema padrão são delimitados só pela cor de fundo) */
+.a11y-contrast :is([class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]):not(:empty, a, button, input, select, textarea, [role="dialog"], [data-hc]) {
+  outline: 1px solid var(--hc-border);
+  outline-offset: -1px;
+}
+
+/* Logotipo e imagens com transparência continuam visíveis */
+.a11y-contrast img {
+  background-color: #ffffff;
+}
+
+.a11y-contrast ::placeholder {
+  color: var(--hc-placeholder) !important;
+  opacity: 1;
+}
+
+.a11y-contrast :is(input, select, textarea) {
+  border: 1px solid var(--hc-border) !important;
+  accent-color: var(--hc-action);
+}
+
+/* Links: amarelos e sublinhados */
+.a11y-contrast a,
+.a11y-contrast a *:not(svg *, img) {
+  color: var(--hc-action) !important;
+}
+
+.a11y-contrast a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Botões: texto amarelo com contorno */
+.a11y-contrast :is(button, [role="button"], input[type="submit"], input[type="button"]),
+.a11y-contrast :is(button, [role="button"]) *:not(svg *, img) {
+  color: var(--hc-action) !important;
+}
+
+.a11y-contrast :is(button, [role="button"], input[type="submit"], input[type="button"]) {
+  box-shadow: inset 0 0 0 1px var(--hc-action) !important;
+}
+
+/* Gráficos: barras, anéis e trilhas */
+.a11y-contrast [data-hc="fill"] {
+  background-color: var(--hc-text) !important;
+}
+
+.a11y-contrast [data-hc="track"] {
+  background-color: var(--hc-track) !important;
+}
+
+.a11y-contrast svg [class*="text-"] {
+  color: var(--hc-text) !important;
+}
+
+.a11y-contrast svg .text-border-subtle {
+  color: var(--hc-track) !important;
+}
+
+/* Diálogo: a camada externa fica transparente e o fundo escurece a página */
+.a11y-contrast [data-hc="layer"] {
+  background-color: transparent !important;
+}
+
+.a11y-contrast [data-hc="backdrop"] {
+  background-color: rgb(0 0 0 / 0.85) !important;
+}
+
+/* Painéis suspensos (menu do celular): sem sombra, ganham borda */
+.a11y-contrast [data-hc="panel"] {
+  border-bottom: 3px solid var(--hc-border) !important;
+}
+
+.a11y-contrast [role="dialog"] {
+  box-shadow: 0 0 0 2px var(--hc-border) !important;
+}
+
+/* Passar o mouse e itens selecionados: fundo amarelo, texto preto */
+.a11y-contrast :is(a, button, [role="button"]):not(:disabled, [aria-disabled="true"]):hover,
+.a11y-contrast :is(a, button, [role="button"]):not(:disabled, [aria-disabled="true"]):hover *:not(svg *, img),
+.a11y-contrast :is([aria-pressed="true"], [aria-current="page"], [aria-current="true"], [aria-selected="true"]):not(html, body),
+.a11y-contrast :is([aria-pressed="true"], [aria-current="page"], [aria-current="true"], [aria-selected="true"]) *:not(svg *, img) {
+  background-color: var(--hc-action) !important;
+  color: #000000 !important;
+}
+
+.a11y-contrast :is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible {
+  outline-color: var(--hc-action) !important;
 }
 
 @keyframes dropdown-in {

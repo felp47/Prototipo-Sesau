@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ItemRoute } from "../../../components/category-page";
 import { ZoonosesManager } from "../../../components/services/vigilancia";
 
-export const metadata: Metadata = { title: "Controle de Zoonoses" };
+export const metadata: Metadata = { title: "Controle de zoonoses" };
 
 export default function ControleDeZoonosesPage() {
   return (

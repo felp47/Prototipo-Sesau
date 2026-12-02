@@ -1,0 +1,295 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { normalize } from "../../lib/site-map";
+import { enderecoCompleto, TIPO_LABEL, unidadePorCnes, type Unidade } from "../../lib/unidades";
+import { DocumentButton, UnitButton } from "../dialogs/dialog-triggers";
+import { Icon } from "../ui/material-icon";
+import { PendingValue } from "../ui/pending-value";
+import { Button, buttonClass } from "../ui/button";
+
+type Orientation = {
+  unit: Unidade;
+  medicine: string;
+  medicineNote: string;
+  guidance: string;
+};
+
+/** Exemplos: a relação entre medicamento e unidade não foi confirmada pela SESAU */
+const ORIENTATIONS: Orientation[] = [
+  {
+    unit: unidadePorCnes("6636446"),
+    medicine: "Losartana Potássica 50mg (Comprimido Revestido)",
+    medicineNote: "Está na lista de remédios do SUS em Camaçari (REMUME)",
+    guidance: "Leve a receita do SUS dentro da validade, um documento com foto e o Cartão SUS de Camaçari.",
+  },
+  {
+    unit: unidadePorCnes("2387824"),
+    medicine: "Losartana Potássica 50mg / Dipirona 500mg",
+    medicineNote: "Entregues nos postos de saúde",
+    guidance: "Remédio controlado: a farmácia fica com a 1ª via da receita. Uso contínuo: a receita é carimbada.",
+  },
+];
+
+const REGIONS = [
+  { value: "", label: "Todas as regiões" },
+  { value: "sede", label: "Sede (Centro, Gravatá, Ponto Certo, Gleba A, B, C, E)" },
+  { value: "distrito", label: "Distrito Integrado (Vila de Abrantes, Jauá, Catu de Abrantes)" },
+  { value: "orla-norte", label: "Costa de Camaçari — Orla (Arembepe, Barra do Jacuípe, Guarajuba)" },
+  { value: "monte-gordo", label: "Monte Gordo e Itacimirim" },
+  { value: "zona-rural", label: "Zona rural" },
+];
+
+const FIELD =
+  "w-full h-[52px] pl-11 rounded-lg border bg-white text-slate-900 focus:outline-hidden focus:border-brand-purple-base focus:ring-2 focus:ring-brand-purple-base/20 transition-all font-body-md text-body-md";
+const HINT = "text-xs text-text-muted flex items-center gap-1 pt-0.5";
+
+/** A busca considera a unidade, o medicamento e a orientação */
+function searchText(item: Orientation) {
+  return normalize([item.unit.nome, enderecoCompleto(item.unit), item.medicine, item.medicineNote, item.guidance].join(" "));
+}
+
+type Search = { query: string; results: Orientation[] };
+
+/** "Remédios nos Postos": formulário de consulta e resultados */
+export function MedicineFinder() {
+  const [medicine, setMedicine] = useState("");
+  const [region, setRegion] = useState("");
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState<Search | null>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // Leva a pessoa até os resultados assim que eles aparecem
+  useEffect(() => {
+    if (search) resultsRef.current?.scrollIntoView();
+  }, [search]);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = medicine.trim();
+    if (query.length < 3) {
+      setError(true);
+      fieldRef.current?.focus();
+      return;
+    }
+    setError(false);
+    setLoading(true);
+    timer.current = window.setTimeout(() => {
+      const term = normalize(query);
+      setSearch({ query, results: ORIENTATIONS.filter((item) => searchText(item).includes(term)) });
+      setLoading(false);
+    }, 350);
+  }
+
+  function clear() {
+    window.clearTimeout(timer.current);
+    setMedicine("");
+    setRegion("");
+    setError(false);
+    setLoading(false);
+    setSearch(null);
+  }
+
+  return (
+    <>
+      <section aria-labelledby="form-busca-titulo" className="bg-surface-card rounded-xl p-6 sm:p-8 shadow-xs border border-border-subtle">
+        <div className="flex items-center justify-between border-b border-border-subtle pb-4 mb-6">
+          <div className="flex items-center gap-2.5">
+            <span className="w-3 h-3 shrink-0 rounded-full bg-brand-purple-base inline-block" />
+            <h2 className="font-headline-sm text-headline-sm text-brand-purple-deep" id="form-busca-titulo">
+              Onde retirar o remédio
+            </h2>
+          </div>
+          <span className="text-xs text-text-muted hidden sm:inline-block font-mono bg-surface-canvas px-2.5 py-1 rounded-sm border border-border-subtle">Farmácia do SUS</span>
+        </div>
+        <form className="space-y-6" id="medicamento-search-form" noValidate onSubmit={submit}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-1.5">
+              <label className="block font-label-md text-label-md text-brand-purple-deep" htmlFor="campo-remedio">
+                Nome do remédio
+              </label>
+              <div className="relative">
+                <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" />
+                <input
+                  ref={fieldRef}
+                  className={`${FIELD} pr-4 placeholder:text-slate-400 ${error ? "border-error ring-error" : "border-border-strong"}`}
+                  id="campo-remedio"
+                  placeholder="Ex.: Losartana, Dipirona, Amoxicilina..."
+                  type="text"
+                  value={medicine}
+                  aria-invalid={error || undefined}
+                  aria-describedby={error ? "campo-remedio-erro" : undefined}
+                  onChange={(event) => {
+                    setMedicine(event.target.value);
+                    if (event.target.value.trim().length >= 3) setError(false);
+                  }}
+                />
+              </div>
+              <p className={HINT}>
+                <Icon name="info" className="text-[15px] text-brand-purple-base" />
+                <span>Pode buscar também pelo nome da substância, se souber.</span>
+              </p>
+              {error && (
+                <p id="campo-remedio-erro" role="alert" className="mt-2 flex items-center gap-1 text-sm font-semibold text-error">
+                  <Icon name="error" className="text-[18px]" /> Digite pelo menos 3 letras do nome do remédio.
+                </p>
+              )}
+            </div>
+            <div className="space-y-1.5">
+              <label className="block font-label-md text-label-md text-brand-purple-deep" htmlFor="campo-regiao">
+                Região
+              </label>
+              <div className="relative">
+                <Icon name="location_on" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]" />
+                <select className={`${FIELD} pr-10 border-border-strong appearance-none cursor-pointer`} id="campo-regiao" value={region} onChange={(event) => setRegion(event.target.value)}>
+                  {REGIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="expand_more" className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none text-[20px]" />
+              </div>
+              <p className={HINT}>
+                <Icon name="pin_drop" className="text-[15px] text-brand-purple-base" />
+                <span>O resultado mostra onde pedir o remédio.</span>
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-border-subtle">
+            <div className="flex max-[359px]:flex-col items-center gap-3 w-full sm:w-auto">
+              <Button type="submit" size="lg" icon="search" loading={loading} className="w-full sm:w-auto px-8">
+                {loading ? "Buscando..." : "Buscar remédio"}
+              </Button>
+              <Button variant="secondary" size="lg" icon="close" onClick={clear} className="w-full sm:w-auto">
+                Limpar busca
+              </Button>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-text-muted">
+              <Icon name="check_circle" className="text-[16px] text-status-success" />
+              <span>Com base na REMUME, a lista de remédios do SUS em Camaçari</span>
+            </div>
+          </div>
+        </form>
+      </section>
+      <div ref={resultsRef} className="space-y-4 scroll-mt-16 lg:scroll-mt-[185px]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-headline-sm text-headline-sm text-brand-purple-deep flex items-center gap-2">
+            <span>Resultados da busca</span>
+            <span role="status">
+              {search && (
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-brand-purple-soft text-brand-purple-dark font-bold">
+                  {search.results.length === 1 ? "1 unidade" : `${search.results.length} unidades`}
+                </span>
+              )}
+            </span>
+          </h3>
+          <span className="text-xs text-text-muted bg-surface-card px-3 py-1 rounded-full border border-border-subtle">Só com receita do SUS</span>
+        </div>
+        {!search && <InitialState />}
+        {search && search.results.length > 0 && (
+          <div className="space-y-4">
+            <p className="text-xs text-text-muted">Exemplo: a SESAU ainda não confirmou quais remédios cada posto tem.</p>
+            {search.results.map((item) => (
+              <OrientationCard key={item.unit.cnes} item={item} />
+            ))}
+          </div>
+        )}
+        {search && search.results.length === 0 && (
+          <div role="status" className="flex flex-col items-center text-center gap-2 py-10 px-6 rounded-xl border border-dashed border-purple-200 bg-white">
+            <Icon name="search_off" className="text-[32px] text-brand-purple-base" />
+            <p className="font-bold text-brand-purple-deep">Nenhuma orientação encontrada para “{search.query}”.</p>
+            <p className="text-sm text-text-muted">Confira se o nome está certo, busque pela substância ou procure a Farmácia Central.</p>
+          </div>
+        )}
+        <div className="p-3 bg-surface-canvas rounded-lg border border-border-subtle text-xs text-text-muted flex items-center justify-between flex-wrap gap-2">
+          <div className="flex items-center gap-2">
+            <Icon name="shield" className="text-[16px] text-brand-purple-base" />
+            <span>
+              * O portal mostra onde pedir o remédio e as regras de retirada. Ele não informa se o remédio está em estoque agora.
+            </span>
+          </div>
+          <DocumentButton document="regulamento-farmaceutico" className="max-lg:min-h-11 text-brand-purple-base hover:underline font-semibold">
+            Ver o Regulamento Farmacêutico
+          </DocumentButton>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function InitialState() {
+  return (
+    <div className="bg-surface-card rounded-xl p-10 sm:p-14 text-center border-2 border-dashed border-border-strong flex flex-col items-center justify-center space-y-3">
+      <div className="w-16 h-16 rounded-full bg-brand-purple-soft flex items-center justify-center text-brand-purple-base shadow-inner">
+        <Icon name="manage_search" className="text-[32px]" />
+      </div>
+      <div className="max-w-md space-y-1">
+        <h4 className="font-label-lg text-label-lg text-slate-800">Digite o nome do remédio e escolha a região</h4>
+        <p className="font-body-md text-body-md text-text-muted">Você verá onde retirar.</p>
+      </div>
+      <p className="text-xs text-text-muted italic">(Os resultados aparecem depois da busca)</p>
+    </div>
+  );
+}
+
+function OrientationCard({ item }: { item: Orientation }) {
+  return (
+    <article className="bg-surface-card rounded-xl p-6 sm:p-7 shadow-xs border border-border-subtle hover:border-brand-purple-base/50 transition-all space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-subtle pb-4">
+        <div>
+          <span className="text-(length:--text-caption-xs) font-bold tracking-wider uppercase text-brand-purple-base bg-brand-purple-soft px-2.5 py-1 rounded-sm">{TIPO_LABEL[item.unit.tipo]}</span>
+          <h4 className="font-headline-sm text-headline-sm text-slate-900 mt-2">{item.unit.nome}</h4>
+          <p className="text-xs text-text-muted flex items-center gap-1.5 mt-0.5">
+            <Icon name="location_on" className="text-[15px] text-brand-purple-base" />
+            <span>{enderecoCompleto(item.unit)}</span>
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="p-3.5 bg-surface-canvas rounded-lg border border-border-subtle">
+          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Remédio:</span>
+          <p className="font-label-md text-label-md text-slate-800">{item.medicine}</p>
+          <span className="text-xs text-text-muted">{item.medicineNote}</span>
+        </div>
+        <div className="p-3.5 bg-surface-canvas rounded-lg border border-border-subtle">
+          <span className="text-xs font-semibold text-brand-purple-deep uppercase tracking-wider block mb-1">Como retirar:</span>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed sm:leading-5">{item.guidance}</p>
+        </div>
+      </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 text-xs text-text-muted">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="flex items-center gap-1">
+            <Icon name="call" className="text-[16px] text-slate-400" />
+            <span>
+              Telefone da unidade: <strong>
+                <PendingValue value={item.unit.telefone} label="Telefone" />
+              </strong>
+            </span>
+          </span>
+          <span>•</span>
+          <span className="flex items-center gap-1">
+            <Icon name="schedule" className="text-[16px] text-slate-400" />
+            <span>
+              Horário Farmácia: <strong>
+                <PendingValue value={item.unit.horario} label="Horário" />
+              </strong>
+            </span>
+          </span>
+        </div>
+        <UnitButton
+          unit={item.unit.nome}
+          className={buttonClass({ variant: "soft", size: "sm" })}
+        >
+          <span>Ver detalhes do posto</span>
+          <Icon name="chevron_right" className="text-[16px]" />
+        </UnitButton>
+      </div>
+    </article>
+  );
+}

@@ -35,7 +35,7 @@ function FieldShell({ id, label, required, error, help, className = "", children
       {children}
       {error ? (
         <p id={`${id}-erro`} role="alert" className="flex items-center gap-1 font-label-sm text-label-sm text-error">
-          <span className="material-symbols-outlined text-[16px]">error</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">error</span>
           {error}
         </p>
       ) : (
@@ -123,7 +123,7 @@ export function SelectField({ options, placeholder = "Selecione...", ...props }:
             </option>
           ))}
         </select>
-        <span className="material-symbols-outlined absolute right-3 top-2.5 text-text-muted text-[20px] pointer-events-none">expand_more</span>
+        <span aria-hidden="true" className="material-symbols-outlined absolute right-3 top-2.5 text-text-muted text-[20px] pointer-events-none">expand_more</span>
       </div>
     </FieldShell>
   );
@@ -175,7 +175,7 @@ export function CheckboxField({ label, checked, onChange, error, name }: { label
       </label>
       {error && (
         <p role="alert" className="flex items-center gap-1 font-label-sm text-label-sm text-error">
-          <span className="material-symbols-outlined text-[16px]">error</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">error</span>
           {error}
         </p>
       )}
@@ -193,7 +193,7 @@ export function FormAlert({ tone, children }: { tone: "success" | "error" | "inf
   const icon = { success: "check_circle", error: "error", info: "info" }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border p-3 font-label-md text-label-md ${styles}`}>
-      <span className="material-symbols-outlined text-[20px]">{icon}</span>
+      <span aria-hidden="true" className="material-symbols-outlined text-[20px]">{icon}</span>
       <div className="flex-1">{children}</div>
     </div>
   );

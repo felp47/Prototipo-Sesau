@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SectionRoute } from "../../components/category-page";
 
-export const metadata: Metadata = { title: "Atenção Psicossocial" };
+export const metadata: Metadata = { title: "Saúde mental" };
 
 /** Índice da seção: cada item do menu tem a sua própria página */
 export default function AtencaoPsicossocialPage() {

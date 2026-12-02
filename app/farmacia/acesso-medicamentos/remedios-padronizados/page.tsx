@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { StitchFrame } from "../../../components/stitch-frame";
+import { FarmaciaView } from "../../../components/farmacia/farmacia-view";
 
-export const metadata: Metadata = { title: "Remédios Padronizados (REMUME)" };
+export const metadata: Metadata = { title: "Lista de remédios do SUS (REMUME)" };
 
 /** Consulta de medicamentos padronizados da tela 3.0 Farmácia. */
 export default function RemediosPadronizadosPage() {
-  return <StitchFrame src="/telas/3.0_farm_cia_e_insumos_especiais_sesau_cama_ari/code.html" title="Remédios Padronizados (REMUME)" hide={["bloco-insumos"]} />;
+  return <FarmaciaView blocks={["medicamentos"]} />;
 }

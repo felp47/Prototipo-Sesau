@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { StitchFrame } from "../components/stitch-frame";
+import { FarmaciaView } from "../components/farmacia/farmacia-view";
 
-export const metadata: Metadata = { title: "Farmácia e Insumos Especiais" };
+export const metadata: Metadata = { title: "Farmácia" };
 
 export default function FarmaciaPage() {
-  return <StitchFrame src="/telas/3.0_farm_cia_e_insumos_especiais_sesau_cama_ari/code.html" title="Farmácia e Insumos Especiais" />;
+  return <FarmaciaView />;
 }
