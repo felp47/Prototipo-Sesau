@@ -6,6 +6,7 @@ import { SiteHeader } from "./components/header/site-header";
 import { HashScroller } from "./components/hash-scroller";
 import { PortalProvider } from "./components/portal-provider";
 import { SiteFooter } from "./components/site-footer";
+import { VLibras } from "./components/vlibras";
 import { A11Y_BOOT_SCRIPT } from "./lib/a11y-prefs";
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
           <HashScroller />
+          <VLibras />
           </DialogsProvider>
         </PortalProvider>
       </body>

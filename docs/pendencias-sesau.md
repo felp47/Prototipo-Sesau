@@ -111,6 +111,12 @@ Textos retirados ou trocados por não terem base:
 - **WhatsApp:** o botão "WhatsApp Saúde" levava à página da Ouvidoria e passou a se chamar "Fale com a Ouvidoria". O número do WhatsApp continua pendente.
 - **Carta de Serviços:** "Baixar Carta de Serviços (PDF)" passou a "Abrir Carta de Serviços", porque o link abre o site da Carta, não um PDF.
 
+## VLibras (Etapa 5, 01/12/2026)
+
+- O widget oficial é gratuito e de código aberto, segundo o gov.br. A página oficial não informa termos de uso nem regras específicas para prefeituras.
+- Antes da publicação oficial, a SESAU ou a equipe de TI da Prefeitura deve confirmar o uso com o projeto VLibras (gov.br).
+- A personalização do avatar é exclusiva de instituições parceiras e não foi usada.
+
 ## Materiais provisórios
 
 - **Fotografias** (`public/images`): provisórias; não são registros reais da SESAU.

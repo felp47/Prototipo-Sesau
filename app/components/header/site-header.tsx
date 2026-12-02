@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PREFEITURA_URL } from "../../lib/site-map";
 import { useSession } from "../../lib/data-hooks";
 import { usePortal } from "../portal-provider";
+import { openVLibras } from "../vlibras";
 import { SearchBox } from "../search/search-box";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
@@ -96,11 +97,13 @@ export function SiteHeader() {
               </button>
               <button
                 className={`${A11Y_BUTTON} flex items-center gap-0.5`}
-                title="VLibras"
+                title="Abrir o tradutor de Libras (VLibras)"
                 type="button"
-                onClick={() =>
-                  notify("A tradução em Libras depende da instalação do widget oficial VLibras (gov.br), que ainda não foi configurado neste portal.")
-                }
+                onClick={() => {
+                  const result = openVLibras();
+                  if (result === "loading") notify("O tradutor de Libras ainda está carregando. Tente de novo em alguns segundos.");
+                  if (result === "error") notify("Não foi possível abrir o tradutor de Libras agora. Verifique sua internet e tente de novo.");
+                }}
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[16px]">sign_language</span>
                 Libras

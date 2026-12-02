@@ -50,6 +50,20 @@ Este documento descreve o que a Etapa 4 implementou e as regras que novos compon
 - **Nome dos botões:** o nome lido pelo leitor de tela deve conter o texto visível (critério 2.5.3 da WCAG). Para dar contexto, acrescente texto com `sr-only` em vez de trocar o nome com `aria-label`. Por exemplo, "Ver" + "Portaria nº…" (oculto).
 - **Buscas:** cada área de busca da mesma página tem um nome diferente (prop `label` do `SearchBox`).
 
+## Tradutor de Libras (VLibras)
+
+- **Origem:** widget oficial do governo federal, sem cópia local. O script é `https://vlibras.gov.br/app/vlibras-plugin.js`, conforme a [documentação oficial](https://vlibras.gov.br/doc/widget/installation/webpageintegration.html). Foi conferido em 01/12/2026, na versão 7.12.
+- **Carregamento:** feito pelo componente [app/components/vlibras.tsx](../app/components/vlibras.tsx), com `next/script` no layout raiz.
+  - O script carrega uma vez só e o botão não se repete ao trocar de página.
+  - O avatar só é baixado quando a pessoa abre o tradutor.
+- **Botões:** o widget cria o botão flutuante azul na lateral direita. O botão "Libras" do topo chama `window.VLibrasWidget.open()`.
+  - Se o script ainda estiver carregando, aparece um aviso pedindo para tentar de novo.
+  - Se o gov.br não responder, aparece um aviso de erro.
+- **Dados:** o texto que a pessoa escolhe traduzir é processado pelo serviço do gov.br. Nada dos formulários nem da conta é enviado.
+- **Política de segurança (CSP):** o portal ainda não tem CSP. Se um dia tiver, libere `https://vlibras.gov.br` e `https://cdn.jsdelivr.net` em `script-src` e `font-src`, e `https://vlibras.gov.br` em `frame-src`. O script redireciona para o jsDelivr.
+- **Verificação automática (axe):** acusa a regra de boa prática `region`, porque o botão do widget fica fora das áreas da página. Isso não é critério da WCAG, e o widget é de terceiros, então a regra foi aceita.
+- **Alto contraste:** o botão fica dentro de um shadow DOM e mantém as cores oficiais do VLibras.
+
 ## Exceção
 
 A página `/home-roxo` não foi alterada, por decisão do responsável pelo projeto até a validação da SESAU. Ela ainda tem 12 textos com contraste insuficiente e não tem `h1`.
