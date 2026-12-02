@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { searchPortal } from "../../lib/site-map";
+import { SEARCH_KINDS, searchAll } from "../../lib/search";
+
+const KIND_SINGLE = Object.fromEntries(SEARCH_KINDS.map((kind) => [kind.id, kind.single]));
 
 type SearchBoxProps = {
   /** Classes do wrapper (Stitch: "relative hidden lg:block w-72") */
@@ -42,7 +44,7 @@ export function SearchBox({
   const [error, setError] = useState(false);
   const wrapper = useRef<HTMLFormElement>(null);
 
-  const results = useMemo(() => (suggestions ? searchPortal(query, 6) : []), [query, suggestions]);
+  const results = useMemo(() => (suggestions ? searchAll(query).slice(0, 6) : []), [query, suggestions]);
   const showPanel = suggestions && open && query.trim().length >= 2;
 
   useEffect(() => {
@@ -116,9 +118,11 @@ export function SearchBox({
       <button
         type="submit"
         aria-label="Pesquisar"
-        className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[20px] hover:text-brand-purple-deep transition-colors"
+        className="absolute left-0 top-0 h-11 w-10 flex items-center justify-center rounded-l-lg text-text-muted hover:text-brand-purple-deep transition-colors"
       >
-        search
+        <span aria-hidden="true" className="icon text-[20px]">
+          search
+        </span>
       </button>
       {error && (
         <p id={`${listId}-error`} role="alert" className="absolute left-0 top-full mt-1 z-50 bg-surface-card border border-error/30 rounded-lg px-3 py-1.5 font-label-sm text-label-sm text-error shadow-sm whitespace-nowrap">
@@ -143,14 +147,16 @@ export function SearchBox({
                       }`}
                     >
                       <span className="block font-semibold">{result.title}</span>
-                      <span className="block text-text-muted text-(length:--text-caption) leading-4">{result.context}</span>
+                      <span className="block text-text-muted text-(length:--text-caption) leading-4">
+                        {KIND_SINGLE[result.kind]} · {result.context}
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
               <p id={listId} className="px-space-sm py-1.5 font-label-sm text-label-sm text-text-muted">
-                Nenhuma página encontrada para “{query.trim()}”.
+                Nenhum resultado para “{query.trim()}”.
               </p>
             )}
             <Link

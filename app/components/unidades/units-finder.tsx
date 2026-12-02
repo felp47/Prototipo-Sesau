@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { normalize } from "../../lib/site-map";
 import { enderecoCompleto, textoDeBusca, UNIDADES, type Unidade } from "../../lib/unidades";
@@ -20,11 +21,17 @@ const DOCUMENTS = [
 const CARD = "bg-surface-card rounded-xl shadow-xs border border-purple-100/60";
 const FIELD = "w-full h-12 rounded-lg bg-surface-canvas text-on-surface text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-purple-base transition-all";
 
+/** Lê a palavra da busca do portal (?q=) e abre a lista já filtrada */
+export function UnitsFinderFromUrl() {
+  const query = (useSearchParams().get("q") ?? "").trim();
+  return <UnitsFinder key={query} initialQuery={query} />;
+}
+
 /** Busca de postos de saúde: filtros e lista de unidades */
-export function UnitsFinder() {
-  const [query, setQuery] = useState("");
+export function UnitsFinder({ initialQuery = "" }: { initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery);
   const [region, setRegion] = useState("todos");
-  const [applied, setApplied] = useState({ query: "", region: "todos" });
+  const [applied, setApplied] = useState({ query: initialQuery, region: "todos" });
 
   const term = normalize(applied.query);
   const results = UNIDADES.filter(

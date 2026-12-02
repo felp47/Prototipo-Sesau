@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Icon } from "../ui/material-icon";
-import { MedicineTable } from "./medicine-table";
+import { MedicineTable, MedicineTableFromUrl } from "./medicine-table";
 
 const DOCUMENTS: { icon: string; title: string; content: ReactNode }[] = [
   {
@@ -40,7 +40,9 @@ export function MedicamentosSection() {
         <h2 className="font-headline-lg text-headline-lg text-brand-purple-deep">Lista de remédios do SUS (REMUME)</h2>
         <p className="font-body-md text-body-md text-on-surface-variant">Busque pelo nome do remédio e veja onde retirar.</p>
       </div>
-      <MedicineTable />
+      <Suspense fallback={<MedicineTable />}>
+        <MedicineTableFromUrl />
+      </Suspense>
       <div className="bg-surface-card p-space-lg rounded-xl shadow-md flex flex-col gap-4" id="documentacao-necessaria">
         <div className="flex items-center gap-2 pb-2">
           <Icon name="verified_user" className="text-brand-purple-vivid text-[24px]" />

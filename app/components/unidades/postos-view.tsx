@@ -1,5 +1,6 @@
 import { Icon } from "../ui/material-icon";
-import { UnitsFinder } from "./units-finder";
+import { Suspense } from "react";
+import { UnitsFinder, UnitsFinderFromUrl } from "./units-finder";
 
 /** Tela "Postos de Saúde" */
 export function PostosView() {
@@ -28,7 +29,10 @@ export function PostosView() {
           </div>
         </div>
       </section>
-      <UnitsFinder />
+      {/* A versão sem filtro é a que vai no HTML pronto; no navegador, a lista lê o ?q= da busca */}
+      <Suspense fallback={<UnitsFinder />}>
+        <UnitsFinderFromUrl />
+      </Suspense>
     </div>
   );
 }

@@ -436,63 +436,33 @@ export type SearchEntry = {
   href: string;
   context: string;
   description: string;
+  /** Área do menu principal (título da categoria) ou "Portal" */
+  area: string;
   haystack: string;
 };
 
 export const searchIndex: SearchEntry[] = (() => {
   const entries: SearchEntry[] = [];
-  const push = (title: string, href: string, context: string, description: string, keywords: string[] = []) => {
-    entries.push({ title, href, context, description, haystack: normalize([title, context, description, ...keywords].join(" ")) });
+  const push = (title: string, href: string, context: string, description: string, area: string, keywords: string[] = []) => {
+    entries.push({ title, href, context, description, area, haystack: normalize([title, context, description, ...keywords].join(" ")) });
   };
   for (const category of categories) {
-    push(category.title, category.href, "Categoria", category.description, category.keywords);
+    push(category.title, category.href, "Área do portal", category.description, category.title, category.keywords);
     for (const section of category.sections) {
       const sectionText = section.items.map((item) => item.label).join(", ");
-      push(section.label, section.href, category.title, sectionText, [
+      push(section.label, section.href, category.title, sectionText, category.title, [
         ...(section.keywords ?? []),
         ...(section.highlights ?? []).map((h) => `${h.title} ${h.text}`),
       ]);
       for (const item of section.items) {
         if (item.href === section.href) continue;
-        push(item.label, item.href, `${category.title} › ${section.label}`, section.label, [item.footerLabel ?? "", ...(item.keywords ?? []), ...(section.keywords ?? [])]);
+        push(item.label, item.href, `${category.title} › ${section.label}`, section.label, category.title, [item.footerLabel ?? "", ...(item.keywords ?? []), ...(section.keywords ?? [])]);
       }
     }
   }
   for (const page of extraPages) {
     if (page.href === "/busca") continue;
-    push(page.label, page.href, "Portal", page.description, page.keywords);
+    push(page.label, page.href, "Páginas gerais", page.description, "Portal", page.keywords);
   }
   return entries;
 })();
-
-export function searchPortal(query: string, limit = 50): SearchEntry[] {
-  const terms = normalize(query).split(" ").filter((term) => term.length > 1);
-  if (terms.length === 0) return [];
-  const scored: { entry: SearchEntry; score: number }[] = [];
-  for (const entry of searchIndex) {
-    const title = normalize(entry.title);
-    let score = 0;
-    let matchedAll = true;
-    for (const term of terms) {
-      if (title.includes(term)) score += 6;
-      else if (entry.haystack.includes(term)) score += 2;
-      else matchedAll = false;
-    }
-    if (!matchedAll) continue;
-    if (title === normalize(query)) score += 10;
-    // páginas inteiras antes de itens que apontam para âncoras
-    if (!entry.href.includes("#")) score += 1;
-    scored.push({ entry, score });
-  }
-  scored.sort((a, b) => b.score - a.score);
-  const seen = new Set<string>();
-  const result: SearchEntry[] = [];
-  for (const { entry } of scored) {
-    const key = `${entry.title}|${entry.href}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    result.push(entry);
-    if (result.length >= limit) break;
-  }
-  return result;
-}
