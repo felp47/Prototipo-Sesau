@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { searchHref } from "../search/search-box";
 import { Icon } from "../ui/material-icon";
+import { Button } from "../ui/button";
 
 /** Atalhos: "go" pesquisa direto; os demais preenchem o campo e aguardam a confirmação */
 const SHORTCUTS: { label: string; query: string; go?: boolean }[] = [
@@ -72,13 +73,9 @@ export function HomeSearch() {
             }}
           />
         </div>
-        <button
-          type="submit"
-          className="w-full sm:w-auto h-11 px-6 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors shrink-0 shadow-xs"
-        >
-          <span>Buscar</span>
-          <Icon name="arrow_forward" className="text-[18px]" />
-        </button>
+        <Button type="submit" icon="search" className="w-full sm:w-auto px-6 shrink-0">
+          Buscar
+        </Button>
       </form>
       <div>
         <div className="flex flex-wrap items-center gap-space-xs pt-1">

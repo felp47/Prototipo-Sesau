@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "./modal";
+import { Button } from "./button";
 
 export function Pager({ page, totalPages, onChange, label }: { page: number; totalPages: number; onChange: (page: number) => void; label: string }) {
   if (totalPages <= 1) return null;
@@ -12,7 +12,7 @@ export function Pager({ page, totalPages, onChange, label }: { page: number; tot
       <span className="max-[359px]:order-first max-[359px]:w-full max-[359px]:text-center font-label-sm text-label-sm text-text-muted">
         Página {page} de {totalPages}
       </span>
-      <Button variant="secondary" icon="chevron_right" className="flex-row-reverse" disabled={page === totalPages} onClick={() => onChange(page + 1)}>
+      <Button variant="secondary" icon="chevron_right" iconPosition="end" disabled={page === totalPages} onClick={() => onChange(page + 1)}>
         Próxima
       </Button>
     </nav>

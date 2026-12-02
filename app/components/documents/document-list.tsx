@@ -5,7 +5,8 @@ import type { Documento } from "../../lib/mock-data";
 import { normalize } from "../../lib/site-map";
 import { formatDate } from "../../lib/validators";
 import { usePortal } from "../portal-provider";
-import { Button, Modal } from "../ui/modal";
+import { Button } from "../ui/button";
+import { Modal } from "../ui/modal";
 import { Pager } from "../ui/pager";
 
 /** Gera e baixa o documento (versão de demonstração em HTML, sem servidor) */

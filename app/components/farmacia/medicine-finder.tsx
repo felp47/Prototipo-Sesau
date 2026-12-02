@@ -6,6 +6,7 @@ import { enderecoCompleto, TIPO_LABEL, unidadePorCnes, type Unidade } from "../.
 import { DocumentButton, UnitButton } from "../dialogs/dialog-triggers";
 import { Icon } from "../ui/material-icon";
 import { PendingValue } from "../ui/pending-value";
+import { Button, buttonClass } from "../ui/button";
 
 type Orientation = {
   unit: Unidade;
@@ -162,21 +163,12 @@ export function MedicineFinder() {
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-border-subtle">
             <div className="flex max-[359px]:flex-col items-center gap-3 w-full sm:w-auto">
-              <button
-                className="w-full sm:w-auto min-h-[50px] px-8 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-white font-label-lg text-label-lg transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer focus:ring-4 focus:ring-brand-purple-base/30"
-                type="submit"
-                disabled={loading}
-              >
-                <span>{loading ? "Buscando..." : "Buscar"}</span>
-                <Icon name="arrow_forward" className="text-[18px]" />
-              </button>
-              <button
-                className="w-full sm:w-auto min-h-[50px] px-5 rounded-lg border border-border-strong text-slate-700 hover:text-brand-purple-base hover:bg-brand-purple-soft/40 font-label-md text-label-md transition-colors cursor-pointer"
-                type="button"
-                onClick={clear}
-              >
+              <Button type="submit" size="lg" icon="search" loading={loading} className="w-full sm:w-auto px-8">
+                {loading ? "Buscando..." : "Buscar remédio"}
+              </Button>
+              <Button variant="secondary" size="lg" icon="close" onClick={clear} className="w-full sm:w-auto">
                 Limpar busca
-              </button>
+              </Button>
             </div>
             <div className="flex items-center gap-2 text-xs text-text-muted">
               <Icon name="check_circle" className="text-[16px] text-status-success" />
@@ -223,7 +215,7 @@ export function MedicineFinder() {
             </span>
           </div>
           <DocumentButton document="regulamento-farmaceutico" className="max-lg:min-h-11 text-brand-purple-base hover:underline font-semibold">
-            Regulamento Farmacêutico
+            Ver o Regulamento Farmacêutico
           </DocumentButton>
         </div>
       </div>
@@ -292,7 +284,7 @@ function OrientationCard({ item }: { item: Orientation }) {
         </div>
         <UnitButton
           unit={item.unit.nome}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-white text-brand-purple-dark text-xs font-semibold transition-colors cursor-pointer"
+          className={buttonClass({ variant: "soft", size: "sm" })}
         >
           <span>Ver detalhes do posto</span>
           <Icon name="chevron_right" className="text-[16px]" />

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DocumentButton, RepositoryButton } from "../dialogs/dialog-triggers";
 import { Icon } from "../ui/material-icon";
 import { PrevencaoHeading } from "./section-heading";
+import { buttonClass } from "../ui/button";
 
 type Boletim = {
   title: string;
@@ -50,7 +51,7 @@ export function BoletinsSection() {
       >
         <RepositoryButton
           year="2025"
-          className="px-space-md py-2 max-lg:min-h-11 rounded-lg bg-surface-card hover:bg-surface-variant text-brand-purple-deep font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-xs transition-all"
+          className={buttonClass({ variant: "secondary", size: "sm" })}
         >
           <Icon name="filter_alt" className="text-[18px]" /> Ver boletins de 2025
         </RepositoryButton>
@@ -220,7 +221,7 @@ function BoletinsTable() {
                 <td role="cell" data-label="Arquivo" className="py-4 px-4 text-right">
                   <DocumentButton
                     document={boletim.title}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 max-lg:mt-1 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all shadow-xs"
+                    className={buttonClass({ variant: "soft", size: "sm", className: "max-lg:mt-1 whitespace-nowrap" })}
                   >
                     <Icon name="download" className="text-[16px]" /> {boletim.file}
                   </DocumentButton>

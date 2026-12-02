@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { normalize } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
+import { Button } from "../ui/button";
 
 type Medicine = {
   name: string;
@@ -172,9 +173,9 @@ export function MedicineTable() {
               {filter.label}
             </button>
           ))}
-          <button className="max-lg:min-h-11 max-lg:px-2 text-status-emergency font-label-sm text-label-sm ml-auto font-semibold hover:underline" type="button" onClick={clear}>
-            Limpar
-          </button>
+          <Button variant="ghost" size="sm" icon="filter_alt_off" onClick={clear} className="ml-auto">
+            Limpar busca
+          </Button>
         </div>
       </div>
       <div className="bg-surface-card rounded-xl shadow-md overflow-hidden">
@@ -209,9 +210,9 @@ export function MedicineTable() {
             <Icon name="search_off" className="text-[48px] text-text-muted" />
             <p className="font-headline-sm text-headline-sm text-brand-purple-deep">Nenhum remédio encontrado.</p>
             <p className="font-body-md text-body-md text-text-muted">Tente outro nome ou fale com a Farmácia Central.</p>
-            <button className="mt-2 px-4 py-2 bg-brand-purple-base text-text-on-purple rounded-lg font-label-md text-label-md" type="button" onClick={clear}>
-              Limpar Pesquisa
-            </button>
+            <Button icon="filter_alt_off" onClick={clear} className="mt-2">
+              Limpar busca
+            </Button>
           </div>
         )}
       </div>

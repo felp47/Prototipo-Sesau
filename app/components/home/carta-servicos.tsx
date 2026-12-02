@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { CARTA_DE_SERVICOS_URL, OUVIDORIA_HREF } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
+import { ButtonLink } from "../ui/button";
 
 const TOPICS = [
   { icon: "verified_user", label: "Seus direitos no SUS" },
@@ -36,22 +36,12 @@ export function CartaServicos() {
             </div>
           </div>
           <div className="flex flex-col @min-[640px]:flex-row @min-[1024px]:flex-col gap-3 w-full @min-[1024px]:w-auto shrink-0">
-            <a
-              className="min-h-12 py-2 px-6 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-colors shadow-xs"
-              href={CARTA_DE_SERVICOS_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Icon name="download" className="text-[20px]" />
-              <span>Abrir Carta de Serviços</span>
-            </a>
-            <Link
-              className="min-h-12 py-2 px-6 rounded-lg bg-surface-canvas hover:bg-brand-purple-soft text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-colors"
-              href={OUVIDORIA_HREF}
-            >
-              <Icon name="record_voice_over" className="text-[20px]" />
-              <span>Fazer elogio, reclamação ou denúncia</span>
-            </Link>
+            <ButtonLink href={CARTA_DE_SERVICOS_URL} size="lg" icon="open_in_new">
+              Abrir Carta de Serviços
+            </ButtonLink>
+            <ButtonLink href={OUVIDORIA_HREF} variant="tonal" size="lg" icon="record_voice_over">
+              Fazer elogio, reclamação ou denúncia
+            </ButtonLink>
           </div>
         </div>
       </div>

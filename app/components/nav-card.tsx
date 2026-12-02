@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Highlight } from "../lib/site-map";
+import { ButtonLink } from "./ui/button";
 
 type NavCardProps = {
   href: string;
@@ -88,13 +89,9 @@ export function HighlightCard({ highlight, href, level = 3 }: { highlight: Highl
       </div>
       {highlight.cta && (
         <div className="mt-6">
-          <Link
-            className="w-full min-h-11 py-1.5 px-2 rounded-lg bg-surface-canvas hover:bg-brand-purple-base hover:text-white text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-sm"
-            href={highlight.cta.href}
-          >
-            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">{highlight.cta.icon}</span>
-            <span>{highlight.cta.label}</span>
-          </Link>
+          <ButtonLink href={highlight.cta.href} variant="tonal" block icon={highlight.cta.icon}>
+            {highlight.cta.label}
+          </ButtonLink>
         </div>
       )}
     </div>

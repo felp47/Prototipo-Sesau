@@ -2,6 +2,7 @@ import { DocumentButton } from "../dialogs/dialog-triggers";
 import { MapSearchLink } from "../map-search-link";
 import { Icon } from "../ui/material-icon";
 import { PrevencaoHeading } from "./section-heading";
+import { buttonClass } from "../ui/button";
 
 const SPECIALTIES = [
   { title: "Consultas com infectologista", text: "Acompanhamento de quem faz tratamento para HIV." },
@@ -58,7 +59,7 @@ export function InfectologiaSection() {
             </div>
             <DocumentButton
               document="guia-cta"
-              className="px-4 py-2 max-lg:min-h-11 rounded-lg bg-primary hover:bg-brand-purple-dark text-text-on-purple font-label-sm text-label-sm font-bold transition-all shrink-0"
+              className={buttonClass({ size: "sm", className: "shrink-0" })}
             >
               Ver guia do CTA
             </DocumentButton>

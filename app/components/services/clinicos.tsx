@@ -9,7 +9,7 @@ import { useToday } from "../../lib/store";
 import { StatusBadge } from "../records/status-badge";
 import { FormAlert } from "../ui/form-fields";
 import { PendingValue } from "../ui/pending-value";
-import { Button } from "../ui/modal";
+import { Button } from "../ui/button";
 import { Pager } from "../ui/pager";
 import { ServiceCard } from "./service-card";
 
@@ -101,7 +101,7 @@ export function ConsultaConsultas() {
         </div>
         <div className="flex gap-2 sm:pt-[26px]">
           <Button type="submit" icon="search" loading={loading}>
-            Consultar
+            Ver agendamentos
           </Button>
           {perfil && (
             <Button

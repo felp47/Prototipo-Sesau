@@ -7,6 +7,7 @@ import { UnitButton } from "../dialogs/dialog-triggers";
 import { MapSearchLink } from "../map-search-link";
 import { Icon } from "../ui/material-icon";
 import { PendingValue } from "../ui/pending-value";
+import { Button, ButtonLink, buttonClass } from "../ui/button";
 
 const SEARCH_TEXT = new Map(UNIDADES.map((unidade) => [unidade.cnes, textoDeBusca(unidade)]));
 
@@ -76,22 +77,10 @@ export function UnitsFinder() {
               </div>
             </div>
             <div className="md:col-span-5 lg:col-span-4 xl:col-span-2 flex items-center gap-2">
-              <button
-                className="h-12 w-full px-4 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple font-semibold text-sm flex items-center justify-center gap-1.5 shadow-xs transition-colors"
-                type="submit"
-              >
-                <Icon name="search" className="text-lg" />
-                <span>Buscar</span>
-              </button>
-              <button
-                className="h-12 px-3 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-sm font-medium transition-colors shrink-0"
-                title="Limpar filtros"
-                aria-label="Limpar filtros"
-                type="button"
-                onClick={reset}
-              >
-                <Icon name="refresh" className="text-lg" />
-              </button>
+              <Button type="submit" size="lg" block icon="search">
+                Buscar
+              </Button>
+              <Button variant="secondary" size="lg" icon="filter_alt_off" title="Limpar filtros" aria-label="Limpar filtros" onClick={reset} className="shrink-0 px-3" />
             </div>
           </form>
         </div>
@@ -135,8 +124,8 @@ export function UnitsFinder() {
                 </p>
                 <MapSearchLink
                   place="Postos de Saúde"
-                  className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold inline-flex items-center gap-1 transition-colors"
-                  iconClassName="text-base"
+                  className={buttonClass({ variant: "secondary", size: "sm" })}
+                  iconClassName="text-[16px]"
                 />
               </div>
             </div>
@@ -207,17 +196,10 @@ function UnitCard({ unit }: { unit: Unidade }) {
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <MapSearchLink
-            place={unit.nome}
-            className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-surface-container-low text-primary hover:bg-surface-container text-xs font-semibold flex items-center gap-1 transition-colors"
-            iconClassName="text-base"
-          />
-          <UnitButton
-            unit={unit.nome}
-            className="px-3.5 py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-base hover:bg-brand-purple-dark text-text-on-purple text-xs font-semibold transition-colors"
-          >
-            Detalhes
+        <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
+          <MapSearchLink place={unit.nome} className={buttonClass({ variant: "secondary", size: "sm", className: "flex-1 whitespace-nowrap" })} iconClassName="text-[16px]" />
+          <UnitButton unit={unit.nome} className={buttonClass({ size: "sm", className: "flex-1 whitespace-nowrap" })}>
+            Ver detalhes
           </UnitButton>
         </div>
       </div>
@@ -238,13 +220,9 @@ function EmptyState() {
         </p>
       </div>
       <div className="pt-2">
-        <a
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-brand-purple-soft text-brand-purple-dark hover:bg-surface-container font-label-md font-semibold transition-colors"
-          href="mailto:ouvidoria.sus@camacari.ba.gov.br"
-        >
-          <Icon name="support_agent" className="text-lg" />
-          <span>Fale com a Ouvidoria</span>
-        </a>
+        <ButtonLink href="mailto:ouvidoria.sus@camacari.ba.gov.br" variant="soft" icon="mail">
+          Enviar e-mail para a Ouvidoria
+        </ButtonLink>
       </div>
     </div>
   );

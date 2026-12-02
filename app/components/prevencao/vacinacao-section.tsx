@@ -4,6 +4,7 @@ import { POSTOS_HREF } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
 import { PrevencaoHeading } from "./section-heading";
 import { VaccineRooms } from "./vaccine-rooms";
+import { ButtonLink } from "../ui/button";
 
 /** Bloco "Notícias e Campanhas Ativas de Vacinação" */
 export function VacinacaoSection({ news, requirements }: { news: boolean; requirements: boolean }) {
@@ -45,12 +46,9 @@ function VaccineNews() {
             </div>
             <VaccineRooms />
           </div>
-          <Link
-            className="mt-space-md w-full py-3 rounded-xl bg-primary text-text-on-purple font-label-md text-label-md font-semibold text-center hover:bg-brand-purple-dark transition-all flex items-center justify-center gap-2"
-            href={POSTOS_HREF}
-          >
-            <Icon name="map" className="text-[20px]" /> Ver postos de saúde
-          </Link>
+          <ButtonLink href={POSTOS_HREF} size="lg" block icon="map" className="mt-space-md">
+            Ver postos de saúde
+          </ButtonLink>
         </div>
       </div>
     </div>
@@ -89,12 +87,9 @@ function CampaignCard() {
           <span className="font-label-sm text-label-sm font-semibold text-secondary flex items-center gap-1">
             <Icon name="verified" className="text-[18px]" /> Uma dose por ano
           </span>
-          <Link
-            className="inline-flex items-center px-space-md py-2 max-lg:min-h-11 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-sm text-label-sm font-bold transition-all"
-            href={POSTOS_HREF}
-          >
+          <ButtonLink href={POSTOS_HREF} variant="soft" size="sm">
             Ver postos de saúde
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </div>

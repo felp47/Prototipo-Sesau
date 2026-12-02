@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "./button";
 
 type ModalProps = {
   open: boolean;
@@ -133,38 +134,5 @@ export function ConfirmDialog({ open, title, message, confirmLabel, tone = "dang
     >
       <div className="font-body-md text-body-md text-on-surface-variant">{message}</div>
     </Modal>
-  );
-}
-
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "danger" | "ghost";
-  icon?: string;
-  loading?: boolean;
-};
-
-const VARIANTS = {
-  primary: "bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark shadow-sm",
-  secondary: "bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft",
-  danger: "bg-status-emergency text-on-error hover:opacity-90 shadow-sm",
-  ghost: "text-brand-purple-base hover:bg-brand-purple-soft",
-};
-
-/** Botão no padrão dos CTAs do Stitch (h-11, rounded-lg, label-md) */
-export function Button({ variant = "primary", icon, loading, children, className = "", disabled, ...props }: ButtonProps) {
-  return (
-    <button
-      type="button"
-      {...props}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={`min-h-11 py-1.5 px-space-md rounded-lg font-label-md text-label-md inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
-    >
-      {loading ? (
-        <span aria-hidden="true" className="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
-      ) : (
-        icon && <span aria-hidden="true" className="material-symbols-outlined text-[18px]">{icon}</span>
-      )}
-      {children}
-    </button>
   );
 }

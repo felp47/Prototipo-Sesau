@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ESTOQUE_HREF, POSTOS_HREF, highlightPostos, highlightRegulacao, highlightUpa, highlightZoonoses } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
 import { HomeSectionHeading } from "./section-heading";
+import { ButtonLink, type ButtonVariant } from "../ui/button";
 
 const TAG = {
   success: "bg-status-success-bg text-secondary font-semibold",
@@ -10,11 +10,7 @@ const TAG = {
   emergency: "bg-status-emergency-bg text-status-emergency font-bold",
 };
 
-const CTA = {
-  default: "bg-surface-card hover:bg-brand-purple-base hover:text-white text-brand-purple-deep",
-  secondary: "bg-secondary hover:bg-secondary-fixed-dim hover:text-on-secondary-fixed text-white",
-  emergency: "bg-status-emergency hover:bg-red-700 text-white",
-};
+const CTA = { default: "tonal", secondary: "accent", emergency: "danger" } as const satisfies Record<string, ButtonVariant>;
 
 type Service = {
   icon: string;
@@ -102,13 +98,9 @@ function ServiceCard({ icon, tag, tagStyle, title, text, cta, emergency }: Servi
         <p className="font-body-md text-body-md text-on-surface-variant mt-2">{text}</p>
       </div>
       <div className="mt-6">
-        <Link
-          className={`w-full min-h-11 py-1.5 px-2 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-xs ${CTA[cta.style ?? "default"]}`}
-          href={cta.href}
-        >
-          <Icon name={cta.icon} className="text-[18px]" />
-          <span>{cta.label}</span>
-        </Link>
+        <ButtonLink href={cta.href} variant={CTA[cta.style ?? "default"]} block icon={cta.icon}>
+          {cta.label}
+        </ButtonLink>
       </div>
     </div>
   );

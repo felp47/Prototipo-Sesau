@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { OUVIDORIA_HREF } from "../../lib/site-map";
 import { BlockLink } from "../block-link";
 import { Icon } from "../ui/material-icon";
 import { BoletinsSection } from "./boletins-section";
 import { InfectologiaSection } from "./infectologia-section";
 import { VacinacaoSection } from "./vacinacao-section";
+import { ButtonLink } from "../ui/button";
 
 /** Blocos da área de Prevenção; cada página escolhe quais exibir */
 export type PrevencaoBlock = "boletins" | "noticias" | "requisitos" | "infectologia";
@@ -83,7 +83,7 @@ export function PrevencaoView({ blocks = ALL_BLOCKS }: { blocks?: PrevencaoBlock
 
 function ContactBanner() {
   return (
-    <div className="w-full bg-linear-to-r/srgb from-brand-purple-deep to-primary text-text-on-purple rounded-2xl p-space-lg md:p-space-xl shadow-md flex flex-col md:flex-row items-center justify-between gap-space-lg">
+    <div className="w-full bg-linear-to-r/srgb from-brand-purple-deep to-primary text-text-on-purple rounded-2xl p-space-lg md:p-space-xl shadow-md flex flex-col lg:flex-row items-center justify-between gap-space-lg">
       <div className="flex items-center gap-space-md">
         <div className="w-14 h-14 rounded-full bg-surface-card/10 flex items-center justify-center shrink-0">
           <Icon name="support_agent" className="text-primary-fixed text-[32px]" />
@@ -93,19 +93,13 @@ function ContactBanner() {
           <p className="font-body-md text-body-md text-primary-fixed-dim mt-0.5">Ligue para a SESAU ou fale com a Ouvidoria.</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-space-sm shrink-0">
-        <a
-          className="px-space-md py-3 rounded-xl bg-surface-card text-brand-purple-deep hover:bg-brand-purple-soft font-label-md text-label-md font-bold transition-all shadow-xs flex items-center gap-2"
-          href="tel:7136216824"
-        >
-          <Icon name="phone" className="text-[20px]" /> (71) 3621-6824
-        </a>
-        <Link
-          className="px-space-md py-3 rounded-xl bg-primary-container hover:bg-brand-purple-vivid text-text-on-purple font-label-md text-label-md font-semibold transition-all flex items-center gap-2"
-          href={OUVIDORIA_HREF}
-        >
-          <Icon name="chat" className="text-[20px]" /> Fale com a Ouvidoria
-        </Link>
+      <div className="flex flex-wrap items-center justify-center gap-space-sm lg:shrink-0">
+        <ButtonLink href="tel:7136216824" variant="secondary" size="lg" icon="phone">
+          Ligar para (71) 3621-6824
+        </ButtonLink>
+        <ButtonLink href={OUVIDORIA_HREF} variant="onDark" size="lg" icon="chat">
+          Fale com a Ouvidoria
+        </ButtonLink>
       </div>
     </div>
   );

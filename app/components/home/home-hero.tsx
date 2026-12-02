@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { OUVIDORIA_HREF } from "../../lib/site-map";
 import { Icon } from "../ui/material-icon";
 import { HomeSearch } from "./home-search";
+import { ButtonLink } from "../ui/button";
 
 /** Destaque da Home: apresentação, busca e contato da secretaria */
 export function HomeHero() {
@@ -61,13 +61,9 @@ function ManagementCard() {
           <span>Centro Administrativo de Camaçari</span>
         </div>
       </div>
-      <Link
-        className="w-full min-h-11 py-1.5 px-2 rounded-lg bg-brand-purple-soft hover:bg-brand-purple-base hover:text-text-on-purple text-brand-purple-deep font-label-md text-label-md flex items-center justify-center gap-2 transition-all"
-        href={OUVIDORIA_HREF}
-      >
-        <Icon name="contact_support" className="text-[18px]" />
-        <span>Fale com a Ouvidoria</span>
-      </Link>
+      <ButtonLink href={OUVIDORIA_HREF} variant="soft" block icon="contact_support">
+        Fale com a Ouvidoria
+      </ButtonLink>
     </div>
   );
 }

@@ -22,7 +22,8 @@ import {
 } from "../../lib/validators";
 import { usePortal } from "../portal-provider";
 import { FormAlert, SelectField, TextAreaField, TextField } from "../ui/form-fields";
-import { Button, ConfirmDialog, Modal } from "../ui/modal";
+import { Button } from "../ui/button";
+import { ConfirmDialog, Modal } from "../ui/modal";
 import { Pager } from "../ui/pager";
 import { StatusBadge } from "./status-badge";
 
@@ -369,15 +370,16 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
                     </div>
                     <div className="flex flex-wrap gap-1.5 shrink-0">
                       <Button variant="secondary" icon="visibility" onClick={() => setViewing(record)}>
-                        Detalhes
+                        Ver detalhes<span className="sr-only">: {title}</span>
                       </Button>
                       {canEdit(record) && (
                         <Button variant="secondary" icon="edit" onClick={() => openEdit(record)}>
-                          Editar
+                          Editar<span className="sr-only">: {title}</span>
                         </Button>
                       )}
-                      <Button variant="ghost" icon="delete" className="text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(record)}>
+                      <Button variant="dangerGhost" icon="delete" onClick={() => setDeleting(record)}>
                         {props.deleteLabel ?? "Excluir"}
+                        <span className="sr-only">: {title}</span>
                       </Button>
                     </div>
                   </li>
@@ -453,7 +455,7 @@ export function RecordManager<T extends BaseRecord>(props: RecordManagerProps<T>
         footer={
           viewing && (
             <>
-              <Button variant="ghost" icon="delete" className="text-status-emergency hover:bg-status-emergency-bg" onClick={() => setDeleting(viewing)}>
+              <Button variant="dangerGhost" icon="delete" onClick={() => setDeleting(viewing)}>
                 {props.deleteLabel ?? "Excluir"}
               </Button>
               {canEdit(viewing) && (

@@ -7,7 +7,8 @@ import { enderecoCompleto, origemResumida, TIPO_LABEL, unidadePorNome, type Unid
 import { onlyDigits } from "../../lib/validators";
 import { DocumentList, DocumentViewer } from "../documents/document-list";
 import { MapSearchLink } from "../map-search-link";
-import { Button, Modal } from "../ui/modal";
+import { Button, ButtonLink, buttonClass } from "../ui/button";
+import { Modal } from "../ui/modal";
 import { PendingValue } from "../ui/pending-value";
 
 type DialogsContextValue = {
@@ -57,17 +58,13 @@ export function DialogsProvider({ children }: { children: ReactNode }) {
           unit && (
             <>
               {unit.data?.telefone && (
-                <a
-                  href={`tel:${onlyDigits(unit.data.telefone)}`}
-                  className="h-11 px-space-md rounded-lg bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft font-label-md text-label-md inline-flex items-center gap-2"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">call</span>
+                <ButtonLink href={`tel:${onlyDigits(unit.data.telefone)}`} variant="secondary" icon="call">
                   Ligar
-                </a>
+                </ButtonLink>
               )}
               <MapSearchLink
                 place={unit.data?.nome ?? unit.name}
-                className="h-11 px-space-md rounded-lg bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark font-label-md text-label-md inline-flex items-center gap-2"
+                className={buttonClass()}
                 iconClassName="text-[18px]"
               />
               <Button variant="secondary" onClick={() => setUnit(null)}>

@@ -1,4 +1,5 @@
 import { Icon } from "../ui/material-icon";
+import { ButtonLink } from "../ui/button";
 
 const PROGRAMS = [
   {
@@ -7,7 +8,7 @@ const PROGRAMS = [
     title: "Fórmulas alimentares",
     text: "Para crianças com alergia ao leite de vaca (APLV), bebês prematuros com indicação do pediatra e pessoas com câncer ou idosos que se alimentam por sonda.",
     items: ["Fórmulas especiais para alergia ao leite", "Dietas por sonda com mais calorias e proteínas"],
-    cta: { label: "Como pedir", icon: "arrow_forward", className: "bg-secondary text-on-secondary hover:bg-secondary/90" },
+    cta: { label: "Como pedir", icon: "arrow_forward", variant: "accent" as const },
   },
   {
     tag: "Pacientes acamados",
@@ -15,7 +16,7 @@ const PROGRAMS = [
     title: "Fraldas e bolsas de ostomia",
     text: "Fraldas para idosos acamados, sondas, curativos para feridas e bolsas para pessoas com ostomia cadastradas na SESAU.",
     items: ["Fraldas para adultos (P, M, G e GG)", "Curativos, fitas e bolsas coletoras"],
-    cta: { label: "Como cadastrar o paciente", icon: "person_add", className: "bg-brand-purple-base text-text-on-purple hover:bg-brand-purple-dark" },
+    cta: { label: "Como cadastrar o paciente", icon: "person_add", variant: "primary" as const },
   },
 ];
 
@@ -61,13 +62,9 @@ export function InsumosSection() {
               </div>
             </div>
             <div className="pt-6">
-              <a
-                className={`w-full min-h-12 py-2 px-2 rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all ${program.cta.className}`}
-                href="#fluxo-triagem"
-              >
-                <span>{program.cta.label}</span>
-                <Icon name={program.cta.icon} className="text-[18px]" />
-              </a>
+              <ButtonLink href="#fluxo-triagem" variant={program.cta.variant} size="lg" block icon={program.cta.icon} iconPosition="end">
+                {program.cta.label}
+              </ButtonLink>
             </div>
           </div>
         ))}

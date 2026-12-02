@@ -9,7 +9,7 @@ import { DocumentList } from "../documents/document-list";
 import { RecordManager } from "../records/record-manager";
 import { StatusBadge } from "../records/status-badge";
 import { FormAlert } from "../ui/form-fields";
-import { Button } from "../ui/modal";
+import { Button } from "../ui/button";
 import { ServiceCard } from "./service-card";
 
 const TIPOS = ["Elogio", "Sugestão", "Solicitação", "Reclamação", "Denúncia"];
@@ -106,7 +106,7 @@ export function ConsultaProtocolo() {
           )}
         </div>
         <Button type="submit" icon="search">
-          Consultar
+          Consultar protocolo
         </Button>
       </form>
       {result === null && <FormAlert tone="error">Protocolo não encontrado. Confira o número.</FormAlert>}

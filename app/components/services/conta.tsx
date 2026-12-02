@@ -18,7 +18,8 @@ import { formatDate, formatDateTime, isValidCns, isValidCpf, isValidEmail, isVal
 import { usePortal } from "../portal-provider";
 import { StatusBadge } from "../records/status-badge";
 import { FormAlert, SelectField, TextField } from "../ui/form-fields";
-import { Button, ConfirmDialog } from "../ui/modal";
+import { Button, ButtonLink } from "../ui/button";
+import { ConfirmDialog } from "../ui/modal";
 import { ServiceCard } from "./service-card";
 
 const EMPTY: Perfil = { nome: "", cpf: "", cns: "", nascimento: "", telefone: "", email: "", endereco: "", bairro: "", unidadeReferencia: "" };
@@ -199,10 +200,9 @@ export function MinhaConta() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/institucional/acesso-funcionamento/atualizacao-cadastral" className="h-11 px-space-md rounded-lg bg-surface-card text-brand-purple-deep border border-border-subtle hover:bg-brand-purple-soft font-label-md text-label-md inline-flex items-center gap-2">
-            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">edit</span>
+          <ButtonLink href="/institucional/acesso-funcionamento/atualizacao-cadastral" variant="secondary" icon="edit">
             Atualizar dados
-          </Link>
+          </ButtonLink>
           <Button variant="secondary" icon="logout" onClick={() => setConfirmLogout(true)}>
             Sair
           </Button>
@@ -247,7 +247,7 @@ export function MinhaConta() {
       </div>
 
       <div className="flex justify-end">
-        <Button variant="ghost" icon="restart_alt" className="text-status-emergency hover:bg-status-emergency-bg" onClick={() => setConfirmReset(true)}>
+        <Button variant="dangerGhost" icon="restart_alt" onClick={() => setConfirmReset(true)}>
           Voltar aos dados de teste
         </Button>
       </div>
